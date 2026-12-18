@@ -448,6 +448,78 @@
     {
       "route": "/pt/numeros-pagina-pdf",
       "title": "Add Page Numbers to PDF (pt)"
+    },
+    {
+      "route": "/pdf-metadata-editor",
+      "title": "Edit & Strip PDF Metadata (en)"
+    },
+    {
+      "route": "/grayscale-pdf",
+      "title": "Grayscale / Black & White PDF Converter (en)"
+    },
+    {
+      "route": "/pdf-inspector",
+      "title": "PDF Inspector & Page Counter (en)"
+    },
+    {
+      "route": "/hi/pdf-metadata-editor",
+      "title": "Edit & Strip PDF Metadata (hi)"
+    },
+    {
+      "route": "/hi/grayscale-pdf",
+      "title": "Grayscale / Black & White PDF Converter (hi)"
+    },
+    {
+      "route": "/hi/pdf-inspector",
+      "title": "PDF Inspector & Page Counter (hi)"
+    },
+    {
+      "route": "/es/editar-metadatos-pdf",
+      "title": "Edit & Strip PDF Metadata (es)"
+    },
+    {
+      "route": "/es/pdf-gris",
+      "title": "Grayscale / Black & White PDF Converter (es)"
+    },
+    {
+      "route": "/es/inspector-pdf",
+      "title": "PDF Inspector & Page Counter (es)"
+    },
+    {
+      "route": "/de/pdf-metadaten-bearbeiten",
+      "title": "Edit & Strip PDF Metadata (de)"
+    },
+    {
+      "route": "/de/pdf-graustufen",
+      "title": "Grayscale / Black & White PDF Converter (de)"
+    },
+    {
+      "route": "/de/pdf-inspektor",
+      "title": "PDF Inspector & Page Counter (de)"
+    },
+    {
+      "route": "/fr/editer-metadonnees-pdf",
+      "title": "Edit & Strip PDF Metadata (fr)"
+    },
+    {
+      "route": "/fr/pdf-niveaux-gris",
+      "title": "Grayscale / Black & White PDF Converter (fr)"
+    },
+    {
+      "route": "/fr/inspecteur-pdf",
+      "title": "PDF Inspector & Page Counter (fr)"
+    },
+    {
+      "route": "/pt/editar-metadados-pdf",
+      "title": "Edit & Strip PDF Metadata (pt)"
+    },
+    {
+      "route": "/pt/pdf-cinza",
+      "title": "Grayscale / Black & White PDF Converter (pt)"
+    },
+    {
+      "route": "/pt/inspetor-pdf",
+      "title": "PDF Inspector & Page Counter (pt)"
     }
   ],
   "tools": [
@@ -515,6 +587,21 @@
       "route": "/add-page-numbers-pdf",
       "slug": "add-page-numbers-pdf",
       "name": "Add Page Numbers to PDF"
+    },
+    {
+      "route": "/pdf-metadata-editor",
+      "slug": "pdf-metadata-editor",
+      "name": "Edit & Strip PDF Metadata"
+    },
+    {
+      "route": "/grayscale-pdf",
+      "slug": "grayscale-pdf",
+      "name": "Grayscale / Black & White PDF Converter"
+    },
+    {
+      "route": "/pdf-inspector",
+      "slug": "pdf-inspector",
+      "name": "PDF Inspector & Page Counter"
     }
   ]
 }

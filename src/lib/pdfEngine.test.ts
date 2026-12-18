@@ -29,6 +29,11 @@ import {
   rotatedStart,
   tileCenters,
   centeredRect,
+  sanitizeMetadataValue,
+  cleanMetadata,
+  pdfVersionFromHeader,
+  pageSizeLabel,
+  toGrayscaleValue,
 } from './pdfEngine';
 
 test('formatBytes handles zero, NaN and units', () => {
@@ -182,6 +187,36 @@ test('centeredRect clamps inside the page', () => {
   const edge = centeredRect(0, 0, 600, 800, 200, 100);
   assert.equal(edge.x, 0);
   assert.equal(edge.y, 700);
+});
+
+test('metadata sanitizing trims and caps', () => {
+  assert.equal(sanitizeMetadataValue('  My   Title  '), 'My Title');
+  assert.equal(sanitizeMetadataValue('x'.repeat(400)).length, 300);
+  const cleaned = cleanMetadata({ title: ' T ', author: '', subject: 'S', creator: 'C', keywords: 'k', producer: 'P' });
+  assert.deepEqual(cleaned, { title: 'T', author: '', subject: 'S', creator: 'C', keywords: 'k', producer: 'P' });
+});
+
+test('pdfVersionFromHeader finds version or null', () => {
+  assert.equal(pdfVersionFromHeader('%PDF-1.7\n...'), '1.7');
+  assert.equal(pdfVersionFromHeader('junk %PDF-2.0'), '2.0');
+  assert.equal(pdfVersionFromHeader('no header'), null);
+});
+
+test('pageSizeLabel names known sizes and falls back to mm', () => {
+  assert.equal(pageSizeLabel(595.28, 841.89), 'A4');
+  assert.equal(pageSizeLabel(841.89, 595.28), 'A4');
+  assert.equal(pageSizeLabel(612, 792), 'Letter');
+  assert.match(pageSizeLabel(400, 300), /mm/);
+});
+
+test('toGrayscaleValue handles luma, contrast and B&W', () => {
+  assert.equal(toGrayscaleValue(255, 0, 0, 0, false), Math.round(0.299 * 255));
+  assert.equal(toGrayscaleValue(255, 255, 255, 0, false), 255);
+  assert.equal(toGrayscaleValue(0, 0, 0, 0, false), 0);
+  assert.equal(toGrayscaleValue(200, 200, 200, 0, true), 255);
+  assert.equal(toGrayscaleValue(50, 50, 50, 0, true), 0);
+  assert.ok(toGrayscaleValue(200, 200, 200, 60, false) >= 200);
+  assert.ok(toGrayscaleValue(200, 200, 200, -60, false) < 200);
 });
 
 test('fileStem sanitizes names', () => {

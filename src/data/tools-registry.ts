@@ -3,7 +3,8 @@ export type ToolId =
   | 'merge' | 'split' | 'compress' | 'images'
   | 'imagestopdf' | 'extracttext' | 'texttopdf'
   | 'organizepages' | 'rotatepages' | 'croppages'
-  | 'signpdf' | 'watermarkpdf' | 'pagenumbers';
+  | 'signpdf' | 'watermarkpdf' | 'pagenumbers'
+  | 'pdfmetadata' | 'grayscalepdf' | 'pdfinspector';
 export type TrustPage = 'about' | 'contact' | 'privacy' | 'terms';
 
 export const LOCALES: { code: Locale; label: string; native: string }[] = [
@@ -82,6 +83,21 @@ export const TOOLS: { id: ToolId; slugs: Record<Locale, string>; glyph: string }
     id: 'pagenumbers',
     glyph: '#',
     slugs: { en: 'add-page-numbers-pdf', hi: 'add-page-numbers-pdf', es: 'numeros-pagina-pdf', de: 'seitenzahlen-pdf', fr: 'numeros-de-page-pdf', pt: 'numeros-pagina-pdf' },
+  },
+  {
+    id: 'pdfmetadata',
+    glyph: 'ℹ',
+    slugs: { en: 'pdf-metadata-editor', hi: 'pdf-metadata-editor', es: 'editar-metadatos-pdf', de: 'pdf-metadaten-bearbeiten', fr: 'editer-metadonnees-pdf', pt: 'editar-metadados-pdf' },
+  },
+  {
+    id: 'grayscalepdf',
+    glyph: '◐',
+    slugs: { en: 'grayscale-pdf', hi: 'grayscale-pdf', es: 'pdf-gris', de: 'pdf-graustufen', fr: 'pdf-niveaux-gris', pt: 'pdf-cinza' },
+  },
+  {
+    id: 'pdfinspector',
+    glyph: '⌕',
+    slugs: { en: 'pdf-inspector', hi: 'pdf-inspector', es: 'inspector-pdf', de: 'pdf-inspektor', fr: 'inspecteur-pdf', pt: 'inspetor-pdf' },
   },
 ];
 

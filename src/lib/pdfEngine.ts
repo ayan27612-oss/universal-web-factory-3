@@ -338,6 +338,63 @@ export function tileCenters(pageW: number, pageH: number, stepX: number, stepY: 
   return centers;
 }
 
+// ---------- Metadata / Inspector / Grayscale helpers ----------
+
+export const METADATA_FIELDS = ['title', 'author', 'subject', 'creator', 'keywords', 'producer'] as const;
+export type MetadataField = (typeof METADATA_FIELDS)[number];
+export type MetadataRecord = Record<MetadataField, string>;
+
+export function sanitizeMetadataValue(v: string, maxLen = 300): string {
+  return (v ?? '').replace(/\s+/g, ' ').trim().slice(0, maxLen);
+}
+
+export function cleanMetadata(rec: MetadataRecord): MetadataRecord {
+  const out = {} as MetadataRecord;
+  for (const f of METADATA_FIELDS) out[f] = sanitizeMetadataValue(rec[f] ?? '');
+  return out;
+}
+
+/** Extract "%PDF-x.y" version from raw header text; returns "x.y" or null. */
+export function pdfVersionFromHeader(text: string): string | null {
+  const m = (text ?? '').slice(0, 2048).match(/%PDF-(\d+\.\d+)/);
+  return m ? m[1] : null;
+}
+
+const KNOWN_SIZES: { name: string; w: number; h: number }[] = [
+  { name: 'A4', w: 595.28, h: 841.89 },
+  { name: 'Letter', w: 612, h: 792 },
+  { name: 'Legal', w: 612, h: 1008 },
+  { name: 'A5', w: 419.53, h: 595.28 },
+  { name: 'Tabloid', w: 792, h: 1224 },
+];
+
+/** Human label for a page size: known paper names when within ~3pt, else mm dimensions. */
+export function pageSizeLabel(wPt: number, hPt: number): string {
+  const w = Number.isFinite(wPt) && wPt > 0 ? wPt : 612;
+  const h = Number.isFinite(hPt) && hPt > 0 ? hPt : 792;
+  for (const s of KNOWN_SIZES) {
+    const tol = 3;
+    if ((Math.abs(w - s.w) <= tol && Math.abs(h - s.h) <= tol) || (Math.abs(w - s.h) <= tol && Math.abs(h - s.w) <= tol)) {
+      return s.name;
+    }
+  }
+  const mm = (pt: number) => Math.round((pt * 25.4) / 72);
+  return `${mm(w)}×${mm(h)} mm`;
+}
+
+/** Grayscale (luma) with contrast −60…+60, or hard B&W threshold when blackAndWhite=true. */
+export function toGrayscaleValue(r: number, g: number, b: number, contrast: number, blackAndWhite: boolean): number {
+  const rr = clampRange(Number.isFinite(r) ? r : 0, 0, 255, 0);
+  const gg = clampRange(Number.isFinite(g) ? g : 0, 0, 255, 0);
+  const bb = clampRange(Number.isFinite(b) ? b : 0, 0, 255, 0);
+  const gray = 0.299 * rr + 0.587 * gg + 0.114 * bb;
+  if (blackAndWhite) return gray >= 140 ? 255 : 0;
+  const c = clampRange(Number.isFinite(contrast) ? contrast : 0, -60, 60, 0);
+  const factor = (100 + c) / 100;
+  const adjusted = (gray - 128) * factor + 128;
+  return Math.round(Math.max(0, Math.min(255, adjusted)));
+}
+
 /** Convert preview fractions (0..1 from top-left) to centered placement on a PDF page. */
 export function centeredRect(fx: number, fy: number, pageW: number, pageH: number, boxW: number, boxH: number): PdfRect {
   const w = Number.isFinite(pageW) && pageW > 0 ? pageW : 612;

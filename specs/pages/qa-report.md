@@ -45,3 +45,8 @@ Date: 2026-12-18 · Project type: tool-website · Languages: en, hi, es, de, fr,
 - New: Sign PDF (draw/type/upload PNG, click-drag placement, this-page/all-pages), Add Watermark to PDF (text/image, opacity/angle/font size, center/tile), Add Page Numbers to PDF (6 positions, plain/`1 / N`/`Page 1 of N`, start number, font size, margin, skip-first).
 - Gatekeeper: /sign-pdf, /add-watermark-pdf, /add-page-numbers-pdf 45/45 each; localized samples 42/42; / and /organize-pdf-pages still 45/45.
 - Browser functional tests: typed cursive signature placed and exported (3-page PDF); drawn signature exported (2-page PDF); watermark tile export text-extracted as DRAFTXYZ tiles on every page; page numbers with start=5 extracted as "Page 5 of 3 / 6 of 3 / 7 of 3". Unit tests 21/21.
+
+## Addendum 4 — Metadata / Grayscale / Inspector (126 pages total)
+- New: Edit & Strip PDF Metadata (Title/Author/Subject/Creator/Keywords/Producer + dates, wipe-all), Grayscale / Black & White Converter (pdfjs render, luma/threshold + contrast, live before/after, size readout), PDF Inspector & Page Counter (size, pages, version, metadata, grouped page sizes).
+- Gatekeeper: /pdf-metadata-editor, /grayscale-pdf, /pdf-inspector 45/45 each; localized samples 42/42; / and /sign-pdf still 45/45.
+- Browser functional tests with a metadata-bearing mixed-size sample (A4 + Letter): inspector reported title/author/A4/Letter/version; metadata wipe+edit exported Title="Public Doc" with author/creator/keywords blank; B&W conversion exported 2 pages at original dimensions with before/after readout. Unit tests 25/25.
