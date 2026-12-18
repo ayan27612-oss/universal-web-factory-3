@@ -376,6 +376,78 @@
     {
       "route": "/pt/cortar-paginas-pdf",
       "title": "Crop PDF Pages (pt)"
+    },
+    {
+      "route": "/sign-pdf",
+      "title": "Sign PDF (en)"
+    },
+    {
+      "route": "/add-watermark-pdf",
+      "title": "Add Watermark to PDF (en)"
+    },
+    {
+      "route": "/add-page-numbers-pdf",
+      "title": "Add Page Numbers to PDF (en)"
+    },
+    {
+      "route": "/hi/sign-pdf",
+      "title": "Sign PDF (hi)"
+    },
+    {
+      "route": "/hi/add-watermark-pdf",
+      "title": "Add Watermark to PDF (hi)"
+    },
+    {
+      "route": "/hi/add-page-numbers-pdf",
+      "title": "Add Page Numbers to PDF (hi)"
+    },
+    {
+      "route": "/es/firmar-pdf",
+      "title": "Sign PDF (es)"
+    },
+    {
+      "route": "/es/marca-agua-pdf",
+      "title": "Add Watermark to PDF (es)"
+    },
+    {
+      "route": "/es/numeros-pagina-pdf",
+      "title": "Add Page Numbers to PDF (es)"
+    },
+    {
+      "route": "/de/pdf-signieren",
+      "title": "Sign PDF (de)"
+    },
+    {
+      "route": "/de/wasserzeichen-pdf",
+      "title": "Add Watermark to PDF (de)"
+    },
+    {
+      "route": "/de/seitenzahlen-pdf",
+      "title": "Add Page Numbers to PDF (de)"
+    },
+    {
+      "route": "/fr/signer-pdf",
+      "title": "Sign PDF (fr)"
+    },
+    {
+      "route": "/fr/filigrane-pdf",
+      "title": "Add Watermark to PDF (fr)"
+    },
+    {
+      "route": "/fr/numeros-de-page-pdf",
+      "title": "Add Page Numbers to PDF (fr)"
+    },
+    {
+      "route": "/pt/assinar-pdf",
+      "title": "Sign PDF (pt)"
+    },
+    {
+      "route": "/pt/marca-dagua-pdf",
+      "title": "Add Watermark to PDF (pt)"
+    },
+    {
+      "route": "/pt/numeros-pagina-pdf",
+      "title": "Add Page Numbers to PDF (pt)"
     }
   ],
   "tools": [
@@ -428,6 +500,21 @@
       "route": "/crop-pdf-pages",
       "slug": "crop-pdf-pages",
       "name": "Crop PDF Pages"
+    },
+    {
+      "route": "/sign-pdf",
+      "slug": "sign-pdf",
+      "name": "Sign PDF"
+    },
+    {
+      "route": "/add-watermark-pdf",
+      "slug": "add-watermark-pdf",
+      "name": "Add Watermark to PDF"
+    },
+    {
+      "route": "/add-page-numbers-pdf",
+      "slug": "add-page-numbers-pdf",
+      "name": "Add Page Numbers to PDF"
     }
   ]
 }

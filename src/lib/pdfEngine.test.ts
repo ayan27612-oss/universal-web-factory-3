@@ -21,6 +21,14 @@ import {
   clampCropPercents,
   rectFromPercentCrop,
   moveItem,
+  clampOpacity,
+  clampRange,
+  clampStartNumber,
+  formatPageNumber,
+  pageNumberPoint,
+  rotatedStart,
+  tileCenters,
+  centeredRect,
 } from './pdfEngine';
 
 test('formatBytes handles zero, NaN and units', () => {
@@ -129,6 +137,51 @@ test('moveItem reorders without mutating', () => {
   assert.deepEqual(moveItem(a, 0, 2), [2, 3, 1]);
   assert.deepEqual(moveItem(a, 5, 0), [1, 2, 3]);
   assert.deepEqual(a, [1, 2, 3]);
+});
+
+test('clamps are safe', () => {
+  assert.equal(clampOpacity(0), 0.05);
+  assert.equal(clampOpacity(5), 1);
+  assert.equal(clampOpacity(Number.NaN), 0.3);
+  assert.equal(clampRange(999, 0, 40, 8), 40);
+  assert.equal(clampStartNumber(0), 1);
+  assert.equal(clampStartNumber(3.9), 3);
+});
+
+test('formatPageNumber renders all kinds', () => {
+  assert.equal(formatPageNumber('plain', 2, 9, 'Page', 'of'), '2');
+  assert.equal(formatPageNumber('slash', 2, 9, 'Page', 'of'), '2 / 9');
+  assert.equal(formatPageNumber('pageOf', 2, 9, 'Page', 'of'), 'Page 2 of 9');
+});
+
+test('pageNumberPoint places corners and center', () => {
+  const bl = pageNumberPoint('bottom-left', 600, 800, 36, 50, 11);
+  assert.equal(bl.x, 36);
+  assert.ok(bl.y > 36 && bl.y < 50);
+  const tc = pageNumberPoint('top-center', 600, 800, 36, 50, 11);
+  assert.equal(tc.x, 275);
+  assert.equal(tc.y, 800 - 36 - 11);
+  const br = pageNumberPoint('bottom-right', 600, 800, 36, 50, 11);
+  assert.equal(br.x, 600 - 36 - 50);
+});
+
+test('rotatedStart compensates rotation', () => {
+  assert.deepEqual(rotatedStart(100, 200, 40, 20, 0), { x: 80, y: 190 });
+  const r = rotatedStart(0, 0, 40, 20, 90);
+  assert.ok(Math.abs(r.x - 10) < 1e-9 && Math.abs(r.y + 20) < 1e-9);
+});
+
+test('tileCenters covers the page', () => {
+  const cs = tileCenters(600, 800, 200, 200);
+  assert.ok(cs.length >= 12);
+  assert.ok(cs.every((c) => c.x > 0 && c.y > 0));
+});
+
+test('centeredRect clamps inside the page', () => {
+  assert.deepEqual(centeredRect(0.5, 0.5, 600, 800, 200, 100), { x: 200, y: 350, width: 200, height: 100 });
+  const edge = centeredRect(0, 0, 600, 800, 200, 100);
+  assert.equal(edge.x, 0);
+  assert.equal(edge.y, 700);
 });
 
 test('fileStem sanitizes names', () => {

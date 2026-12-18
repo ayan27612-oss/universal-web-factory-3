@@ -4,6 +4,8 @@ import ErrorBoundary from '../preact/ErrorBoundary';
 import PdfTool from '../preact/PdfTool';
 import ToolsPlus from '../preact/ToolsPlus';
 import PageTools from '../preact/PageTools';
+import StampTools from '../preact/StampTools';
+import { isPlus3, getPlus3 } from '../../data/i18n-plus3';
 import { isPlus2, getPlus2 } from '../../data/i18n-plus2';
 import { getToolMeta, getPlus, isPlus } from '../../data/i18n-plus';
 import { getContent } from '../../data/i18n';
@@ -15,6 +17,7 @@ const c = getContent(locale);
 const tool = getToolMeta(locale, toolId);
 const plusTool = isPlus(toolId);
 const plus2Tool = isPlus2(toolId);
+const plus3Tool = isPlus3(toolId);
 const site = 'https://pdfnest.pages.dev';
 const url = `${site}${toolPath(locale, toolId)}`;
 const faqs = tool.faqs;
@@ -57,7 +60,7 @@ const related = TOOLS.filter((t) => t.id !== toolId);
     <p class="mt-3 max-w-2xl text-lg text-[#5C5347]">{tool.desc}</p>
     <div class="mt-7" id="workspace">
       <ErrorBoundary client:load>
-        {plus2Tool ? <PageTools client:load toolId={toolId} ui={c.ui} plus={getPlus2(locale).ui} /> : plusTool ? <ToolsPlus client:load toolId={toolId} ui={c.ui} plus={getPlus(locale).ui} /> : <PdfTool client:load toolId={toolId} ui={c.ui} />}
+        {plus3Tool ? <StampTools client:load toolId={toolId} ui={c.ui} plus={getPlus3(locale).ui} /> : plus2Tool ? <PageTools client:load toolId={toolId} ui={c.ui} plus={getPlus2(locale).ui} /> : plusTool ? <ToolsPlus client:load toolId={toolId} ui={c.ui} plus={getPlus(locale).ui} /> : <PdfTool client:load toolId={toolId} ui={c.ui} />}
       </ErrorBoundary>
     </div>
   </section>

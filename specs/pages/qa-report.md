@@ -40,3 +40,8 @@ Date: 2026-12-18 · Project type: tool-website · Languages: en, hi, es, de, fr,
 - New: Organize & Delete PDF Pages, Rotate PDF Pages, Crop PDF Pages across en/hi/es/de/fr/pt.
 - Gatekeeper: /organize-pdf-pages 45/45, /rotate-pdf-pages 45/45, /crop-pdf-pages 45/45, localized samples (/es/organizar-paginas-pdf, /de/pdf-seiten-drehen, /fr/recadrer-pages-pdf, /hi/crop-pdf-pages, /pt/girar-paginas-pdf) 42/42 each; / still passes.
 - Browser functional tests: organize reorder+duplicate+delete produced correct page sequence; rotate-all 90° + per-page 180° exported rotations [180,90,90]; crop top 20% exported mediabox 336x216 from 400x300 original. Unit tests 15/15.
+
+## Addendum 3 — Sign / Watermark / Page Numbers (108 pages total)
+- New: Sign PDF (draw/type/upload PNG, click-drag placement, this-page/all-pages), Add Watermark to PDF (text/image, opacity/angle/font size, center/tile), Add Page Numbers to PDF (6 positions, plain/`1 / N`/`Page 1 of N`, start number, font size, margin, skip-first).
+- Gatekeeper: /sign-pdf, /add-watermark-pdf, /add-page-numbers-pdf 45/45 each; localized samples 42/42; / and /organize-pdf-pages still 45/45.
+- Browser functional tests: typed cursive signature placed and exported (3-page PDF); drawn signature exported (2-page PDF); watermark tile export text-extracted as DRAFTXYZ tiles on every page; page numbers with start=5 extracted as "Page 5 of 3 / 6 of 3 / 7 of 3". Unit tests 21/21.

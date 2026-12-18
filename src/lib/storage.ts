@@ -11,6 +11,13 @@ export interface StoredSettings {
   pageSize?: string;
   margin?: number;
   mdMode?: string;
+  wmAngle?: number;
+  wmOpacity?: number;
+  pnPosition?: string;
+  pnFormat?: string;
+  pnFont?: number;
+  pnMargin?: number;
+  pnSkipFirst?: boolean;
 }
 
 export function loadSettings(): StoredSettings {

@@ -271,3 +271,82 @@ export function moveItem<T>(arr: T[], from: number, to: number): T[] {
   next.splice(to, 0, it);
   return next;
 }
+
+// ---------- Sign / Watermark / Page-number helpers ----------
+
+export function clampOpacity(o: number): number {
+  if (!Number.isFinite(o)) return 0.3;
+  return Math.max(0.05, Math.min(1, o));
+}
+
+export function clampRange(v: number, min: number, max: number, fallback: number): number {
+  if (!Number.isFinite(v)) return fallback;
+  return Math.max(min, Math.min(max, v));
+}
+
+export function clampStartNumber(n: number): number {
+  if (!Number.isFinite(n)) return 1;
+  return Math.max(1, Math.min(9999, Math.floor(n)));
+}
+
+export type PageNumFormat = 'plain' | 'slash' | 'pageOf';
+
+export function formatPageNumber(kind: PageNumFormat, current: number, total: number, pageWord: string, ofWord: string): string {
+  const cur = clampStartNumber(current);
+  const tot = Math.max(1, Math.floor(Number.isFinite(total) ? total : 1));
+  if (kind === 'slash') return `${cur} / ${tot}`;
+  if (kind === 'pageOf') return `${pageWord} ${cur} ${ofWord} ${tot}`;
+  return `${cur}`;
+}
+
+export type PageNumPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
+
+/** Baseline start point (pdf-lib coords, bottom-left origin) for a page-number string. */
+export function pageNumberPoint(pos: PageNumPosition, pageW: number, pageH: number, margin: number, textW: number, fontSize: number): { x: number; y: number } {
+  const m = Math.max(0, Math.min(144, Number.isFinite(margin) ? margin : 36));
+  const w = Number.isFinite(pageW) && pageW > 0 ? pageW : 612;
+  const h = Number.isFinite(pageH) && pageH > 0 ? pageH : 792;
+  const tw = Math.max(0, Number.isFinite(textW) ? textW : 0);
+  const fs = Math.max(1, Number.isFinite(fontSize) ? fontSize : 11);
+  let x = m;
+  if (pos.endsWith('center')) x = (w - tw) / 2;
+  else if (pos.endsWith('right')) x = w - m - tw;
+  const y = pos.startsWith('top') ? h - m - fs : m + fs * 0.35;
+  return { x, y };
+}
+
+/** Start point so a w×h box rotated by angleDeg (about its center) ends up centered at (cx, cy). */
+export function rotatedStart(cx: number, cy: number, w: number, h: number, angleDeg: number): { x: number; y: number } {
+  const rad = (angleDeg * Math.PI) / 180;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  const lx = w / 2;
+  const ly = h / 2;
+  return { x: cx - (lx * c - ly * s), y: cy - (lx * s + ly * c) };
+}
+
+/** Grid of tile centers covering a page (with a small overflow margin). */
+export function tileCenters(pageW: number, pageH: number, stepX: number, stepY: number): { x: number; y: number }[] {
+  const sx = Math.max(24, Number.isFinite(stepX) ? stepX : 240);
+  const sy = Math.max(24, Number.isFinite(stepY) ? stepY : 160);
+  const w = Number.isFinite(pageW) && pageW > 0 ? pageW : 612;
+  const h = Number.isFinite(pageH) && pageH > 0 ? pageH : 792;
+  const centers: { x: number; y: number }[] = [];
+  for (let y = sy / 2; y < h + sy; y += sy) {
+    for (let x = sx / 2; x < w + sx; x += sx) centers.push({ x, y });
+  }
+  return centers;
+}
+
+/** Convert preview fractions (0..1 from top-left) to centered placement on a PDF page. */
+export function centeredRect(fx: number, fy: number, pageW: number, pageH: number, boxW: number, boxH: number): PdfRect {
+  const w = Number.isFinite(pageW) && pageW > 0 ? pageW : 612;
+  const h = Number.isFinite(pageH) && pageH > 0 ? pageH : 792;
+  const bw = Math.max(1, Math.min(Number.isFinite(boxW) ? boxW : 1, w));
+  const bh = Math.max(1, Math.min(Number.isFinite(boxH) ? boxH : 1, h));
+  const cx = Math.max(0, Math.min(1, Number.isFinite(fx) ? fx : 0.5)) * w;
+  const cyTop = Math.max(0, Math.min(1, Number.isFinite(fy) ? fy : 0.5)) * h;
+  const x = Math.max(0, Math.min(w - bw, cx - bw / 2));
+  const y = Math.max(0, Math.min(h - bh, h - cyTop - bh / 2));
+  return { x, y, width: bw, height: bh };
+}

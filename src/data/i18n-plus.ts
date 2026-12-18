@@ -1,5 +1,6 @@
 import { getContent, type Faq, type LocaleContent } from './i18n';
 import { getToolMeta2 } from './i18n-plus2';
+import { getToolMeta3 } from './i18n-plus3';
 import type { Locale, ToolId } from './tools-registry';
 
 export type PlusToolId = 'imagestopdf' | 'extracttext' | 'texttopdf';
@@ -360,6 +361,8 @@ export function getPlus(locale: Locale): PlusLocale {
 export interface ToolMeta { name: string; desc: string; guides: string[]; faqs: Faq[] }
 
 export function getToolMeta(locale: Locale, id: ToolId): ToolMeta {
+  const plus3 = getToolMeta3(locale, id);
+  if (plus3) return plus3;
   const plus2 = getToolMeta2(locale, id);
   if (plus2) return plus2;
   const c: LocaleContent = getContent(locale);

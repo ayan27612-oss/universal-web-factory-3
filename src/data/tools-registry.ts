@@ -2,7 +2,8 @@ export type Locale = 'en' | 'hi' | 'es' | 'de' | 'fr' | 'pt';
 export type ToolId =
   | 'merge' | 'split' | 'compress' | 'images'
   | 'imagestopdf' | 'extracttext' | 'texttopdf'
-  | 'organizepages' | 'rotatepages' | 'croppages';
+  | 'organizepages' | 'rotatepages' | 'croppages'
+  | 'signpdf' | 'watermarkpdf' | 'pagenumbers';
 export type TrustPage = 'about' | 'contact' | 'privacy' | 'terms';
 
 export const LOCALES: { code: Locale; label: string; native: string }[] = [
@@ -66,6 +67,21 @@ export const TOOLS: { id: ToolId; slugs: Record<Locale, string>; glyph: string }
     id: 'croppages',
     glyph: '⛶',
     slugs: { en: 'crop-pdf-pages', hi: 'crop-pdf-pages', es: 'recortar-paginas-pdf', de: 'pdf-seiten-zuschneiden', fr: 'recadrer-pages-pdf', pt: 'cortar-paginas-pdf' },
+  },
+  {
+    id: 'signpdf',
+    glyph: '✍',
+    slugs: { en: 'sign-pdf', hi: 'sign-pdf', es: 'firmar-pdf', de: 'pdf-signieren', fr: 'signer-pdf', pt: 'assinar-pdf' },
+  },
+  {
+    id: 'watermarkpdf',
+    glyph: '◍',
+    slugs: { en: 'add-watermark-pdf', hi: 'add-watermark-pdf', es: 'marca-agua-pdf', de: 'wasserzeichen-pdf', fr: 'filigrane-pdf', pt: 'marca-dagua-pdf' },
+  },
+  {
+    id: 'pagenumbers',
+    glyph: '#',
+    slugs: { en: 'add-page-numbers-pdf', hi: 'add-page-numbers-pdf', es: 'numeros-pagina-pdf', de: 'seitenzahlen-pdf', fr: 'numeros-de-page-pdf', pt: 'numeros-pagina-pdf' },
   },
 ];
 
