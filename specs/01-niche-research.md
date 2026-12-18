@@ -1,28 +1,33 @@
-# We Love PDF — Niche Research
+# Niche Research — Ayan Freelance Portfolio Landing Page
 
-## Brand
-**We Love PDF** — pages nest together: merge many files into one nest, split one into many. Short, pronounceable in all six launch languages, no accent-sensitive spelling, fits a folded-page mark. Domain placeholder: welovepdf.pages.dev.
+Project requested: "Help Me Build A Portfolio Landing Page For Me I'm Starting Freelancing So"
+Classification: `landing-page` (single-offer conversion page for one founder-developer, one primary CTA: start a project / email Ayan).
 
-## Competitors researched (pattern study)
-- **Smallpdf** — excellent one-task clarity and drag-drop, but heavy branding, account nudges, and server uploads on free tier. Trust gap: files leave the device.
-- **iLovePDF** — huge tool catalogue, fast flows; cluttered with upsells, ads and "premium" walls between user and download.
-- **BentoPDF** — privacy-first, local processing, minimalist; proves demand for zero-upload tools, but sparse guidance and a developer-tool feel that intimidates non-technical users.
-- **Stirling-PDF** — powerful self-hosted suite; overwhelming interface, many options visible at once, not approachable for office/assignment users.
-- **Sejda / PDF24** — strong split/merge range syntax; dated surfaces, popups, upload queues.
+## Target audience
+- Founders, coaches, cafés/restaurants, local service businesses, students/startups in India and remote worldwide who need a first credible website quickly and cannot afford agency retainers.
+- They arrive anxious: "Is this person legit? How much will it cost? How long? What if I need changes after launch?"
+- Emotional signal that converts: a real named person with a real face, plain prices/timelines, direct email, honest "starting out" positioning framed as an advantage (direct access, low overhead, fast iteration) — not fake logos/testimonials.
 
-## Gaps We Love PDF exploits
-1. **Zero-upload as the headline, not a footnote** — every tool says 100% local before the dropzone; no accounts, no queues, no "sign in to download".
-2. **Clutter-free single task per page** — one workspace above the fold, realistic named presets, guide + FAQs below for search intent.
-3. **Six languages with real dedicated URLs** — most local-first tools are English-only; localized slugs (unir-pdf, pdf-zusammenfuegen…) match how users actually search.
-4. **Transparent numbers** — page counts, before/after bytes and DPI are always visible in mono type, so users trust what the tool did.
+## Competitor benchmarks & gaps
+- **Framer/Webflow freelancer templates:** beautiful but generic purple-gradient SaaS heroes, no pricing, no process, stock photos. Gap: no trust specifics.
+- **Upwork/Fiverr profiles:** price anchors exist but buried in marketplace fees, star-chasing, copy-pasted gigs. Gap: client talks to a platform, not a person.
+- **Contra / personal portfolio sites:** strong visual craft, weak conversion — visitors admire work, find no next step.
+- **Agency sites:** credibility (logos, case numbers) beginners honestly cannot claim. Copying them = detectable fake proof.
 
-## Audience
-Students (assignment PDFs), office workers (contracts, invoices), freelancers (deliverables), and privacy-conscious users handling IDs/tax forms. Emotional signal: calm paperwork competence — a tidy desk, not a tech dashboard.
+Our gap to own (honestly): live, working studio builds (16-tool PDF suite built & shipped from this same factory, this portfolio itself), transparent starting prices, an interactive estimator, and direct founder access with a 24h response promise.
 
-## SEO targets
-- Primary: "merge pdf" (and localized equivalents: unir pdf, pdf zusammenfügen, fusionner pdf, juntar pdf, pdf merge hindi)
-- Secondary: split pdf by page range, compress pdf online free, pdf to jpg/png converter, extract pdf pages, remove pdf pages, pdf tools no upload / without sign up.
-- Strategy: one static URL per language per tool with translated H1, guide and FAQ; hreflang + x-default; WebApplication/FAQPage schema per tool.
+## SEO keywords
+- Primary: `freelance web developer for small business`
+- Secondary: `hire freelance website developer India`, `landing page designer for startups`, `affordable business website developer`, `freelance portfolio website developer Ayan`, `web developer for cafes and coaches`, `fast static website developer Astro`, `website cost estimator freelance`
 
-## Conversion / utility strategy
-Zero-click start: dropzone is the first interactive element; presets pre-selected; every action ends in an instant local download. Trust suite (about/contact/privacy/terms in six languages) reinforces the privacy promise. No ads, no accounts, no coming-soon clutter.
+## Conversion strategy (above-the-fold in 5 seconds)
+1. Who: Ayan, Founder & Developer (photo visible above fold).
+2. What: fast landing pages / business websites / web tools that turn visitors into enquiries.
+3. Proof: live studio builds linked as demonstrations, not invented clients.
+4. Price/timeline anchor: "from ₹9,999 · most landing pages live in 5–7 days" + interactive estimator that builds a mailto enquiry.
+5. One action: email Ayan (`ayan.careers.123@gmail.com`) or copy it in one click. No fake contact form, no backend.
+
+## Trust & honesty rules for this niche
+- No fabricated testimonials, client logos, years-of-experience, or "100+ happy clients".
+- Availability stated plainly ("currently taking new projects", honest capacity).
+- Every claim on the page is verifiable on the page (builds you can open, estimator you can press).

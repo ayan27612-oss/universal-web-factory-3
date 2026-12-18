@@ -21,8 +21,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: unknown): void {
-    // Keep the tool usable: log only, render a recoverable fallback.
-    console.error('We Love PDF island error:', error);
+    console.error('Estimator island error:', error);
   }
 
   reset = (): void => {
@@ -32,16 +31,16 @@ export default class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div class="rounded-2xl border border-(--color-line) bg-(--color-sheet) p-6 text-center" role="alert">
-          <p class="font-display text-xl text-(--color-ink)">The tool hit a snag</p>
+        <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6 text-center" role="alert">
+          <p class="font-display text-xl font-bold text-(--color-ink)">The estimator hit a snag</p>
           <p class="mx-auto mt-2 max-w-md text-sm text-(--color-ink-soft)">
-            {this.state.message} Try reloading the page — your file was only ever in this tab, so
-            nothing was sent anywhere.
+            {this.state.message} Nothing was sent anywhere — try again, or simply email{' '}
+            <span class="whitespace-nowrap font-semibold">ayan.careers.123@gmail.com</span> with your project idea.
           </p>
           <button
             type="button"
             onClick={this.reset}
-            class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-accent) px-6 text-sm font-semibold text-white transition hover:bg-(--color-accent-deep)"
+            class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-accent-deep) px-6 text-sm font-bold text-white transition hover:bg-(--color-ink)"
           >
             Try again
           </button>

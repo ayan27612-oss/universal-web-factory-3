@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pixeltrim.pages.dev/sitemap-index.xml
+Sitemap: https://universal-web-factory-3.pages.dev/sitemap-index.xml

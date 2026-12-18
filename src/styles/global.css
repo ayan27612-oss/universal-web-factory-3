@@ -1,55 +1,36 @@
-@import "@fontsource/fraunces/600.css";
-@import "@fontsource/fraunces/700.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/700.css";
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f1e7;
-  --color-sheet: #fffdf8;
-  --color-ink: #211a13;
-  --color-ink-soft: #5c5347;
-  --color-body: #3e372d;
-  --color-cream: #fbf7ed;
-  --color-accent: #9a3412;
-  --color-accent-deep: #7c2d12;
+  --color-paper: #faf6ee;
+  --color-sheet: #ffffff;
+  --color-ink: #171512;
+  --color-ink-soft: #5e574d;
+  --color-body: #332e27;
+  --color-accent: #c2410c;
+  --color-accent-deep: #9a3412;
   --color-accent-text: #9a3412;
-  --color-savings: #115e59;
-  --color-savings-text: #115e59;
-  --color-savings-deep: #0b4f4a;
-  --color-line: #e3d9c4;
-  --color-inkbg: #211a13;
-  --color-onink: #fffdf8;
-  --color-night: #211a13;
-  --color-night-text: #f6f1e7;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", "Noto Sans Devanagari", "Nirmala UI", ui-sans-system, system-ui, sans-serif;
+  --color-avail: #12795b;
+  --color-line: #e7dcc6;
+  --color-deep: #171512;
+  --color-ondeep: #faf6ee;
+  --color-mute-deep: #c9bfa9;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
   color-scheme: light;
-}
-
-/* Dark theme: warm near-black paper, lifted sheet surfaces, lighter accent text for AA contrast. */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --color-paper: #161210;
-  --color-sheet: #251e17;
-  --color-ink: #f4ecdc;
-  --color-ink-soft: #c0af94;
-  --color-body: #e9decb;
-  --color-cream: #2b231b;
-  --color-accent-text: #e8845c;
-  --color-savings-text: #6fd3c5;
-  --color-line: #44382a;
-  --color-inkbg: #e9dfc9;
-  --color-onink: #211a13;
 }
 
 body {
@@ -59,20 +40,30 @@ body {
   overflow-x: hidden;
 }
 
-/* Transparency checkerboard behind image previews (photo-editor convention). */
-.checkerboard {
-  background-color: #fffdf8;
-  background-image:
-    linear-gradient(45deg, #ede6d6 25%, transparent 25%),
-    linear-gradient(-45deg, #ede6d6 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #ede6d6 75%),
-    linear-gradient(-45deg, transparent 75%, #ede6d6 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-}
-
 .font-display {
   font-family: var(--font-display);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgb(250 246 238 / 0.055) 31px,
+    rgb(250 246 238 / 0.055) 32px
+  );
+}
+
+.hard-shadow {
+  box-shadow: 10px 10px 0 0 #c2410c;
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

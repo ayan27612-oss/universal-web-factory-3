@@ -1,4 +1,90 @@
 ---
-import TrustPage from '../components/pages/TrustPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+const email = 'ayan.careers.123@gmail.com';
+const updated = '18 December 2026';
 ---
-<TrustPage locale="en" page="privacy" />
+
+<BaseLayout
+  title="Privacy Policy | Ayan — Freelance Developer"
+  description="Privacy policy for Ayan's freelance developer portfolio: no accounts, no tracking cookies, estimator runs locally in your browser. Questions: ayan.careers.123@gmail.com."
+>
+  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
+    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Privacy Policy</p>
+    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Your privacy, in plain language.</h1>
+    <p class="mt-3 text-sm font-bold text-(--color-ink-soft)">Last updated: {updated}</p>
+
+    <div class="mt-6 space-y-5 leading-relaxed text-(--color-ink-soft)">
+      <p>
+        This Privacy Policy explains what happens to information when you visit this website — the portfolio and enquiry site of
+        Ayan, an independent freelance developer (“I”, “me”). I built this site to be private by design: it is a static website with
+        no user accounts, no comments, no newsletter sign-ups, no advertising, and no tracking cookies of my own. This page tells
+        you exactly what little processing does happen, and why.
+      </p>
+
+      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">1. Information you choose to send me</h2>
+      <p>
+        The only personal information this website ever receives is what you voluntarily send by email to{' '}
+        <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>{' '}
+        — for example your name, contact details, and anything you tell me about your project. The interactive cost estimator on the
+        home page runs entirely in your browser: it stores nothing, sends nothing, and only opens your own email app with a
+        pre-filled message when you choose to press its button. Nothing is transmitted to me until you personally press send in
+        your email app, exactly like any ordinary email. I use enquiry emails solely to reply to you and, if we proceed, to deliver
+        your project — never for unrelated marketing, and I never sell personal information.
+      </p>
+
+      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">2. Information processed automatically by hosting</h2>
+      <p>
+        This site is hosted as static files. Like virtually every website, the hosting provider will process basic technical request
+        data — such as your IP address, browser type, and the time of your visit — in server logs needed to deliver the pages
+        securely and diagnose errors. I do not use these logs to identify or profile individual visitors, and I do not combine them
+        with email enquiries. Fonts are served locally from this site’s own files, so loading a page does not contact Google Fonts
+        or any other third-party font service.
+      </p>
+
+      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">3. Cookies, analytics and advertising</h2>
+      <p>
+        I do not set tracking, analytics, or advertising cookies on this site, and there are no adverts, embeds, social-media
+        widgets, or third-party trackers. Your browser may still store strictly necessary technical data (for example cached files)
+        to load pages efficiently; that stays on your device and is not used to track you across websites.
+      </p>
+
+      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">4. Local browser processing</h2>
+      <p>
+        The cost estimator and the copy-email button run locally in your browser. The estimator keeps your selections only in the
+        page’s memory and forgets them when you close the tab — I do not save them to local storage, cookies, or any server. The
+        copy-email button places my public email address on your clipboard only when you press it, so you can paste it wherever you
+        choose. No project enquiry is created, stored, or sent by this website itself.
+      </p>
+
+      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">5. How long I keep enquiry emails</h2>
+      <p>
+        If you email me and we do not work together, I keep that correspondence only as long as it is useful to answer a follow-up
+        from you, and you may ask me to delete it at any time. If we do work together, project emails are kept for the duration of
+        the project and for a reasonable period afterwards for handover, support, and record-keeping (such as invoices), after which
+        they are deleted or anonymised where the law allows.
+      </p>
+
+      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">6. Your rights</h2>
+      <p>
+        You may ask me at any time what personal information I hold about you, ask for a copy, ask me to correct it, or ask me to
+        delete it. You may also object to processing or ask me to restrict it. To exercise any of these rights, email{' '}
+        <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>{' '}
+        and I will respond personally, normally within a few days. Because I hold so little data, most requests can be answered
+        completely and quickly.
+      </p>
+
+      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">7. Changes to this policy</h2>
+      <p>
+        If the way I handle data ever changes materially — for example if I add analytics — I will update this page and its “last
+        updated” date before the change takes effect. The current policy always lives at <strong class="text-(--color-ink)">/privacy</strong> on this site.
+      </p>
+
+      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">8. Contact</h2>
+      <p>
+        Questions about privacy, or anything on this page? Email Ayan at{' '}
+        <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>.
+        I am the founder and developer behind this site, so your message reaches the person responsible for these decisions directly.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

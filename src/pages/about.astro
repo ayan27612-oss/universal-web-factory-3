@@ -1,4 +1,78 @@
 ---
-import TrustPage from '../components/pages/TrustPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyEmail from '../components/preact/CopyEmail';
+const email = 'ayan.careers.123@gmail.com';
 ---
-<TrustPage locale="en" page="about" />
+
+<BaseLayout
+  title="About Ayan — Founder & Developer | Freelance Web Developer"
+  description="Meet Ayan, Founder & Developer behind fast, affordable websites for small businesses. Starting freelancing with direct founder access, honest prices, and live builds you can try."
+>
+  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
+    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">About</p>
+    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Hi, I’m Ayan — I build websites people actually enquire from.</h1>
+    <p class="mt-4 text-lg leading-relaxed text-(--color-ink-soft)">
+      This site exists for a simple reason: I am starting freelancing as a web developer, and I would rather earn your trust with
+      live work and plain pricing than with a clever sales page. If we work together, you will deal with me directly — the person
+      on this page — from the first email to launch day and beyond.
+    </p>
+
+    <article class="hard-shadow mt-10 flex flex-col gap-6 rounded-3xl bg-(--color-sheet) p-6 sm:flex-row sm:p-8">
+      <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer, smiling at the camera" width="480" height="480" class="aspect-square w-44 shrink-0 rounded-2xl object-cover sm:w-52" />
+      <div class="min-w-0">
+        <h2 class="font-display text-2xl font-bold">Ayan</h2>
+        <p class="mt-0.5 text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Founder &amp; Developer</p>
+        <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">
+          Built and founded by <strong class="text-(--color-ink)">Ayan</strong>, an independent founder and developer focused on crafting
+          fast, thoughtful, and genuinely useful web products. Every project is engineered from the ground up with clean UX, strong
+          performance, and respect for user privacy.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">
+          For this portfolio, that means the same discipline you would get on a client project: a bespoke design built for one
+          audience, a working cost estimator instead of a vague “request a quote”, and this page — with my real photo and a direct
+          email — instead of a stock “team” photo of people who do not exist.
+        </p>
+        <p class="mt-4 text-sm">
+          <span class="font-bold">Email me directly:</span>{' '}
+          <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>
+        </p>
+        <div class="mt-4"><CopyEmail client:load label="Copy Ayan’s email" /></div>
+      </div>
+    </article>
+
+    <h2 class="mt-14 font-display text-3xl font-bold tracking-tight">Why I’m starting freelancing now</h2>
+    <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
+      I have spent my building time shipping real, working products — including a complete multi-tool PDF website with sixteen
+      browser-based tools, built and refined end-to-end by me. Clients repeatedly face the same problems: agency websites that cost
+      more than the business can justify, marketplace gigs where you never learn who is actually building your site, and templates
+      that look impressive but never bring a single enquiry. Starting my own freelance practice is how I fix that for small
+      businesses: one accountable builder, transparent starting prices, a preview you can check on your phone, and a written quote
+      before any money changes hands.
+    </p>
+    <p class="mt-4 leading-relaxed text-(--color-ink-soft)">
+      Being at the start has honest advantages for you. My overhead is deliberately low, so a landing page starts at ₹9,999 rather
+      than a multiple of that. I reply personally, usually within a day. And because every early project becomes part of my
+      reputation, I have every reason to make yours genuinely good — fast-loading, clean on mobile, and easy for your customers to
+      act on. What I will never do is invent testimonials, client logos, or years of experience I do not have. The work on this
+      site is live; try the estimator, open the examples, and judge for yourself.
+    </p>
+
+    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">How I like to work</h2>
+    <ul class="mt-4 space-y-3 leading-relaxed text-(--color-ink-soft)">
+      <li><strong class="text-(--color-ink)">Plain language, written quotes.</strong> You approve scope, price and timeline in writing before we start. No surprise extras.</li>
+      <li><strong class="text-(--color-ink)">Preview first.</strong> You see a private preview on your own phone and request changes before launch, not after.</li>
+      <li><strong class="text-(--color-ink)">You own everything.</strong> Your domain, your files, your content — handed over clearly at launch, with no lock-in.</li>
+      <li><strong class="text-(--color-ink)">Fast and private.</strong> Static, lightweight sites that respect visitors’ privacy and load quickly even on modest connections.</li>
+    </ul>
+
+    <div class="mt-12 rounded-[28px] bg-(--color-deep) px-6 py-10 text-center text-(--color-ondeep)">
+      <h2 class="font-display text-2xl font-bold sm:text-3xl">Have a project in mind?</h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-(--color-mute-deep)">
+        Send two or three lines about your business and what the website needs to do. I reply within 24 hours with honest next steps.
+      </p>
+      <p class="mt-5">
+        <a class="whitespace-nowrap font-display text-lg font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
