@@ -5,16 +5,14 @@ const email = 'ayan.careers.123@gmail.com';
 ---
 
 <BaseLayout
-  title="About Sky Hunter 3D & Ayan — Founder & Developer"
-  description="Meet Ayan, Founder & Developer behind Sky Hunter 3D, a free Three.js bird hunting game. Why a dawn marsh, how the game is built, and how to reach the person who made it."
+  title="About Ayan Games & Ayan — Founder & Developer"
+  description="Meet Ayan, Founder & Developer behind Ayan Games — free Three.js browser games including Sky Hunter 3D (bird hunting) and Tactical Vector FPS (wave shooter). Why these games, how they're built, and how to reach the person who made them."
 >
   <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
     <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">About</p>
-    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Hi, I’m Ayan — I built a marsh you can hunt at dawn.</h1>
+    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Hi, I’m Ayan — I build games you can play in one click.</h1>
     <p class="mt-4 text-lg leading-relaxed text-(--color-ink-soft)">
-      Sky Hunter 3D exists for a simple reason: classic bird-hunting games are all instant fun and terrible websites — download
-      walls, fake play buttons and adverts before the first duck. I wanted the opposite: one honest page where the game is
-      already flying behind the start panel, and pressing Play is the only obstacle between you and your first mallard.
+      Ayan Games exists for a simple reason: browser games shouldn't need downloads, accounts, or loading screens. I wanted the opposite: honest pages where the game is already running behind the start panel, and pressing Play is the only obstacle between you and the action.
     </p>
 
     <article class="stage-shadow mt-10 flex flex-col gap-6 rounded-3xl bg-(--color-sheet) p-6 sm:flex-row sm:p-8">
@@ -28,41 +26,57 @@ const email = 'ayan.careers.123@gmail.com';
           performance, and respect for user privacy.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">
-          For Sky Hunter 3D, that discipline shows up in the game itself: a hand-built Three.js sunrise marsh, four procedurally
-          animated bird species with distinct flight speeds and scores, raycast shots that reward leading your target, a six-shell
-          clip with real reload timing, streak multipliers, and a best-score system that lives only in your browser. No account,
-          no waiting room, no server watching you play.
+          For the games, that discipline shows up in the details: hand-built Three.js scenes, pure TypeScript game logic separated from
+          rendering, local-first persistence, synthesized audio (zero audio files), and static deployment — private by architecture,
+          not by promise. When WebGL cannot start, the game says so calmly and the written guide still teaches the skill.
         </p>
         <p class="mt-4 text-sm">
           <span class="font-bold">Email me directly:</span>{' '}
           <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>
         </p>
-        <div class="mt-4"><CopyEmail client:load label="Copy Ayan’s email" /></div>
+        <div class="mt-4"><CopyEmail client:load label="Copy Ayan's email" /></div>
       </div>
     </article>
 
-    <h2 class="mt-14 font-display text-3xl font-bold tracking-tight">Why build a hunting game with Three.js?</h2>
+    <h2 class="mt-14 font-display text-3xl font-bold tracking-tight">Why build 3D browser games with Three.js?</h2>
     <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-      Because a flat shooting gallery is only fun for a minute, and a real 3D scene changes what "aiming" means. In Sky Hunter 3D
-      the birds are actual geometry on flight paths — sine-bobbing, banking, flapping at species-specific rates — so a shot has to
-      meet them in space and time, and the zoom scope changes your field of view and your judgement with it. Building that loop
-      well meant separating concerns the way I build every product: pure, tested scoring rules in one place (streak multipliers,
-      round timing, spawn weights, accuracy), a Three.js scene that renders and animates, and a small Preact shell for HUD, menus
-      and settings. Each layer can be reasoned about, tested and improved on its own.
+      Because flat games are only fun for a minute, and real 3D changes what "playing" means. In Sky Hunter 3D, birds are actual
+      geometry on flight paths — sine-bobbing, banking, flapping at species-specific rates — so a shot has to meet them in space
+      and time. In Tactical Vector FPS, enemies navigate a procedural arena, weapons have distinct ballistics, and waves escalate
+      with hand-tuned pacing. Building these loops well meant separating concerns: pure, tested game rules in one place, a Three.js
+      scene that renders and animates, and a small Preact shell for HUD, menus and settings. Each layer can be reasoned about,
+      tested, and improved on its own.
     </p>
     <p class="mt-4 leading-relaxed text-(--color-ink-soft)">
-      The rest of the craft is restraint. The marsh is low-poly and shadow-free so it runs on a school Chromebook, the sound is
-      synthesized in the browser instead of streamed, fonts are served locally, and the whole game is a static site — private by
-      architecture, not by promise. When WebGL cannot start, the game says so calmly and the written guide below the marsh still
-      teaches the skill. That is the standard I hold every build to: if something fails, it should fail politely.
+      The rest of the craft is restraint. Scenes are low-poly so they run on a school Chromebook, sound is synthesized in the browser
+      instead of streamed, fonts are served locally, and the whole site is static — private by architecture, not by promise. When
+      WebGL cannot start, the game says so calmly and the written guide below still teaches the skill. That is the standard I hold
+      every build to: if something fails, it should fail politely.
     </p>
 
-    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">The design: first light, not camouflage</h2>
+    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">The games</h2>
+
+    <h3 class="mt-6 font-display text-xl font-bold">Sky Hunter 3D — Bird hunting at first light</h3>
+    <p class="mt-2 leading-relaxed text-(--color-ink-soft)">
+      A dawn marsh, four kinds of birds, six shells, and a streak worth protecting. Lead your shots ahead of the flock, reload in
+      the lull, and hunt the rare Golden Rail for 500 base points. Three difficulties (Dawn Rookie, Dawn Patrol, Sky Ace), streak
+      multipliers up to ×2, and a best-score system that lives only in your browser.
+    </p>
+
+    <h3 class="mt-6 font-display text-xl font-bold">Tactical Vector FPS — Wave survival arena</h3>
+    <p class="mt-2 leading-relaxed text-(--color-ink-soft)">
+      First-person tactical survival. Face escalating waves of drones, soldiers, and heavy units. Three distinct weapons (Pistol,
+      Assault Rifle, Shotgun) with different ballistics. Procedural enemies with AI states (chase, attack, strafe), particle hit
+      effects, and local high-score tracking. Fully procedural — zero external assets required, but drop-in .glb model support
+      for custom guns, enemies, and environments.
+    </p>
+
+    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">The design: clarity over clutter</h2>
     <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-      Most hunting games dress in camo greens and gunmetal. Sky Hunter 3D chooses the other end of dawn: warm cream paper around
-      a deep-pine framed stage, a blaze-orange accent borrowed from a clay target, and a sky dome that grades from marsh blue to
-      golden hour. The idea is a shooting gallery at sunrise — welcoming enough for a first-timer tapping a bird on a phone,
-      atmospheric enough that the ambient flock behind the start panel already feels like the marsh at 6 a.m. Sora headlines,
+      Most games dress in camo greens and gunmetal. Ayan Games chooses clarity: warm cream paper around a deep-pine framed stage,
+      a blaze-orange accent borrowed from a clay target for Sky Hunter, a teal accent for Tactical Vector, and sky domes that
+      grade from marsh blue to golden hour. The idea is a shooting gallery at sunrise — welcoming enough for a first-timer tapping
+      a bird on a phone, atmospheric enough that the ambient scene behind the start panel already feels alive. Sora headlines,
       Outfit carries the reading, and JetBrains Mono keeps every score and timer rock-steady while it counts.
     </p>
 
@@ -75,9 +89,9 @@ const email = 'ayan.careers.123@gmail.com';
     </ul>
 
     <div class="mt-12 rounded-[28px] bg-(--color-deep) px-6 py-10 text-center text-(--color-ondeep)">
-      <h2 class="font-display text-2xl font-bold sm:text-3xl">Found a bug, or a bird that flies wrong?</h2>
+      <h2 class="font-display text-2xl font-bold sm:text-3xl">Found a bug, or something that feels wrong?</h2>
       <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-(--color-mute-deep)">
-        Tell me your device, browser and difficulty, and what happened. I read every message personally.
+        Tell me your device, browser, which game, and what happened. I read every message personally.
       </p>
       <p class="mt-5">
         <a class="whitespace-nowrap font-display text-lg font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>

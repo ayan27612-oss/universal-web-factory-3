@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { DIFFICULTIES, accuracyPercent, comboMultiplier, formatClock, type DifficultyId } from '../../lib/game/engine';
 import type { GameStats, PopupEvent } from '../../lib/game/scene';
-import { loadBestScore, loadSettings, saveBestScore, saveSettings } from '../../lib/storage';
+import { loadSkyHunterBestScore, loadSkyHunterSettings, saveSkyHunterBestScore, saveSkyHunterSettings } from '../../lib/storage';
 
 type Phase = 'idle' | 'playing' | 'paused' | 'ended';
 
@@ -70,14 +70,14 @@ export default function BirdHuntGame() {
 
   useEffect(() => {
     let cancelled = false;
-    const settings = loadSettings();
+    const settings = loadSkyHunterSettings();
     difficultyRef.current = settings.difficulty;
     mutedRef.current = settings.muted;
     zoomRef.current = settings.zoomed;
     setDifficulty(settings.difficulty);
     setMuted(settings.muted);
     setZoomed(settings.zoomed);
-    setBest(loadBestScore());
+    setBest(loadSkyHunterBestScore());
 
     const poll = window.setInterval(() => {
       const scene = sceneRef.current;
@@ -105,7 +105,7 @@ export default function BirdHuntGame() {
             if (cancelled) return;
             setStats(s);
             setPhase('ended');
-            setBest(saveBestScore(s.score));
+            setBest(saveSkyHunterBestScore(s.score));
           },
           onContextLost: () => {
             if (cancelled) return;
@@ -158,7 +158,7 @@ export default function BirdHuntGame() {
     difficultyRef.current = nextDifficulty;
     mutedRef.current = nextMuted;
     zoomRef.current = nextZoomed;
-    saveSettings({ difficulty: nextDifficulty, muted: nextMuted, zoomed: nextZoomed });
+    saveSkyHunterSettings({ difficulty: nextDifficulty, muted: nextMuted, zoomed: nextZoomed });
   };
 
   const chooseDifficulty = (id: DifficultyId) => {

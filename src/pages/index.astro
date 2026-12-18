@@ -1,134 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyEmail from '../components/preact/CopyEmail';
-import BirdHuntGame from '../components/preact/BirdHuntGame';
-import ErrorBoundary from '../components/preact/ErrorBoundary';
 
 const site = 'https://sky-hunter-3d.pages.dev';
 const email = 'ayan.careers.123@gmail.com';
-
-const faqs = [
-  {
-    q: 'Is Sky Hunter 3D free to play?',
-    a: 'Yes — completely free, forever, with no ads hiding inside the hunt. There is nothing to buy and no premium currency. Every difficulty, every bird species and the zoom scope are available from your first round. The game is a Three.js showcase built by Ayan, so the point is simply that you get a proper little hunting round in your browser.',
-  },
-  {
-    q: 'Do I need to download anything or create an account?',
-    a: 'No. Sky Hunter 3D runs entirely in your browser tab: press Play and the marsh loads. There are no installs, no launchers and no sign-up forms, and your best score is kept only on your own device. If you clear your browser storage, the best-score counter resets — that is the housekeeping of your device, not a lost account.',
-  },
-  {
-    q: 'Does it work on phones, tablets and Chromebooks?',
-    a: 'Yes. On a desktop you aim with the mouse and shoot with a click; on touch screens you simply tap where the bird is. The stage resizes itself to your screen, the control buttons stay thumb-sized, and the zoom scope helps on small screens. A recent browser with WebGL enabled is the only requirement; a keyboard is handy for R (reload) and P (pause) but never required.',
-  },
-  {
-    q: 'Is this real hunting, or are animals harmed?',
-    a: 'Neither. Sky Hunter 3D is a cartoon video game rendered with Three.js: low-poly birds flap over a sunrise marsh, a hit puffs feathers and the bird tumbles to the grass. No real animals, photographs or footage are involved, and nothing in the game teaches or encourages harm to real wildlife. Think of it as a shooting gallery at dawn — the skill being trained is leading a moving target.',
-  },
-  {
-    q: 'How is my best score saved, and can other people see it?',
-    a: 'Your best score, chosen difficulty, sound preference and zoom preference are saved in your browser local storage on this device only. They are never uploaded, there is no leaderboard and no account — other players cannot see your score unless you tell them. You can erase everything any time by clearing this site’s data in your browser settings.',
-  },
-  {
-    q: 'I clicked and nothing happened. What went wrong?',
-    a: 'Three usual suspects: the round is paused (press Resume), the gun is reloading (watch the shells chip — a fresh clip takes under a second), or your browser could not start WebGL, in which case you will see a calm notice panel instead of the marsh. Also remember birds move fast: aim where the bird is going to be, not where it is. If the marsh never loads on a modern browser, email ayan.careers.123@gmail.com with your device and browser name and Ayan will look into it.',
-  },
-];
-
-const birds = [
-  {
-    name: 'Mallard Duck',
-    points: '100 pts',
-    speed: 'Steady',
-    color: '#8a7a63',
-    head: '#1e9e57',
-    text: 'The honest workbird of the marsh — big green head, easy line, forgiving pace. Your first hits and your first streaks will probably come from mallards. On Dawn Rookie they are huge and slow; on Sky Ace they still reward a patient lead.',
-  },
-  {
-    name: 'Ringneck Pheasant',
-    points: '150 pts',
-    speed: 'Quick',
-    color: '#b45a2a',
-    head: '#17665a',
-    text: 'Rust-red with a long streaming tail and a burstier flap. The tail makes it look bigger than its hitbox is — aim at the body, not the feathers behind it. A pheasant on a ×1.5 streak is worth more than two cold mallards.',
-  },
-  {
-    name: 'Songbird',
-    points: '200 pts',
-    speed: 'Fastest',
-    color: '#3f8fd2',
-    head: '#3f8fd2',
-    text: 'Small, sky-blue and in a hurry. Songbirds cross the marsh roughly one-and-a-half times quicker than mallards and present the smallest target in the game, which is exactly why they pay double. Zoom scope on, aim well ahead, breathe out, tap.',
-  },
-  {
-    name: 'Golden Rail',
-    points: '500 pts',
-    speed: 'Graceful',
-    color: '#e8a812',
-    head: '#f5c542',
-    text: 'The legend of the dawn marsh: a glowing golden bird that shows up about once in twenty spawns. It flies no faster than a mallard but breaks hearts when it escapes untouched. Five hundred points before multipliers — do not rush the shot and throw the streak away.',
-  },
-];
-
-const steps = [
-  {
-    n: '01',
-    title: 'Pick your patrol',
-    text: 'Dawn Rookie gives you 90 seconds, big slow birds and a gentle pace while you learn to lead a target. Dawn Patrol is the classic 60-second hunt. Sky Ace doubles every score but shrinks the birds, speeds them up and shortens the round to 45 seconds — pick it when your streak discipline is ready.',
-  },
-  {
-    n: '02',
-    title: 'Aim ahead of the bird',
-    text: 'Birds never stop moving, so clicking on the bird itself shoots where it used to be. Aim a wingspan or more ahead of its flight direction — further for songbirds and on Sky Ace — and let it fly into your shot. That small habit, leading the target, is the whole skill of the game and the difference between 40% and 80% accuracy.',
-  },
-  {
-    n: '03',
-    title: 'Mind shells and streaks',
-    text: 'You carry six shells. Every hit builds your streak: three in a row pays ×1.5, five pays ×2, and a single miss resets it to zero. Reload during a lull instead of discovering an empty click mid-flock, let the far bird go rather than spraying late shots, and finish rounds with accuracy you are proud of, not just a pile of attempts.',
-  },
-];
-
-const tips = [
-  ['Lead, don’t chase', 'Follow a bird with your crosshair and you will always be behind it. Park the crosshair ahead on its flight line and tap as it crosses — like a real wing shot, the bird does the travelling.'],
-  ['Reload in the lull', 'Empty-clip panic is the number one streak killer. When only one slow bird is crossing, spend that moment reloading; a full clip is worth more than one rushed 20% shot.'],
-  ['Protect the multiplier', 'At ×2, one patient mallard (200 pts) beats three panicked shots at a songbird. Let hopeless targets escape — an escape costs nothing but pride, a miss costs your whole streak.'],
-  ['Zoom is a skill, not a crutch', 'The scope narrows your view but makes distant songbirds and Sky Ace birds hittable on a phone. Toggle it before the flock arrives, not while one is already crossing your nose.'],
-];
-
-const controls = [
-  ['Aim', 'Move the mouse (crosshair follows)', 'Drag… no — just tap where the bird will be'],
-  ['Shoot', 'Left click', 'Tap the bird’s flight path'],
-  ['Reload', 'R key, or the Reload button', 'Reload button under the marsh'],
-  ['Pause / resume', 'P key, or the Pause button', 'Pause button under the marsh'],
-  ['Zoom scope', 'Zoom scope button', 'Zoom scope button (great on small screens)'],
-  ['Sound', 'Sound button toggles the synth shots', 'Same button — your choice is remembered'],
-];
 
 const schema = [
   {
     '@type': 'WebSite',
     '@id': `${site}/#website`,
-    name: 'Sky Hunter 3D',
+    name: 'Ayan Games',
     url: `${site}/`,
     inLanguage: 'en',
     publisher: { '@id': `${site}/#organization` },
   },
   {
-    '@type': 'WebApplication',
-    '@id': `${site}/#game`,
-    name: 'Sky Hunter 3D — Bird Hunting Game',
-    url: `${site}/`,
-    applicationCategory: 'GameApplication',
-    operatingSystem: 'Any (web browser)',
-    browserRequirements: 'Requires WebGL',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    author: { '@id': `${site}/#ayan` },
-    publisher: { '@id': `${site}/#organization` },
-    description: 'A free 3D bird hunting game built with Three.js. Hunt mallards, pheasants, songbirds and the rare golden rail over a sunrise marsh in timed rounds.',
-  },
-  {
     '@type': 'VideoGame',
-    '@id': `${site}/#videogame`,
+    '@id': `${site}/skyhunter#videogame`,
     name: 'Sky Hunter 3D',
     url: `${site}/`,
     genre: ['Shooting', 'Casual', 'Sports'],
@@ -138,150 +26,97 @@ const schema = [
     description: 'Timed 3D bird hunting rounds at dawn: lead your shots, manage six shells, build streak multipliers and chase the golden rail.',
   },
   {
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
+    '@type': 'VideoGame',
+    '@id': `${site}/fps#videogame`,
+    name: 'Tactical Vector FPS',
+    url: `${site}/fps`,
+    genre: ['Shooter', 'Action', 'FPS'],
+    gamePlatform: 'Web browser',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+    author: { '@id': `${site}/#ayan` },
+    description: 'Wave-based first-person shooter with procedural enemies, three weapons, and local score persistence. Built with Three.js.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Sky Hunter 3D — Free Bird Hunting Game Online (Three.js, No Download)"
-  description="Play a free 3D bird hunting game in your browser. Sunrise marsh, mallards, pheasants and a rare golden bird — lead your shots, mind your shells. No download, no sign-up. Built with Three.js by Ayan."
+  title="Ayan Games — Free 3D Browser Games (Three.js, No Download, No Sign-Up)"
+  description="Play free 3D games in your browser: Sky Hunter 3D (bird hunting) and Tactical Vector FPS (wave shooter). Built with Three.js by Ayan. No download, no sign-up, no tracking."
   schema={schema}
 >
   <section class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-10">
-    <div class="min-w-0">
-      <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Free browser game · Built with Three.js</p>
-      <h1 class="mt-2 max-w-3xl font-display text-[2.5rem] leading-[1.04] font-bold tracking-tight sm:text-6xl">Bird hunting at first light.</h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-(--color-ink-soft) sm:text-lg">
-        A dawn marsh, four kinds of birds and six shells in your clip. Sky Hunter 3D is a proper little hunting round that
-        lives in this tab — lead your shots ahead of the flock, protect your streak, and try to catch the golden rail before it crosses the sun.
+    <div class="min-w-0 text-center">
+      <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Free browser games · Built with Three.js</p>
+      <h1 class="mt-2 max-w-3xl mx-auto font-display text-[2.5rem] leading-[1.04] font-bold tracking-tight sm:text-6xl">
+        Two games. One tab. Zero friction.
+      </h1>
+      <p class="mt-4 max-w-2xl mx-auto text-base leading-relaxed text-(--color-ink-soft) sm:text-lg">
+        Pick your flavor: calm dawn bird hunting or tactical wave survival. Both run instantly in your browser, save progress locally, and never ask for an account.
       </p>
-      <div class="mt-4 flex flex-wrap gap-2" aria-label="Game facts">
-        {['No download', 'No sign-up', 'Touch or mouse', 'Best score stays on your device'].map((chip) => (
+      <div class="mt-6 flex flex-wrap justify-center gap-2" aria-label="Game facts">
+        {['No download', 'No sign-up', 'Keyboard / mouse / touch', 'Progress stays on your device'].map((chip) => (
           <span class="tnum inline-flex min-h-9 items-center rounded-full border border-(--color-line) bg-(--color-sheet) px-3.5 font-mono text-xs font-bold text-(--color-ink)">{chip}</span>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="play" class="mx-auto max-w-6xl scroll-mt-24 px-3 pt-6 sm:px-6 sm:pt-8" aria-label="Play Sky Hunter 3D">
-    <ErrorBoundary>
-      <BirdHuntGame client:load />
-    </ErrorBoundary>
-  </section>
+  <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <!-- Sky Hunter 3D Card -->
+      <article class="relative min-w-0 rounded-3xl border-2 border-(--color-deep) bg-(--color-sheet) p-8 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-(--color-accent-deep)/10 via-transparent to-transparent" aria-hidden="true" />
+        <div class="relative z-10">
+          <span class="inline-flex min-h-7 items-center rounded-full bg-(--color-deep)/10 px-3 text-xs font-bold uppercase text-(--color-accent-text)">Bird Hunting</span>
+          <h2 class="mt-4 font-display text-2xl font-bold tracking-tight">Sky Hunter 3D</h2>
+          <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
+            A sunrise marsh, four species of birds, six shells, and a streak worth protecting. Lead your shots, reload in the lull, and hunt the rare Golden Rail for 500 base points.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm text-(--color-ink-soft)">
+            <li class="flex items-center gap-2"><span class="tnum font-mono text-base font-bold text-(--color-accent-deep)">45–90s</span> timed rounds</li>
+            <li class="flex items-center gap-2"><span class="tnum font-mono text-base font-bold text-(--color-accent-deep)">3</span> difficulties</li>
+            <li class="flex items-center gap-2"><span class="tnum font-mono text-base font-bold text-(--color-accent-deep)">×2</span> streak multiplier</li>
+            <li class="flex items-center gap-2"><span class="tnum font-mono text-base font-bold text-(--color-accent-deep)">Local</span> best-score memory</li>
+          </ul>
+          <a href="/" class="mt-6 inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-6 text-sm font-bold text-white transition hover:bg-(--color-accent-dark)">Play Sky Hunter 3D →</a>
+        </div>
+      </article>
 
-  <section id="guide" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">How to play</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">Three habits that turn clicking into hunting</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-(--color-ink-soft)">
-      Sky Hunter 3D is deliberately simple to start — pick a patrol, press Play, tap the birds — but it rewards the same discipline
-      as real wing shooting: anticipation over reaction, patience over spray. Rounds run 45 to 90 seconds, your clip holds six shells,
-      and consecutive hits without a miss raise a score multiplier up to ×2 (before the Sky Ace double-points bonus). Everything you
-      need is on the marsh: the timer up top, your shells at bottom-left, accuracy at top-right, and a floating score popup every time
-      a bird tumbles. The three habits below are the whole curriculum.
-    </p>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
-      {steps.map((s) => (
-        <article class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6">
-          <p class="tnum font-mono text-sm font-bold text-(--color-accent-text)">{s.n}</p>
-          <h3 class="mt-2 font-display text-xl font-bold">{s.title}</h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-(--color-ink-soft)">{s.text}</p>
-        </article>
-      ))}
+      <!-- Tactical Vector FPS Card -->
+      <article class="relative min-w-0 rounded-3xl border-2 border-(--color-deep) bg-(--color-sheet) p-8 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-(--color-teal-deep)/10 via-transparent to-transparent" aria-hidden="true" />
+        <div class="relative z-10">
+          <span class="inline-flex min-h-7 items-center rounded-full bg-(--color-deep)/10 px-3 text-xs font-bold uppercase text-(--color-teal-text)">FPS Shooter</span>
+          <h2 class="mt-4 font-display text-2xl font-bold tracking-tight">Tactical Vector FPS</h2>
+          <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
+            First-person arena survival. Face escalating waves of drones, soldiers, and heavy units. Three weapons, procedural enemies, synthesized audio — all procedural, zero external assets required.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm text-(--color-ink-soft)">
+            <li class="flex items-center gap-2"><span class="tnum font-mono text-base font-bold text-(--color-teal-deep)">∞</span> waves</li>
+            <li class="flex items-center gap-2"><span class="tnum font-mono text-base font-bold text-(--color-teal-deep)">3</span> weapons</li>
+            <li class="flex items-center gap-2"><span class="tnum font-mono text-base font-bold text-(--color-teal-deep)">3</span> enemy types</li>
+            <li class="flex items-center gap-2"><span class="tnum font-mono text-base font-bold text-(--color-teal-deep)">.glb</span> model support</li>
+          </ul>
+          <a href="/fps" class="mt-6 inline-flex min-h-12 items-center rounded-full bg-(--color-teal-deep) px-6 text-sm font-bold text-white transition hover:bg-(--color-teal)">Play Tactical Vector →</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="birds" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Birds &amp; scores</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">Four species on the dawn flight path</h2>
-    <p class="mt-3 max-w-3xl leading-relaxed text-(--color-ink-soft)">
-      Every bird that crosses the marsh is procedurally built in Three.js — body, head, beak, flapping wings and tail — and each
-      species flies differently. Base points below are before your streak multiplier (×1.5 at three straight hits, ×2 at five) and
-      before the Sky Ace ×2 round bonus, so a golden rail on a hot streak on Sky Ace is worth a genuinely silly 2,000 points.
-      Escaped birds cost you nothing except pride; misses cost your streak. That asymmetry is the game.
-    </p>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {birds.map((b) => (
-        <article class="flex min-w-0 flex-col rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6">
-          <span class="relative flex h-12 w-12 items-center justify-center" aria-hidden="true">
-            <span class="absolute inset-0 rounded-full border-[3px]" style={`border-color:${b.color}`}></span>
-            <span class="h-3 w-3 rounded-full" style={`background-color:${b.head}`}></span>
-          </span>
-          <h3 class="mt-3 font-display text-lg leading-snug font-bold">{b.name}</h3>
-          <p class="tnum mt-1.5 font-mono text-sm font-bold text-(--color-accent-text)">{b.points} · {b.speed}</p>
-          <p class="mt-2.5 text-sm leading-relaxed text-(--color-ink-soft)">{b.text}</p>
-        </article>
-      ))}
-    </div>
-
-    <div class="mt-10 grid gap-4 lg:grid-cols-2">
-      <div class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6 sm:p-7">
-        <h3 class="font-display text-xl font-bold">Controls — mouse, touch and keyboard</h3>
-        <ul class="mt-4 divide-y divide-(--color-line)">
-          {controls.map((c) => (
-            <li class="grid gap-1 py-3 text-sm sm:grid-cols-[0.8fr_1.2fr_1.2fr] sm:gap-3">
-              <strong class="font-bold">{c[0]}</strong>
-              <span class="text-(--color-ink-soft)">{c[1]}</span>
-              <span class="text-(--color-ink-soft)">{c[2]}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft)">
-          Everything a keyboard can do, a button under the marsh can also do — the game is fully playable with taps alone. Your
-          difficulty, sound and zoom choices are remembered on this device for next time.
-        </p>
-      </div>
-      <div class="min-w-0 rounded-3xl bg-(--color-deep) p-6 text-(--color-ondeep) sm:p-7">
-        <h3 class="font-display text-xl font-bold">Field tips from the hide</h3>
-        <ul class="mt-4 space-y-4">
-          {tips.map(([t, d]) => (
-            <li class="min-w-0">
-              <h4 class="font-display text-base font-bold">{t}</h4>
-              <p class="mt-1 text-sm leading-relaxed text-(--color-mute-deep)">{d}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" class="mx-auto max-w-4xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-center text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Questions</p>
-    <h2 class="mt-2 text-center font-display text-3xl font-bold tracking-tight sm:text-4xl">Before your first dawn patrol</h2>
-    <div class="mt-8 space-y-3">
-      {faqs.map((f) => (
-        <details class="group rounded-3xl border border-(--color-line) bg-(--color-sheet) px-6 open:pb-5">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-bold marker:hidden">
-            <span>{f.q}</span>
-            <span class="shrink-0 font-display text-xl text-(--color-accent-text) transition group-open:rotate-45" aria-hidden="true">+</span>
-          </summary>
-          <p class="max-w-3xl text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">{f.a}</p>
-        </details>
-      ))}
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-3 pt-20 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
     <div class="stage-shadow grid items-center gap-8 rounded-[28px] border-2 border-(--color-deep) bg-(--color-sheet) p-6 sm:p-10 md:grid-cols-[240px_1fr]">
-      <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer of Sky Hunter 3D" width="480" height="480" class="aspect-square w-44 rounded-3xl object-cover sm:w-56 md:w-full" loading="eager" />
+      <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer of Ayan Games" width="480" height="480" class="aspect-square w-44 rounded-3xl object-cover sm:w-56 md:w-full" loading="eager" />
       <div class="min-w-0">
         <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Built by a person, not a portal</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight">Ayan built this marsh — code, birds and all.</h2>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight">Ayan built both games — code, art, and all.</h2>
         <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-          Sky Hunter 3D is a working Three.js game made by <strong class="text-(--color-ink)">Ayan, Founder &amp; Developer</strong>:
-          the gradient sunrise dome, the pond and reed beds, four procedurally-animated bird species, raycast wing shots, feather
-          bursts, synthesized gunfire and a local-storage best-score system — all running in your browser tab with no server keeping
-          score for you. If a bird ever flies through a tree or the golden rail feels shy, that is exactly the kind of thing Ayan
-          wants to hear about.
+          Sky Hunter 3D and Tactical Vector FPS are working Three.js games made by <strong class="text-(--color-ink)">Ayan, Founder &amp; Developer</strong>:
+          procedural worlds, raycast shooting, synthesized audio, local-storage persistence — all running in your browser tab with no server keeping
+          score for you. If something feels off or a feature is missing, that is exactly the kind of thing Ayan wants to hear about.
         </p>
         <div class="mt-5 flex flex-wrap gap-3">
           <a href="/about" class="inline-flex min-h-11 items-center rounded-full bg-(--color-deep) px-6 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-accent-deep)">Meet Ayan →</a>
-          <CopyEmail client:load label="Copy Ayan’s email" />
+          <CopyEmail client:load label="Copy Ayan's email" />
         </div>
         <p class="mt-3 text-sm text-(--color-ink-soft)">
           Prefer typing? <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>
@@ -290,13 +125,13 @@ const schema = [
     </div>
 
     <div class="mt-10 rounded-[28px] bg-(--color-deep) px-5 py-12 text-center text-(--color-ondeep) sm:px-10">
-      <h2 class="mx-auto max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">One more dawn is waiting. Beat your best.</h2>
+      <h2 class="mx-auto max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">Pick a game. Beat your best.</h2>
       <p class="mx-auto mt-4 max-w-xl leading-relaxed text-(--color-mute-deep)">
-        Tell a friend your score, then go and ruin it. Sky Hunter 3D is free, instant and saved nowhere but your own device —
-        the only thing left to protect is that streak.
+        Both games are free, instant, and saved nowhere but your own device. The only thing left to protect is your streak.
       </p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href="#play" class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-base font-bold text-white transition hover:bg-(--color-accent-dark)">Play Sky Hunter 3D</a>
+        <a href="/" class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-base font-bold text-white transition hover:bg-(--color-accent-dark)">Hunt Birds</a>
+        <a href="/fps" class="inline-flex min-h-12 items-center rounded-full bg-(--color-teal-deep) px-7 text-base font-bold text-white transition hover:bg-(--color-teal)">Survive Waves</a>
         <CopyEmail client:load dark label="Copy my email address" />
       </div>
       <p class="mt-4 text-sm text-(--color-mute-deep)">
