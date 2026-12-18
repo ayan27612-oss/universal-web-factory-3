@@ -1,4 +1,4 @@
-// Pure logic for PDFNest tools. No DOM, no pdf-lib here — unit-tested with node:test.
+// Pure logic for We Love PDF tools. No DOM, no pdf-lib here — unit-tested with node:test.
 
 export function formatBytes(bytes: number): string {
   const n = Number.isFinite(bytes) && bytes > 0 ? bytes : 0;

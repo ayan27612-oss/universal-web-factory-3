@@ -1,6 +1,6 @@
-// Safe local persistence for PDFNest tool preferences only.
+// Safe local persistence for We Love PDF tool preferences only.
 // PDFs themselves are NEVER stored — they stay in memory for the session.
-const KEY = 'pdfnest:settings:v1';
+const KEY = 'welovepdf:settings:v1';
 
 export interface StoredSettings {
   preset?: string;

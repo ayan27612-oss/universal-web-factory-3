@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://pdfnest.pages.dev',
+  site: 'https://welovepdf.pages.dev',
   output: 'static',
   i18n: {
     defaultLocale: 'en',

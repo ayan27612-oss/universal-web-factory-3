@@ -1,8 +1,8 @@
 {
   "status": "ACTIVE",
-  "projectName": "PDFNest",
+  "projectName": "We Love PDF",
   "repoName": "universal-web-factory-3",
-  "domain": "https://pdfnest.pages.dev",
+  "domain": "https://welovepdf.pages.dev",
   "projectType": "tool-website",
   "tagline": "Merge, split, compress and convert PDFs locally in 6 languages — nothing uploaded.",
   "primaryRoute": "/",
@@ -19,7 +19,7 @@
   "pages": [
     {
       "route": "/",
-      "title": "PDFNest home (en)"
+      "title": "We Love PDF home (en)"
     },
     {
       "route": "/merge-pdf",
@@ -55,7 +55,7 @@
     },
     {
       "route": "/hi/",
-      "title": "PDFNest home (hi)"
+      "title": "We Love PDF home (hi)"
     },
     {
       "route": "/hi/merge-pdf",
@@ -91,7 +91,7 @@
     },
     {
       "route": "/es/",
-      "title": "PDFNest home (es)"
+      "title": "We Love PDF home (es)"
     },
     {
       "route": "/es/unir-pdf",
@@ -127,7 +127,7 @@
     },
     {
       "route": "/de/",
-      "title": "PDFNest home (de)"
+      "title": "We Love PDF home (de)"
     },
     {
       "route": "/de/pdf-zusammenfuegen",
@@ -163,7 +163,7 @@
     },
     {
       "route": "/fr/",
-      "title": "PDFNest home (fr)"
+      "title": "We Love PDF home (fr)"
     },
     {
       "route": "/fr/fusionner-pdf",
@@ -199,7 +199,7 @@
     },
     {
       "route": "/pt/",
-      "title": "PDFNest home (pt)"
+      "title": "We Love PDF home (pt)"
     },
     {
       "route": "/pt/juntar-pdf",

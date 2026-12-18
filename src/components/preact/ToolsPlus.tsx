@@ -132,7 +132,7 @@ function ImagesToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
         page.drawImage(embedded, { x: r.x, y: r.y, width: r.width, height: r.height });
       }
       const bytes = await doc.save();
-      downloadBlob(new Blob([bytes.slice().buffer as ArrayBuffer], { type: 'application/pdf' }), 'pdfnest-images.pdf');
+      downloadBlob(new Blob([bytes.slice().buffer as ArrayBuffer], { type: 'application/pdf' }), 'welovepdf-images.pdf');
       setStatus(`${ui.done} (${items.length} ${plus.imagesWord})`);
     } catch { setError(plus.invalidImage); } finally { setBusy(false); }
   }
@@ -272,7 +272,7 @@ function ExtractText({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
     downloadBlob(new Blob([text], { type: 'text/plain;charset=utf-8' }), name);
   }
 
-  const stem = file ? fileStem(file.name) : 'pdfnest';
+  const stem = file ? fileStem(file.name) : 'welovepdf';
   const allText = pages.map((p) => `--- ${ui.pageWord} ${p.page} ---\n${p.text}`).join('\n\n');
 
   return (
@@ -467,7 +467,7 @@ function TextToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
         }
       }
       const bytes = await doc.save();
-      downloadBlob(new Blob([bytes.slice().buffer as ArrayBuffer], { type: 'application/pdf' }), 'pdfnest-document.pdf');
+      downloadBlob(new Blob([bytes.slice().buffer as ArrayBuffer], { type: 'application/pdf' }), 'welovepdf-document.pdf');
       setStatus(ui.done);
     } catch { setError(plus.emptyText); } finally { setBusy(false); }
   }

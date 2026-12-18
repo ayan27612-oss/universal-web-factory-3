@@ -41,7 +41,7 @@ export const PLUS2: Record<Locale, Plus2Locale> = {
         faqs: [
           FAQ('Can I reorder pages by dragging?', 'Yes — drag any thumbnail card to its new position. On touch devices, the left and right arrow buttons on each card do the same job reliably.'),
           FAQ('What does duplicate do?', 'It inserts an exact copy of that page right after the original in the new document. Deleting removes a page from the output only; your original file stays unchanged.'),
-          FAQ('Can I delete every page?', 'No — PDFNest keeps at least one page so the output is always a valid PDF. Delete as many as you like down to a single page.'),
+          FAQ('Can I delete every page?', 'No — We Love PDF keeps at least one page so the output is always a valid PDF. Delete as many as you like down to a single page.'),
         ],
       },
       rotatepages: {
@@ -90,7 +90,7 @@ export const PLUS2: Record<Locale, Plus2Locale> = {
         faqs: [
           FAQ('क्या मैं पेज खींचकर क्रम बदल सकता हूँ?', 'हाँ — कोई भी थंबनेल कार्ड उसकी नई स्थिति में खींचें। टच डिवाइसों पर हर कार्ड के बाएँ/दाएँ तीर बटन वही काम भरोसेमंद ढंग से करते हैं।'),
           FAQ('डुप्लिकेट क्या करता है?', 'यह नए दस्तावेज़ में मूल के ठीक बाद उस पेज की हूबहू कॉपी डालता है। हटाने से पेज केवल आउटपुट से निकलता है; आपकी मूल फ़ाइल अपरिवर्तित रहती है।'),
-          FAQ('क्या मैं हर पेज हटा सकता हूँ?', 'नहीं — PDFNest कम से कम एक पेज रखता है ताकि आउटपुट हमेशा वैध PDF रहे। एक पेज तक जितने चाहें हटा सकते हैं।'),
+          FAQ('क्या मैं हर पेज हटा सकता हूँ?', 'नहीं — We Love PDF कम से कम एक पेज रखता है ताकि आउटपुट हमेशा वैध PDF रहे। एक पेज तक जितने चाहें हटा सकते हैं।'),
         ],
       },
       rotatepages: {
@@ -139,7 +139,7 @@ export const PLUS2: Record<Locale, Plus2Locale> = {
         faqs: [
           FAQ('¿Puedo reordenar páginas arrastrando?', 'Sí: arrastra cualquier tarjeta de miniatura a su nueva posición. En dispositivos táctiles, los botones de flecha izquierda y derecha de cada tarjeta hacen el mismo trabajo de forma fiable.'),
           FAQ('¿Qué hace duplicar?', 'Inserta una copia exacta de esa página justo después del original en el documento nuevo. Eliminar quita una página solo de la salida; tu archivo original queda intacto.'),
-          FAQ('¿Puedo eliminar todas las páginas?', 'No: PDFNest mantiene al menos una página para que la salida sea siempre un PDF válido. Puedes eliminar tantas como quieras hasta dejar una sola.'),
+          FAQ('¿Puedo eliminar todas las páginas?', 'No: We Love PDF mantiene al menos una página para que la salida sea siempre un PDF válido. Puedes eliminar tantas como quieras hasta dejar una sola.'),
         ],
       },
       rotatepages: {
@@ -188,7 +188,7 @@ export const PLUS2: Record<Locale, Plus2Locale> = {
         faqs: [
           FAQ('Kann ich Seiten per Ziehen umsortieren?', 'Ja — ziehe jede Miniaturkarte an ihre neue Position. Auf Touch-Geräten erledigen die Links-/Rechts-Pfeile jeder Karte dieselbe Arbeit zuverlässig.'),
           FAQ('Was macht Duplizieren?', 'Es fügt direkt nach dem Original eine exakte Kopie dieser Seite in das neue Dokument ein. Löschen entfernt eine Seite nur aus der Ausgabe; deine Originaldatei bleibt unverändert.'),
-          FAQ('Kann ich jede Seite löschen?', 'Nein — PDFNest behält mindestens eine Seite, damit die Ausgabe immer eine gültige PDF bleibt. Lösche beliebig viele bis hinunter zu einer einzigen Seite.'),
+          FAQ('Kann ich jede Seite löschen?', 'Nein — We Love PDF behält mindestens eine Seite, damit die Ausgabe immer eine gültige PDF bleibt. Lösche beliebig viele bis hinunter zu einer einzigen Seite.'),
         ],
       },
       rotatepages: {
@@ -237,7 +237,7 @@ export const PLUS2: Record<Locale, Plus2Locale> = {
         faqs: [
           FAQ('Puis-je réordonner les pages par glisser-déposer ?', 'Oui — glissez n’importe quelle carte vignette à sa nouvelle position. Sur les appareils tactiles, les flèches gauche et droite de chaque carte font le même travail de façon fiable.'),
           FAQ('Que fait Dupliquer ?', 'Il insère une copie exacte de cette page juste après l’original dans le nouveau document. Supprimer retire une page de la sortie seulement ; votre fichier original reste inchangé.'),
-          FAQ('Puis-je supprimer toutes les pages ?', 'Non — PDFNest garde au moins une page pour que la sortie soit toujours un PDF valide. Supprimez-en autant que vous voulez jusqu’à une seule page.'),
+          FAQ('Puis-je supprimer toutes les pages ?', 'Non — We Love PDF garde au moins une page pour que la sortie soit toujours un PDF valide. Supprimez-en autant que vous voulez jusqu’à une seule page.'),
         ],
       },
       rotatepages: {
@@ -286,7 +286,7 @@ export const PLUS2: Record<Locale, Plus2Locale> = {
         faqs: [
           FAQ('Posso reordenar páginas arrastando?', 'Sim — arraste qualquer cartão de miniatura para a nova posição. Em dispositivos táteis, as setas esquerda e direita de cada cartão fazem o mesmo trabalho de forma fiável.'),
           FAQ('O que faz Duplicar?', 'Insere uma cópia exata dessa página logo após o original no novo documento. Eliminar remove uma página apenas da saída; o seu ficheiro original fica intacto.'),
-          FAQ('Posso eliminar todas as páginas?', 'Não — o PDFNest mantém pelo menos uma página para que a saída seja sempre um PDF válido. Elimine quantas quiser até ficar uma só página.'),
+          FAQ('Posso eliminar todas as páginas?', 'Não — o We Love PDF mantém pelo menos uma página para que a saída seja sempre um PDF válido. Elimine quantas quiser até ficar uma só página.'),
         ],
       },
       rotatepages: {

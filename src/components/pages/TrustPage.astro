@@ -22,7 +22,7 @@ const paras: Record<TrustPage, string[]> = {
 const title = titles[page];
 ---
 
-<BaseLayout title={`${title} — PDFNest`} description={title} locale={locale} route={{ kind: 'trust', page }}>
+<BaseLayout title={`${title} — We Love PDF`} description={title} locale={locale} route={{ kind: 'trust', page }}>
   <section class="mx-auto max-w-4xl px-4 pt-10 sm:px-6 sm:pt-14">
     <h1 class="font-display text-4xl leading-[1.05] font-bold sm:text-5xl">{title}</h1>
 
@@ -31,7 +31,7 @@ const title = titles[page];
     {page === 'about' && (
       <div class="mt-10 rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-6 sm:p-8">
         <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <img src="/images/founder-ayan.webp" alt="Ayan — Founder & Developer of PDFNest" class="h-36 w-36 shrink-0 rounded-2xl object-cover" width="144" height="144" />
+          <img src="/images/founder-ayan.webp" alt="Ayan — Founder & Developer of We Love PDF" class="h-36 w-36 shrink-0 rounded-2xl object-cover" width="144" height="144" />
           <div class="min-w-0">
             <h2 class="font-display text-2xl font-bold">{c.founderTitle}</h2>
             <p class="mt-0.5 text-sm font-semibold tracking-wide text-[#9A3412] uppercase">Ayan — {c.founderRole}</p>
@@ -85,7 +85,7 @@ const title = titles[page];
       </ol>
     </div>
 
-    <nav class="mt-10 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="PDFNest">
+    <nav class="mt-10 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="We Love PDF">
       <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={trustPath(locale, 'about')}>{c.aboutTitle}</a>
       <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={trustPath(locale, 'contact')}>{c.contactTitle}</a>
       <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={trustPath(locale, 'privacy')}>{c.privacyTitle}</a>

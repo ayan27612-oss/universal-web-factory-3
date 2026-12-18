@@ -1,4 +1,4 @@
-# PDFNest — Bespoke Design System
+# We Love PDF — Bespoke Design System
 
 Research basis: specs/01-niche-research.md (Smallpdf, iLovePDF, BentoPDF, Stirling-PDF, Sejda).
 
@@ -25,7 +25,7 @@ Paperwork, done calmly. Users arrive with a deadline file (assignment, contract,
 - Motion: 150ms ease hover lifts; `prefers-reduced-motion` honored. No gradients-as-decoration, no glassmorphism.
 
 ## 5. Layout architecture (tool-website)
-- Header ≤64px: folded-page brand mark + PDFNest wordmark, tool nav (desktop), Language Switcher (same-page switch, ≥44px).
+- Header ≤64px: folded-page brand mark + We Love PDF wordmark, tool nav (desktop), Language Switcher (same-page switch, ≥44px).
 - Above the fold: compact H1 + one-line promise → immediate drag-and-drop workspace (the tool IS the hero on tool pages; merge workspace on home).
 - File rows: name (truncated, min-w-0), mono size/page-count, reorder/remove ≥44px buttons. Presets row of pills, never symbol-over-input groups (flex groups only).
 - Below: "How it works" 3 steps, translated guide (≥2 paragraphs), FAQ `<details>`, related-tool cards, privacy strip.

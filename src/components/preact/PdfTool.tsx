@@ -107,7 +107,7 @@ export default function PdfTool({ toolId, ui }: Props) {
         pages.forEach((p) => out.addPage(p));
       }
       const bytes = await out.save();
-      downloadBlob(new Blob([bytes.slice().buffer as ArrayBuffer], { type: 'application/pdf' }), 'pdfnest-merged.pdf');
+      downloadBlob(new Blob([bytes.slice().buffer as ArrayBuffer], { type: 'application/pdf' }), 'welovepdf-merged.pdf');
       const total = files.reduce((a, f) => a + (f.pageCount ?? 0), 0);
       setStatus(`${ui.mergedOk} (${total} ${ui.pages})`);
     } catch { setError(ui.invalidPdf); } finally { setBusy(false); }
@@ -235,7 +235,7 @@ export default function PdfTool({ toolId, ui }: Props) {
     const JSZip = (await import('jszip')).default;
     const zip = new JSZip();
     images.forEach((i) => zip.file(i.name, i.blob));
-    downloadBlob(await zip.generateAsync({ type: 'blob' }), 'pdfnest-images.zip');
+    downloadBlob(await zip.generateAsync({ type: 'blob' }), 'welovepdf-images.zip');
   }
 
   const totalPages = files.reduce((a, f) => a + (f.pageCount ?? 0), 0);

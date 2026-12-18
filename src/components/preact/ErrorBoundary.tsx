@@ -22,7 +22,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: unknown): void {
     // Keep the tool usable: log only, render a recoverable fallback.
-    console.error('PDFNest island error:', error);
+    console.error('We Love PDF island error:', error);
   }
 
   reset = (): void => {

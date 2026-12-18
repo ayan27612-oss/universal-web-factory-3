@@ -1,5 +1,5 @@
 {
-  "name": "pdfnest",
+  "name": "welovepdf",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "tsc src/lib/pdfEngine.ts src/lib/pdfEngine.test.ts --outDir /tmp/pdfnest-tests --module esnext --target es2022 --moduleResolution bundler && sed -i \"s|'./pdfEngine'|'./pdfEngine.js'|\" /tmp/pdfnest-tests/pdfEngine.test.js && node --test /tmp/pdfnest-tests/pdfEngine.test.js"
+    "test": "tsc src/lib/pdfEngine.ts src/lib/pdfEngine.test.ts --outDir /tmp/welovepdf-tests --module esnext --target es2022 --moduleResolution bundler && sed -i \"s|'./pdfEngine'|'./pdfEngine.js'|\" /tmp/welovepdf-tests/pdfEngine.test.js && node --test /tmp/welovepdf-tests/pdfEngine.test.js"
   },
   "dependencies": {
     "@astrojs/preact": "^4.0.0",

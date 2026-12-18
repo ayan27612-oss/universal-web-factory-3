@@ -1,7 +1,7 @@
-# PDFNest — Niche Research
+# We Love PDF — Niche Research
 
 ## Brand
-**PDFNest** — pages nest together: merge many files into one nest, split one into many. Short, pronounceable in all six launch languages, no accent-sensitive spelling, fits a folded-page mark. Domain placeholder: pdfnest.pages.dev.
+**We Love PDF** — pages nest together: merge many files into one nest, split one into many. Short, pronounceable in all six launch languages, no accent-sensitive spelling, fits a folded-page mark. Domain placeholder: welovepdf.pages.dev.
 
 ## Competitors researched (pattern study)
 - **Smallpdf** — excellent one-task clarity and drag-drop, but heavy branding, account nudges, and server uploads on free tier. Trust gap: files leave the device.
@@ -10,7 +10,7 @@
 - **Stirling-PDF** — powerful self-hosted suite; overwhelming interface, many options visible at once, not approachable for office/assignment users.
 - **Sejda / PDF24** — strong split/merge range syntax; dated surfaces, popups, upload queues.
 
-## Gaps PDFNest exploits
+## Gaps We Love PDF exploits
 1. **Zero-upload as the headline, not a footnote** — every tool says 100% local before the dropzone; no accounts, no queues, no "sign in to download".
 2. **Clutter-free single task per page** — one workspace above the fold, realistic named presets, guide + FAQs below for search intent.
 3. **Six languages with real dedicated URLs** — most local-first tools are English-only; localized slugs (unir-pdf, pdf-zusammenfuegen…) match how users actually search.

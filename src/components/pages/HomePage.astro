@@ -9,11 +9,11 @@ import { TOOLS, toolPath, type Locale } from '../../data/tools-registry';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const c = getContent(locale);
-const site = 'https://pdfnest.pages.dev';
+const site = 'https://welovepdf.pages.dev';
 const schema = [{
   '@type': 'WebSite',
   '@id': `${site}/${locale === 'en' ? '' : locale + '/'}#home-website`,
-  name: 'PDFNest',
+  name: 'We Love PDF',
   url: `${site}${locale === 'en' ? '/' : `/${locale}/`}`,
   inLanguage: locale,
 }];

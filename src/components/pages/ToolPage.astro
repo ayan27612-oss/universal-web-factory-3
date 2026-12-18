@@ -21,7 +21,7 @@ const plusTool = isPlus(toolId);
 const plus2Tool = isPlus2(toolId);
 const plus3Tool = isPlus3(toolId);
 const plus4Tool = isPlus4(toolId);
-const site = 'https://pdfnest.pages.dev';
+const site = 'https://welovepdf.pages.dev';
 const url = `${site}${toolPath(locale, toolId)}`;
 const faqs = tool.faqs;
 const schema = [
@@ -51,10 +51,10 @@ const schema = [
 const related = TOOLS.filter((t) => t.id !== toolId);
 ---
 
-<BaseLayout title={`${tool.name} — PDFNest`} description={tool.desc} locale={locale} route={{ kind: 'tool', toolId }} schema={schema}>
+<BaseLayout title={`${tool.name} — We Love PDF`} description={tool.desc} locale={locale} route={{ kind: 'tool', toolId }} schema={schema}>
   <section class="mx-auto max-w-6xl px-4 pt-10 pb-2 sm:px-6 sm:pt-12">
     <nav aria-label="breadcrumb" class="text-sm text-[#5C5347]">
-      <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={homePath(locale)}>PDFNest</a>
+      <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={homePath(locale)}>We Love PDF</a>
       <span aria-hidden="true"> / </span>
       <span aria-current="page" class="font-semibold text-[#211A13]">{tool.name}</span>
     </nav>
