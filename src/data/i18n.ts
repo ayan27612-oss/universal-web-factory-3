@@ -211,7 +211,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       'For translation help, tell us which language page you were on and what sounded off; we maintain every language URL by hand. For bug reports, your browser name and the steps you took are the most useful details — and please never attach the private PDF itself, since the whole point is that it never needs to leave your device.',
     ],
     contactExpect: 'We usually reply within 1–2 business days. For urgent privacy concerns, mark your email "Urgent" in the subject line.',
-    copyEmail: 'Copy email address', emailCopied: 'Email copied ✓', writeEmail: 'Write an email',
+    copyEmail: 'Copy email address', emailCopied: 'Email copied', writeEmail: 'Write an email',
     privacyTitle: 'Privacy Policy — We Love PDF',
     privacyParas: [
       'We Love PDF is a 100% local-first service. Your PDF files are processed entirely in your browser tab using client-side libraries. Files are never uploaded to any server, never stored by us, and never shared. When you close or reload the tab, your in-memory files are gone.',
@@ -342,7 +342,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       'अनुवाद सहायता के लिए बताएँ कि आप किस भाषा पेज पर थे और क्या ग़लत लगा; हम हर भाषा URL हाथ से संभालते हैं। बग रिपोर्ट के लिए आपका ब्राउज़र नाम और उठाए गए कदम सबसे उपयोगी विवरण हैं — और कृपया निजी PDF कभी संलग्न न करें, क्योंकि पूरा मुद्दा यही है कि उसे आपके डिवाइस से जाने की ज़रूरत नहीं है।',
     ],
     contactExpect: 'हम आमतौर पर 1–2 कार्य दिवसों में उत्तर देते हैं। तत्काल निजता चिंताओं के लिए विषय पंक्ति में "Urgent" लिखें।',
-    copyEmail: 'ईमेल पता कॉपी करें', emailCopied: 'ईमेल कॉपी हो गया ✓', writeEmail: 'ईमेल लिखें',
+    copyEmail: 'ईमेल पता कॉपी करें', emailCopied: 'ईमेल कॉपी हो गया', writeEmail: 'ईमेल लिखें',
     privacyTitle: 'गोपनीयता नीति — We Love PDF',
     privacyParas: [
       'We Love PDF 100% लोकल-फ़र्स्ट सेवा है। आपकी PDF फ़ाइलें क्लाइंट-साइड लाइब्रेरीज़ से पूरी तरह आपके ब्राउज़र टैब में प्रोसेस होती हैं। फ़ाइलें कभी किसी सर्वर पर अपलोड नहीं होतीं, हमारे द्वारा कभी स्टोर नहीं होतीं, और कभी साझा नहीं होतीं। टैब बंद या रीलोड करते ही आपकी मेमोरी फ़ाइलें समाप्त हो जाती हैं।',
@@ -473,7 +473,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       'Para ayuda con traducciones, dinos en qué página de idioma estabas y qué sonó mal; mantenemos cada URL en cada idioma a mano. Para informes de errores, el nombre de tu navegador y los pasos que seguiste son los detalles más útiles, y nunca adjuntes el PDF privado: la idea misma es que no necesita salir de tu dispositivo.',
     ],
     contactExpect: 'Normalmente respondemos en 1–2 días laborables. Para asuntos urgentes de privacidad, marca tu correo con «Urgente» en el asunto.',
-    copyEmail: 'Copiar correo', emailCopied: 'Correo copiado ✓', writeEmail: 'Escribir un correo',
+    copyEmail: 'Copiar correo', emailCopied: 'Correo copiado', writeEmail: 'Escribir un correo',
     privacyTitle: 'Política de privacidad — We Love PDF',
     privacyParas: [
       'We Love PDF es un servicio 100% local. Tus archivos PDF se procesan por completo en la pestaña de tu navegador con bibliotecas del lado del cliente. Los archivos nunca se suben a ningún servidor, nunca los almacenamos y nunca se comparten. Al cerrar o recargar la pestaña, tus archivos en memoria desaparecen.',
@@ -604,7 +604,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       'Für Übersetzungshilfe sage uns, auf welcher Sprachseite du warst und was falsch klang; wir pflegen jede Sprach-URL von Hand. Für Fehlerberichte sind dein Browsername und die Schritte, die du unternommen hast, die nützlichsten Details — und hänge bitte nie die private PDF selbst an, denn der ganze Punkt ist, dass sie dein Gerät nie verlassen muss.',
     ],
     contactExpect: 'Wir antworten üblicherweise innerhalb von 1–2 Werktagen. Für dringende Datenschutzanliegen markiere deine E-Mail in der Betreffzeile mit „Dringend“.',
-    copyEmail: 'E-Mail-Adresse kopieren', emailCopied: 'E-Mail kopiert ✓', writeEmail: 'E-Mail schreiben',
+    copyEmail: 'E-Mail-Adresse kopieren', emailCopied: 'E-Mail kopiert', writeEmail: 'E-Mail schreiben',
     privacyTitle: 'Datenschutzerklärung — We Love PDF',
     privacyParas: [
       'We Love PDF ist ein zu 100 % lokal-zuerst Dienst. Deine PDF-Dateien werden vollständig in deinem Browser-Tab mit clientseitigen Bibliotheken verarbeitet. Dateien werden niemals auf einen Server hochgeladen, niemals von uns gespeichert und niemals geteilt. Beim Schließen oder Neuladen des Tabs verschwinden deine Speicherdateien.',
@@ -735,7 +735,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       'Pour l’aide en traduction, dites-nous sur quelle page de langue vous étiez et ce qui sonnait faux ; nous maintenons chaque URL de langue à la main. Pour les rapports de bogues, le nom de votre navigateur et les étapes suivies sont les détails les plus utiles — et n’annexez jamais le PDF privé lui-même, puisque tout l’intérêt est qu’il n’a pas besoin de quitter votre appareil.',
     ],
     contactExpect: 'Nous répondons généralement sous 1 à 2 jours ouvrables. Pour les préoccupations urgentes de confidentialité, marquez « Urgent » dans l’objet de votre e-mail.',
-    copyEmail: 'Copier l’adresse e-mail', emailCopied: 'E-mail copié ✓', writeEmail: 'Écrire un e-mail',
+    copyEmail: 'Copier l’adresse e-mail', emailCopied: 'E-mail copié', writeEmail: 'Écrire un e-mail',
     privacyTitle: 'Politique de confidentialité — We Love PDF',
     privacyParas: [
       'We Love PDF est un service 100 % local d’abord. Vos fichiers PDF sont traités entièrement dans l’onglet de votre navigateur avec des bibliothèques côté client. Les fichiers ne sont jamais envoyés sur un serveur, jamais stockés par nous et jamais partagés. Fermer ou recharger l’onglet fait disparaître vos fichiers en mémoire.',
@@ -866,7 +866,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
       'Para ajuda com traduções, diga-nos em que página de idioma estava e o que soou mal; mantemos cada URL de idioma à mão. Para relatórios de erros, o nome do seu navegador e os passos que seguiu são os detalhes mais úteis — e nunca anexe o PDF privado, pois todo o ponto é que ele não precisa de sair do seu dispositivo.',
     ],
     contactExpect: 'Normalmente respondemos em 1–2 dias úteis. Para preocupações urgentes de privacidade, marque «Urgente» no assunto do seu e-mail.',
-    copyEmail: 'Copiar endereço de e-mail', emailCopied: 'E-mail copiado ✓', writeEmail: 'Escrever um e-mail',
+    copyEmail: 'Copiar endereço de e-mail', emailCopied: 'E-mail copiado', writeEmail: 'Escrever um e-mail',
     privacyTitle: 'Política de privacidade — We Love PDF',
     privacyParas: [
       'O We Love PDF é um serviço 100% local-first. Os seus ficheiros PDF são processados inteiramente no separador do seu navegador com bibliotecas do lado do cliente. Os ficheiros nunca são enviados para servidor algum, nunca são guardados por nós e nunca são partilhados. Ao fechar ou recarregar o separador, os seus ficheiros em memória desaparecem.',

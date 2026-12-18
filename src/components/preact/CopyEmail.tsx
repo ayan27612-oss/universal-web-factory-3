@@ -5,7 +5,7 @@ interface Props {
   copiedLabel?: string;
 }
 
-export default function CopyEmail({ label = 'Copy email address', copiedLabel = 'Email copied ✓' }: Props) {
+export default function CopyEmail({ label = 'Copy email address', copiedLabel = 'Email copied' }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
