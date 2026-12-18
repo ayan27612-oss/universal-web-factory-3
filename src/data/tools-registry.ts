@@ -1,7 +1,8 @@
 export type Locale = 'en' | 'hi' | 'es' | 'de' | 'fr' | 'pt';
 export type ToolId =
   | 'merge' | 'split' | 'compress' | 'images'
-  | 'imagestopdf' | 'extracttext' | 'texttopdf';
+  | 'imagestopdf' | 'extracttext' | 'texttopdf'
+  | 'organizepages' | 'rotatepages' | 'croppages';
 export type TrustPage = 'about' | 'contact' | 'privacy' | 'terms';
 
 export const LOCALES: { code: Locale; label: string; native: string }[] = [
@@ -50,6 +51,21 @@ export const TOOLS: { id: ToolId; slugs: Record<Locale, string>; glyph: string }
     id: 'texttopdf',
     glyph: '✎',
     slugs: { en: 'markdown-to-pdf', hi: 'markdown-to-pdf', es: 'markdown-a-pdf', de: 'markdown-in-pdf', fr: 'markdown-en-pdf', pt: 'markdown-para-pdf' },
+  },
+  {
+    id: 'organizepages',
+    glyph: '⇅',
+    slugs: { en: 'organize-pdf-pages', hi: 'organize-pdf-pages', es: 'organizar-paginas-pdf', de: 'pdf-seiten-organisieren', fr: 'organiser-pages-pdf', pt: 'organizar-paginas-pdf' },
+  },
+  {
+    id: 'rotatepages',
+    glyph: '↻',
+    slugs: { en: 'rotate-pdf-pages', hi: 'rotate-pdf-pages', es: 'girar-paginas-pdf', de: 'pdf-seiten-drehen', fr: 'pivoter-pages-pdf', pt: 'girar-paginas-pdf' },
+  },
+  {
+    id: 'croppages',
+    glyph: '⛶',
+    slugs: { en: 'crop-pdf-pages', hi: 'crop-pdf-pages', es: 'recortar-paginas-pdf', de: 'pdf-seiten-zuschneiden', fr: 'recadrer-pages-pdf', pt: 'cortar-paginas-pdf' },
   },
 ];
 

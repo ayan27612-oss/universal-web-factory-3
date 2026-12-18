@@ -304,6 +304,78 @@
     {
       "route": "/pt/markdown-para-pdf",
       "title": "Markdown & Text to PDF (pt)"
+    },
+    {
+      "route": "/organize-pdf-pages",
+      "title": "Organize & Delete PDF Pages (en)"
+    },
+    {
+      "route": "/rotate-pdf-pages",
+      "title": "Rotate PDF Pages (en)"
+    },
+    {
+      "route": "/crop-pdf-pages",
+      "title": "Crop PDF Pages (en)"
+    },
+    {
+      "route": "/hi/organize-pdf-pages",
+      "title": "Organize & Delete PDF Pages (hi)"
+    },
+    {
+      "route": "/hi/rotate-pdf-pages",
+      "title": "Rotate PDF Pages (hi)"
+    },
+    {
+      "route": "/hi/crop-pdf-pages",
+      "title": "Crop PDF Pages (hi)"
+    },
+    {
+      "route": "/es/organizar-paginas-pdf",
+      "title": "Organize & Delete PDF Pages (es)"
+    },
+    {
+      "route": "/es/girar-paginas-pdf",
+      "title": "Rotate PDF Pages (es)"
+    },
+    {
+      "route": "/es/recortar-paginas-pdf",
+      "title": "Crop PDF Pages (es)"
+    },
+    {
+      "route": "/de/pdf-seiten-organisieren",
+      "title": "Organize & Delete PDF Pages (de)"
+    },
+    {
+      "route": "/de/pdf-seiten-drehen",
+      "title": "Rotate PDF Pages (de)"
+    },
+    {
+      "route": "/de/pdf-seiten-zuschneiden",
+      "title": "Crop PDF Pages (de)"
+    },
+    {
+      "route": "/fr/organiser-pages-pdf",
+      "title": "Organize & Delete PDF Pages (fr)"
+    },
+    {
+      "route": "/fr/pivoter-pages-pdf",
+      "title": "Rotate PDF Pages (fr)"
+    },
+    {
+      "route": "/fr/recadrer-pages-pdf",
+      "title": "Crop PDF Pages (fr)"
+    },
+    {
+      "route": "/pt/organizar-paginas-pdf",
+      "title": "Organize & Delete PDF Pages (pt)"
+    },
+    {
+      "route": "/pt/girar-paginas-pdf",
+      "title": "Rotate PDF Pages (pt)"
+    },
+    {
+      "route": "/pt/cortar-paginas-pdf",
+      "title": "Crop PDF Pages (pt)"
     }
   ],
   "tools": [
@@ -341,6 +413,21 @@
       "route": "/markdown-to-pdf",
       "slug": "markdown-to-pdf",
       "name": "Markdown & Text to PDF"
+    },
+    {
+      "route": "/organize-pdf-pages",
+      "slug": "organize-pdf-pages",
+      "name": "Organize & Delete PDF Pages"
+    },
+    {
+      "route": "/rotate-pdf-pages",
+      "slug": "rotate-pdf-pages",
+      "name": "Rotate PDF Pages"
+    },
+    {
+      "route": "/crop-pdf-pages",
+      "slug": "crop-pdf-pages",
+      "name": "Crop PDF Pages"
     }
   ]
 }

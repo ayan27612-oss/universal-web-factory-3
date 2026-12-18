@@ -17,6 +17,10 @@ import {
   parseMarkdown,
   wrapWords,
   toWinAnsi,
+  snapRotation,
+  clampCropPercents,
+  rectFromPercentCrop,
+  moveItem,
 } from './pdfEngine';
 
 test('formatBytes handles zero, NaN and units', () => {
@@ -103,6 +107,28 @@ test('wrapWords and toWinAnsi are safe', () => {
   assert.deepEqual(wrapWords('one two three four', 11, (s) => s.length), ['one two', 'three four']);
   assert.equal(toWinAnsi('“hi” — ok…'), '"hi" - ok...');
   assert.equal(toWinAnsi('हिन्दी'), '');
+});
+
+test('snapRotation normalizes to right angles', () => {
+  assert.equal(snapRotation(0), 0);
+  assert.equal(snapRotation(90), 90);
+  assert.equal(snapRotation(450), 90);
+  assert.equal(snapRotation(-90), 270);
+  assert.equal(snapRotation(Number.NaN), 0);
+});
+
+test('crop percents clamp and convert to pdf rect', () => {
+  assert.deepEqual(rectFromPercentCrop(600, 800, { left: 10, right: 10, top: 25, bottom: 0 }), { x: 60, y: 0, width: 480, height: 600 });
+  const c = clampCropPercents({ left: 40, right: 40, top: 40, bottom: 40 });
+  assert.ok(c.left + c.right <= 80 && c.top + c.bottom <= 80);
+  assert.deepEqual(clampCropPercents({ left: -5, right: 99, top: Number.NaN, bottom: 10 }), { left: 0, top: 0, right: 40, bottom: 10 });
+});
+
+test('moveItem reorders without mutating', () => {
+  const a = [1, 2, 3];
+  assert.deepEqual(moveItem(a, 0, 2), [2, 3, 1]);
+  assert.deepEqual(moveItem(a, 5, 0), [1, 2, 3]);
+  assert.deepEqual(a, [1, 2, 3]);
 });
 
 test('fileStem sanitizes names', () => {

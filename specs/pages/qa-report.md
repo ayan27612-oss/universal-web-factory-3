@@ -35,3 +35,8 @@ Date: 2026-12-18 · Project type: tool-website · Languages: en, hi, es, de, fr,
 - Gatekeeper: /images-to-pdf 45/45, /extract-text-from-pdf 45/45, /markdown-to-pdf 45/45, /es/imagenes-a-pdf 42/42, /de/text-aus-pdf 42/42, /fr/markdown-en-pdf 42/42, /hi/markdown-to-pdf 42/42, /pt/imagens-para-pdf 42/42, / and /merge-pdf still 45/45.
 - Note: initial de/fr desktop overflow (7 localized names in header nav) fixed by replacing header nav with a single Tools link to the homepage directory; footer still lists all 7 tools.
 - Browser functional tests: JPG+PNG+WebP → 3-page PDF (A4) with reorder; text extraction returned "Alpha page 1" and .txt download; markdown preview + generated PDF verified. Unit tests 12/12.
+
+## Addendum 2 — Organize / Rotate / Crop (90 pages total)
+- New: Organize & Delete PDF Pages, Rotate PDF Pages, Crop PDF Pages across en/hi/es/de/fr/pt.
+- Gatekeeper: /organize-pdf-pages 45/45, /rotate-pdf-pages 45/45, /crop-pdf-pages 45/45, localized samples (/es/organizar-paginas-pdf, /de/pdf-seiten-drehen, /fr/recadrer-pages-pdf, /hi/crop-pdf-pages, /pt/girar-paginas-pdf) 42/42 each; / still passes.
+- Browser functional tests: organize reorder+duplicate+delete produced correct page sequence; rotate-all 90° + per-page 180° exported rotations [180,90,90]; crop top 20% exported mediabox 336x216 from 400x300 original. Unit tests 15/15.

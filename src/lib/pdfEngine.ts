@@ -227,3 +227,47 @@ export function toWinAnsi(text: string): string {
     .replace(/[–—]/g, '-').replace(/•/g, '-').replace(/…/g, '...')
     .replace(/[^\x20-\x7E\xA0-\xFF\n\t]/g, '');
 }
+
+// ---------- Organize / Rotate / Crop helpers ----------
+
+/** Normalize any angle to 0/90/180/270 (nearest right angle). */
+export function snapRotation(deg: number): 0 | 90 | 180 | 270 {
+  if (!Number.isFinite(deg)) return 0;
+  const n = ((Math.round(deg / 90) * 90) % 360 + 360) % 360;
+  return n as 0 | 90 | 180 | 270;
+}
+
+export interface CropPercents { left: number; top: number; right: number; bottom: number }
+
+/** Clamp per-side crop percents so every side is 0..40 and opposite sides leave >=20% area. */
+export function clampCropPercents(c: CropPercents): CropPercents {
+  const one = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(40, v)) : 0);
+  let left = one(c.left); let right = one(c.right);
+  let top = one(c.top); let bottom = one(c.bottom);
+  if (left + right > 80) { const over = left + right - 80; right = Math.max(0, right - over); }
+  if (top + bottom > 80) { const over = top + bottom - 80; bottom = Math.max(0, bottom - over); }
+  return { left, top, right, bottom };
+}
+
+export interface PdfRect { x: number; y: number; width: number; height: number }
+
+/** Convert percent crop (screen terms, top-origin) to a pdf-lib rect (bottom-left origin). */
+export function rectFromPercentCrop(pageW: number, pageH: number, c: CropPercents): PdfRect {
+  const p = clampCropPercents(c);
+  const w = Number.isFinite(pageW) && pageW > 0 ? pageW : 612;
+  const h = Number.isFinite(pageH) && pageH > 0 ? pageH : 792;
+  const x = (p.left / 100) * w;
+  const width = Math.max(1, w - (p.left / 100) * w - (p.right / 100) * w);
+  const height = Math.max(1, h - (p.top / 100) * h - (p.bottom / 100) * h);
+  const y = (p.bottom / 100) * h;
+  return { x, y, width, height };
+}
+
+/** Move the item at `from` to index `to` (returns a new array). */
+export function moveItem<T>(arr: T[], from: number, to: number): T[] {
+  const next = [...arr];
+  if (from === to || from < 0 || to < 0 || from >= next.length || to >= next.length) return next;
+  const [it] = next.splice(from, 1);
+  next.splice(to, 0, it);
+  return next;
+}
