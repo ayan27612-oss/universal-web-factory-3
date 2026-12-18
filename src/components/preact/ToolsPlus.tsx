@@ -27,7 +27,7 @@ async function loadPdfJs() {
 }
 
 function pillCls(active: boolean) {
-  return `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${active ? 'bg-[#9A3412] text-white' : 'border border-[#E3D9C4] bg-white text-[#211A13]'}`;
+  return `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${active ? 'bg-(--color-accent) text-white' : 'border border-(--color-line) bg-sheet text-(--color-ink)'}`;
 }
 
 /* ---------------- Images to PDF ---------------- */
@@ -141,31 +141,31 @@ function ImagesToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
   const marginOptions: [number, string][] = [[0, plus.marginNone], [24, plus.marginSmall], [48, plus.marginMedium]];
 
   return (
-    <div class="rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
+    <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
       <div
         role="presentation"
         aria-hidden="true"
-        class="rounded-2xl border-2 border-dashed border-[#D8CBA8] bg-[#FBF7ED] px-4 py-8 text-center"
+        class="rounded-2xl border-2 border-dashed border-(--color-line) bg-(--color-cream) px-4 py-8 text-center"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); if (e.dataTransfer) void addFiles(e.dataTransfer.files); }}
       >
         <p class="font-display text-xl font-semibold">{plus.imgDropTitle}</p>
-        <p class="mx-auto mt-1 max-w-sm text-sm text-[#5C5347]">{plus.imgDropHint}</p>
+        <p class="mx-auto mt-1 max-w-sm text-sm text-(--color-ink-soft)">{plus.imgDropHint}</p>
         <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple className="sr-only" aria-label={plus.imgAdd}
           onChange={(e) => { const t = e.currentTarget; if (t.files) void addFiles(t.files); t.value = ''; }} />
-        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-6 text-sm font-semibold text-white hover:bg-[#7C2D12]">
+        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-inkbg) px-6 text-sm font-semibold text-(--color-onink) hover:bg-(--color-accent-deep)">
           {plus.imgAdd}
         </button>
-        <p class="mt-3 text-xs font-semibold tracking-wide text-[#115E59] uppercase">{ui.localBadge}</p>
+        <p class="mt-3 text-xs font-semibold tracking-wide text-(--color-savings-text) uppercase">{ui.localBadge}</p>
       </div>
 
       {items.length > 0 && (
         <div class="mt-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <p class="text-sm font-semibold">{items.length} {plus.imagesWord}</p>
-            <button type="button" onClick={clearAll} class="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-[#9A3412] hover:bg-[#F6F1E7]">{ui.clear}</button>
+            <button type="button" onClick={clearAll} class="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-(--color-accent-text) hover:bg-(--color-paper)">{ui.clear}</button>
           </div>
-          <ul class="mt-2 divide-y divide-[#E3D9C4]">
+          <ul class="mt-2 divide-y divide-(--color-line)">
             {items.map((item, idx) => (
               <li
                 key={item.id}
@@ -176,15 +176,15 @@ function ImagesToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
                 onDragEnd={() => setDragIdx(null)}
                 class={`flex min-w-0 cursor-grab items-center gap-2 py-2.5 ${dragIdx === idx ? 'opacity-50' : ''}`}
               >
-                <span aria-hidden="true" class="shrink-0 text-[#5C5347]">⠿</span>
-                <img src={item.url} alt="" class="h-12 w-12 shrink-0 rounded-lg border border-[#E3D9C4] object-cover" />
+                <span aria-hidden="true" class="shrink-0 text-(--color-ink-soft)">⠿</span>
+                <img src={item.url} alt="" class="h-12 w-12 shrink-0 rounded-lg border border-(--color-line) object-cover" />
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-sm font-medium" title={item.file.name}>{item.file.name}</span>
-                  <span class="block font-mono text-xs text-[#5C5347] tabular-nums">{formatBytes(item.file.size)} · {item.width}×{item.height}</span>
+                  <span class="block font-mono text-xs text-(--color-ink-soft) tabular-nums">{formatBytes(item.file.size)} · {item.width}×{item.height}</span>
                 </span>
-                <button type="button" aria-label={`${ui.moveUp}: ${item.file.name}`} disabled={idx === 0} onClick={() => move(idx, idx - 1)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg disabled:opacity-35">↑</button>
-                <button type="button" aria-label={`${ui.moveDown}: ${item.file.name}`} disabled={idx === items.length - 1} onClick={() => move(idx, idx + 1)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg disabled:opacity-35">↓</button>
-                <button type="button" aria-label={`${ui.remove}: ${item.file.name}`} onClick={() => removeAt(idx)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg">×</button>
+                <button type="button" aria-label={`${ui.moveUp}: ${item.file.name}`} disabled={idx === 0} onClick={() => move(idx, idx - 1)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg disabled:opacity-35">↑</button>
+                <button type="button" aria-label={`${ui.moveDown}: ${item.file.name}`} disabled={idx === items.length - 1} onClick={() => move(idx, idx + 1)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg disabled:opacity-35">↓</button>
+                <button type="button" aria-label={`${ui.remove}: ${item.file.name}`} onClick={() => removeAt(idx)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg">×</button>
               </li>
             ))}
           </ul>
@@ -212,11 +212,11 @@ function ImagesToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
         </div>
       )}
 
-      {error && <p role="alert" class="mt-4 rounded-xl border border-[#9A3412]/40 bg-[#9A3412]/10 px-4 py-3 text-sm font-medium text-[#7C2D12]">{error}</p>}
-      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-[#115E59]/10 px-4 py-3 text-sm font-medium text-[#115E59]">{status}</p>}
+      {error && <p role="alert" class="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-medium text-(--color-accent-text)">{error}</p>}
+      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-savings/10 px-4 py-3 text-sm font-medium text-(--color-savings-text)">{status}</p>}
 
       <button type="button" disabled={busy || items.length === 0} onClick={() => void create()}
-        class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#9A3412] px-6 text-base font-bold text-white hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
+        class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-(--color-accent) px-6 text-base font-bold text-white hover:bg-(--color-accent-deep) disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
         {busy ? ui.working : plus.createPdfBtn}
       </button>
     </div>
@@ -276,64 +276,64 @@ function ExtractText({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
   const allText = pages.map((p) => `--- ${ui.pageWord} ${p.page} ---\n${p.text}`).join('\n\n');
 
   return (
-    <div class="rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
-      <div role="presentation" aria-hidden="true" class="rounded-2xl border-2 border-dashed border-[#D8CBA8] bg-[#FBF7ED] px-4 py-8 text-center"
+    <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
+      <div role="presentation" aria-hidden="true" class="rounded-2xl border-2 border-dashed border-(--color-line) bg-(--color-cream) px-4 py-8 text-center"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) setFile(f); }}>
         <p class="font-display text-xl font-semibold">{ui.dropSingle}</p>
-        <p class="mx-auto mt-1 max-w-sm text-sm text-[#5C5347]">{ui.dropHint}</p>
+        <p class="mx-auto mt-1 max-w-sm text-sm text-(--color-ink-soft)">{ui.dropHint}</p>
         <input ref={inputRef} type="file" accept="application/pdf,.pdf" className="sr-only" aria-label={ui.browse}
           onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) setFile(f); e.currentTarget.value = ''; }} />
-        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-6 text-sm font-semibold text-white hover:bg-[#7C2D12]">
+        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-inkbg) px-6 text-sm font-semibold text-(--color-onink) hover:bg-(--color-accent-deep)">
           {ui.browse}
         </button>
-        <p class="mt-3 text-xs font-semibold tracking-wide text-[#115E59] uppercase">{ui.localBadge}</p>
+        <p class="mt-3 text-xs font-semibold tracking-wide text-(--color-savings-text) uppercase">{ui.localBadge}</p>
       </div>
 
       {file && (
-        <div class="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-[#E3D9C4] bg-white px-3 py-2">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#9A3412]/10 font-display text-sm font-bold text-[#9A3412]" aria-hidden="true">PDF</span>
+        <div class="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-(--color-line) bg-sheet px-3 py-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 font-display text-sm font-bold text-(--color-accent-text)" aria-hidden="true">PDF</span>
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-medium" title={file.name}>{file.name}</span>
-            <span class="block font-mono text-xs text-[#5C5347] tabular-nums">{formatBytes(file.size)}</span>
+            <span class="block font-mono text-xs text-(--color-ink-soft) tabular-nums">{formatBytes(file.size)}</span>
           </span>
-          <button type="button" aria-label={`${ui.remove}: ${file.name}`} onClick={() => { setFile(null); setPages([]); }} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg">×</button>
+          <button type="button" aria-label={`${ui.remove}: ${file.name}`} onClick={() => { setFile(null); setPages([]); }} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg">×</button>
         </div>
       )}
 
-      {error && <p role="alert" class="mt-4 rounded-xl border border-[#9A3412]/40 bg-[#9A3412]/10 px-4 py-3 text-sm font-medium text-[#7C2D12]">{error}</p>}
+      {error && <p role="alert" class="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-medium text-(--color-accent-text)">{error}</p>}
 
       <button type="button" disabled={busy || !file} onClick={() => void extract()}
-        class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#9A3412] px-6 text-base font-bold text-white hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
+        class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-(--color-accent) px-6 text-base font-bold text-white hover:bg-(--color-accent-deep) disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
         {busy ? plus.extracting : plus.extractBtn}
       </button>
 
       {pages.length > 0 && (
         <div class="mt-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="font-mono text-sm tabular-nums text-[#5C5347]">{pages.length} {ui.pages} · {pages.reduce((a, p) => a + p.text.length, 0)} {plus.charsWord}</p>
-            <button type="button" onClick={() => downloadText(`${stem}-text.txt`, allText)} class="inline-flex min-h-11 items-center rounded-full bg-[#115E59] px-5 text-sm font-semibold text-white hover:bg-[#0B4F4A]">
+            <p class="font-mono text-sm tabular-nums text-(--color-ink-soft)">{pages.length} {ui.pages} · {pages.reduce((a, p) => a + p.text.length, 0)} {plus.charsWord}</p>
+            <button type="button" onClick={() => downloadText(`${stem}-text.txt`, allText)} class="inline-flex min-h-11 items-center rounded-full bg-(--color-savings) px-5 text-sm font-semibold text-white hover:bg-(--color-savings-deep)">
               {plus.downloadAllTxt}
             </button>
           </div>
           <div class="mt-4 space-y-4">
             {pages.map((p) => (
-              <article key={p.page} class="rounded-2xl border border-[#E3D9C4] bg-white p-4">
+              <article key={p.page} class="rounded-2xl border border-(--color-line) bg-sheet p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-display text-lg font-bold">{ui.pageWord} {p.page} <span class="ml-1 font-mono text-xs font-medium text-[#5C5347] tabular-nums">{p.text.length} {plus.charsWord}</span></h3>
+                  <h3 class="font-display text-lg font-bold">{ui.pageWord} {p.page} <span class="ml-1 font-mono text-xs font-medium text-(--color-ink-soft) tabular-nums">{p.text.length} {plus.charsWord}</span></h3>
                   <span class="flex flex-wrap gap-2">
-                    <button type="button" onClick={() => void copyPage(p)} disabled={!p.text} class="inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-4 text-sm font-semibold text-white disabled:opacity-40">
+                    <button type="button" onClick={() => void copyPage(p)} disabled={!p.text} class="inline-flex min-h-11 items-center rounded-full bg-(--color-inkbg) px-4 text-sm font-semibold text-(--color-onink) disabled:opacity-40">
                       {copiedPage === p.page ? plus.copied : plus.copyPage}
                     </button>
-                    <button type="button" onClick={() => downloadText(`${stem}-page-${p.page}.txt`, p.text)} disabled={!p.text} class="inline-flex min-h-11 items-center rounded-full border border-[#E3D9C4] px-4 text-sm font-semibold disabled:opacity-40">
+                    <button type="button" onClick={() => downloadText(`${stem}-page-${p.page}.txt`, p.text)} disabled={!p.text} class="inline-flex min-h-11 items-center rounded-full border border-(--color-line) px-4 text-sm font-semibold disabled:opacity-40">
                       {plus.downloadTxt}
                     </button>
                   </span>
                 </div>
                 {p.text ? (
-                  <p class="mt-3 max-h-64 overflow-auto whitespace-pre-wrap text-sm leading-relaxed text-[#3E372D]">{p.text}</p>
+                  <p class="mt-3 max-h-64 overflow-auto whitespace-pre-wrap text-sm leading-relaxed text-(--color-body)">{p.text}</p>
                 ) : (
-                  <p class="mt-3 text-sm text-[#5C5347]">{plus.noTextFound}</p>
+                  <p class="mt-3 text-sm text-(--color-ink-soft)">{plus.noTextFound}</p>
                 )}
               </article>
             ))}
@@ -348,7 +348,7 @@ function ExtractText({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
 
 function renderSegs(segs: InlineSeg[]) {
   return segs.map((s, i) => {
-    if (s.code) return <code key={i} class="rounded bg-[#211A13]/10 px-1 font-mono text-[0.9em]">{s.text}</code>;
+    if (s.code) return <code key={i} class="rounded bg-inkbg/10 px-1 font-mono text-[0.9em]">{s.text}</code>;
     if (s.bold) return <strong key={i}>{s.text}</strong>;
     if (s.italic) return <em key={i}>{s.text}</em>;
     return <span key={i}>{s.text}</span>;
@@ -473,7 +473,7 @@ function TextToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
   }
 
   return (
-    <div class="rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
+    <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex flex-wrap gap-2" role="radiogroup" aria-label={plus.mdLabel}>
           {([['markdown', plus.modeMarkdown], ['plain', plus.modePlain]] as const).map(([v, label]) => (
@@ -483,7 +483,7 @@ function TextToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
         </div>
         <input ref={fileRef} type="file" accept=".md,.txt,text/plain,text/markdown" className="sr-only" aria-label={plus.importFile}
           onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) void importFile(f); e.currentTarget.value = ''; }} />
-        <button type="button" onClick={() => fileRef.current?.click()} class="ml-auto inline-flex min-h-11 items-center rounded-full border border-[#E3D9C4] bg-white px-4 text-sm font-semibold">
+        <button type="button" onClick={() => fileRef.current?.click()} class="ml-auto inline-flex min-h-11 items-center rounded-full border border-(--color-line) bg-sheet px-4 text-sm font-semibold">
           {plus.importFile}
         </button>
       </div>
@@ -496,14 +496,14 @@ function TextToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
             rows={16}
             spellcheck={false}
             onInput={(e) => setText(e.currentTarget.value)}
-            className="mt-1 block min-h-64 w-full rounded-2xl border border-[#E3D9C4] bg-white p-4 font-mono text-sm leading-relaxed"
+            className="mt-1 block min-h-64 w-full rounded-2xl border border-(--color-line) bg-sheet p-4 font-mono text-sm leading-relaxed"
           />
         </label>
         <div class="min-w-0">
           <p class="text-sm font-semibold">{plus.previewLabel}</p>
-          <div class="mt-1 min-h-64 rounded-2xl border border-[#E3D9C4] bg-white p-5 text-[15px] leading-relaxed text-[#211A13]">
+          <div class="mt-1 min-h-64 rounded-2xl border border-(--color-line) bg-sheet p-5 text-[15px] leading-relaxed text-(--color-ink)">
             {blocks.length === 0 ? (
-              <p class="text-[#5C5347]">{plus.emptyText}</p>
+              <p class="text-(--color-ink-soft)">{plus.emptyText}</p>
             ) : blocks.map((b, i) => {
               if (b.type === 'heading') {
                 const cls = b.level === 1 ? 'font-display text-3xl font-bold' : b.level === 2 ? 'font-display text-2xl font-bold' : 'font-display text-xl font-bold';
@@ -516,20 +516,20 @@ function TextToPdf({ ui, plus }: { ui: UIDict; plus: PlusDict }) {
                   </ul>
                 );
               }
-              if (b.type === 'quote') return <p key={i} class="mt-3 border-l-4 border-[#9A3412] pl-4 text-[#5C5347] italic">{mode === 'markdown' ? renderSegs(parseInline(b.text)) : b.text}</p>;
-              if (b.type === 'code') return <pre key={i} class="mt-3 overflow-auto rounded-xl bg-[#211A13] p-4 font-mono text-xs leading-relaxed text-[#F6F1E7]">{b.text}</pre>;
+              if (b.type === 'quote') return <p key={i} class="mt-3 border-l-4 border-(--color-accent) pl-4 text-(--color-ink-soft) italic">{mode === 'markdown' ? renderSegs(parseInline(b.text)) : b.text}</p>;
+              if (b.type === 'code') return <pre key={i} class="mt-3 overflow-auto rounded-xl bg-(--color-inkbg) p-4 font-mono text-xs leading-relaxed text-(--color-paper)">{b.text}</pre>;
               return <p key={i} class="mt-3 first:mt-0">{mode === 'markdown' ? renderSegs(parseInline(b.text)) : b.text}</p>;
             })}
           </div>
         </div>
       </div>
-      <p class="mt-2 text-xs text-[#5C5347]">{plus.mdHint}</p>
+      <p class="mt-2 text-xs text-(--color-ink-soft)">{plus.mdHint}</p>
 
-      {error && <p role="alert" class="mt-4 rounded-xl border border-[#9A3412]/40 bg-[#9A3412]/10 px-4 py-3 text-sm font-medium text-[#7C2D12]">{error}</p>}
-      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-[#115E59]/10 px-4 py-3 text-sm font-medium text-[#115E59]">{status}</p>}
+      {error && <p role="alert" class="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-medium text-(--color-accent-text)">{error}</p>}
+      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-savings/10 px-4 py-3 text-sm font-medium text-(--color-savings-text)">{status}</p>}
 
       <button type="button" disabled={busy} onClick={() => void generate()}
-        class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#9A3412] px-6 text-base font-bold text-white hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
+        class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-(--color-accent) px-6 text-base font-bold text-white hover:bg-(--color-accent-deep) disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
         {busy ? ui.working : plus.generatePdf}
       </button>
     </div>

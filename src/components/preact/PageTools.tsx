@@ -48,26 +48,26 @@ function FilePicker({ ui, fileName, fileSize, onFile, onClear }: {
   const inputRef = useRef<HTMLInputElement>(null);
   return (
     <div>
-      <div role="presentation" aria-hidden="true" class="rounded-2xl border-2 border-dashed border-[#D8CBA8] bg-[#FBF7ED] px-4 py-8 text-center"
+      <div role="presentation" aria-hidden="true" class="rounded-2xl border-2 border-dashed border-(--color-line) bg-(--color-cream) px-4 py-8 text-center"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) onFile(f); }}>
         <p class="font-display text-xl font-semibold">{ui.dropSingle}</p>
-        <p class="mx-auto mt-1 max-w-sm text-sm text-[#5C5347]">{ui.dropHint}</p>
+        <p class="mx-auto mt-1 max-w-sm text-sm text-(--color-ink-soft)">{ui.dropHint}</p>
         <input ref={inputRef} type="file" accept="application/pdf,.pdf" className="sr-only" aria-label={ui.browse}
           onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) onFile(f); e.currentTarget.value = ''; }} />
-        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-6 text-sm font-semibold text-white hover:bg-[#7C2D12]">
+        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-inkbg) px-6 text-sm font-semibold text-(--color-onink) hover:bg-(--color-accent-deep)">
           {ui.browse}
         </button>
-        <p class="mt-3 text-xs font-semibold tracking-wide text-[#115E59] uppercase">{ui.localBadge}</p>
+        <p class="mt-3 text-xs font-semibold tracking-wide text-(--color-savings-text) uppercase">{ui.localBadge}</p>
       </div>
       {fileName && (
-        <div class="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-[#E3D9C4] bg-white px-3 py-2">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#9A3412]/10 font-display text-sm font-bold text-[#9A3412]" aria-hidden="true">PDF</span>
+        <div class="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-(--color-line) bg-sheet px-3 py-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 font-display text-sm font-bold text-(--color-accent-text)" aria-hidden="true">PDF</span>
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-medium" title={fileName}>{fileName}</span>
-            <span class="block font-mono text-xs text-[#5C5347] tabular-nums">{formatBytes(fileSize)}</span>
+            <span class="block font-mono text-xs text-(--color-ink-soft) tabular-nums">{formatBytes(fileSize)}</span>
           </span>
-          <button type="button" aria-label={`${ui.remove}: ${fileName}`} onClick={onClear} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg">×</button>
+          <button type="button" aria-label={`${ui.remove}: ${fileName}`} onClick={onClear} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg">×</button>
         </div>
       )}
     </div>
@@ -76,7 +76,7 @@ function FilePicker({ ui, fileName, fileSize, onFile, onClear }: {
 
 function shell(children: preact.ComponentChildren, footer: preact.ComponentChildren) {
   return (
-    <div class="rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
+    <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
       {children}
       {footer}
     </div>
@@ -86,14 +86,14 @@ function shell(children: preact.ComponentChildren, footer: preact.ComponentChild
 function StatusBlock({ error, status }: { error: string; status: string }) {
   return (
     <>
-      {error && <p role="alert" class="mt-4 rounded-xl border border-[#9A3412]/40 bg-[#9A3412]/10 px-4 py-3 text-sm font-medium text-[#7C2D12]">{error}</p>}
-      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-[#115E59]/10 px-4 py-3 text-sm font-medium text-[#115E59]">{status}</p>}
+      {error && <p role="alert" class="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-medium text-(--color-accent-text)">{error}</p>}
+      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-savings/10 px-4 py-3 text-sm font-medium text-(--color-savings-text)">{status}</p>}
     </>
   );
 }
 
-const primaryCls = 'mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#9A3412] px-6 text-base font-bold text-white hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto';
-const smallBtn = 'inline-flex min-h-11 items-center justify-center rounded-full border border-[#E3D9C4] bg-white px-3 text-sm font-semibold disabled:opacity-40';
+const primaryCls = 'mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-(--color-accent) px-6 text-base font-bold text-white hover:bg-(--color-accent-deep) disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto';
+const smallBtn = 'inline-flex min-h-11 items-center justify-center rounded-full border border-(--color-line) bg-sheet px-3 text-sm font-semibold disabled:opacity-40';
 
 /* ---------------- Organize pages ---------------- */
 
@@ -153,10 +153,10 @@ function OrganizePages({ ui, plus }: { ui: UIDict; plus: Plus2Dict }) {
   return shell(
     <>
       <FilePicker ui={ui} fileName={fileName} fileSize={fileSize} onFile={(f) => void onFile(f)} onClear={clearAll} />
-      {busy && entries.length === 0 && <p class="mt-4 text-sm text-[#5C5347]" aria-live="polite">{plus.rendering}</p>}
+      {busy && entries.length === 0 && <p class="mt-4 text-sm text-(--color-ink-soft)" aria-live="polite">{plus.rendering}</p>}
       {entries.length > 0 && (
         <>
-          <p class="mt-5 font-mono text-sm tabular-nums text-[#5C5347]">{entries.length} {ui.pages}</p>
+          <p class="mt-5 font-mono text-sm tabular-nums text-(--color-ink-soft)">{entries.length} {ui.pages}</p>
           <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {entries.map((e, idx) => (
               <li
@@ -166,18 +166,18 @@ function OrganizePages({ ui, plus }: { ui: UIDict; plus: Plus2Dict }) {
                 onDragOver={(ev) => ev.preventDefault()}
                 onDrop={(ev) => { ev.preventDefault(); if (dragIdx !== null) setEntries((prev) => moveItem(prev, dragIdx, idx)); setDragIdx(null); }}
                 onDragEnd={() => setDragIdx(null)}
-                class={`min-w-0 cursor-grab rounded-2xl border border-[#E3D9C4] bg-white p-2 ${dragIdx === idx ? 'opacity-50' : ''}`}
+                class={`min-w-0 cursor-grab rounded-2xl border border-(--color-line) bg-sheet p-2 ${dragIdx === idx ? 'opacity-50' : ''}`}
               >
-                <span class="relative block overflow-hidden rounded-lg bg-[#FBF7ED]">
+                <span class="relative block overflow-hidden rounded-lg bg-(--color-cream)">
                   <img src={e.thumb} alt={`${ui.pageWord} ${e.src}`} class="h-44 w-full object-contain" draggable={false} />
-                  <span class="absolute top-1.5 left-1.5 rounded-md bg-[#211A13] px-1.5 py-0.5 font-mono text-[11px] text-white tabular-nums">#{e.src}</span>
-                  <span class="absolute top-1.5 right-1.5 rounded-md bg-[#FFFDF8]/90 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[#211A13]">{idx + 1}</span>
+                  <span class="absolute top-1.5 left-1.5 rounded-md bg-(--color-inkbg) px-1.5 py-0.5 font-mono text-[11px] text-(--color-onink) tabular-nums">#{e.src}</span>
+                  <span class="absolute top-1.5 right-1.5 rounded-md bg-sheet/90 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-(--color-ink)">{idx + 1}</span>
                 </span>
                 <span class="mt-2 flex flex-wrap justify-center gap-1.5">
-                  <button type="button" aria-label={`${plus.moveLeft} · ${ui.pageWord} ${e.src}`} disabled={idx === 0} onClick={() => setEntries((p) => moveItem(p, idx, idx - 1))} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] disabled:opacity-35">‹</button>
-                  <button type="button" aria-label={`${plus.moveRight} · ${ui.pageWord} ${e.src}`} disabled={idx === entries.length - 1} onClick={() => setEntries((p) => moveItem(p, idx, idx + 1))} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] disabled:opacity-35">›</button>
-                  <button type="button" aria-label={`${plus.duplicate} · ${ui.pageWord} ${e.src}`} onClick={() => setEntries((p) => [...p.slice(0, idx + 1), { uid: nextUid(), src: e.src, thumb: e.thumb }, ...p.slice(idx + 1)])} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] text-base">⧉</button>
-                  <button type="button" aria-label={`${plus.deletePage} · ${ui.pageWord} ${e.src}`} onClick={() => setEntries((p) => p.filter((x) => x.uid !== e.uid))} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] text-lg text-[#9A3412]">×</button>
+                  <button type="button" aria-label={`${plus.moveLeft} · ${ui.pageWord} ${e.src}`} disabled={idx === 0} onClick={() => setEntries((p) => moveItem(p, idx, idx - 1))} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) disabled:opacity-35">‹</button>
+                  <button type="button" aria-label={`${plus.moveRight} · ${ui.pageWord} ${e.src}`} disabled={idx === entries.length - 1} onClick={() => setEntries((p) => moveItem(p, idx, idx + 1))} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) disabled:opacity-35">›</button>
+                  <button type="button" aria-label={`${plus.duplicate} · ${ui.pageWord} ${e.src}`} onClick={() => setEntries((p) => [...p.slice(0, idx + 1), { uid: nextUid(), src: e.src, thumb: e.thumb }, ...p.slice(idx + 1)])} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) text-base">⧉</button>
+                  <button type="button" aria-label={`${plus.deletePage} · ${ui.pageWord} ${e.src}`} onClick={() => setEntries((p) => p.filter((x) => x.uid !== e.uid))} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) text-lg text-(--color-accent-text)">×</button>
                 </span>
               </li>
             ))}
@@ -284,21 +284,21 @@ function RotatePages({ ui, plus }: { ui: UIDict; plus: Plus2Dict }) {
             {[90, 180, 270].map((a) => (
               <button key={a} type="button" disabled={busy} onClick={() => void rotateAllTo(a)} class={`${smallBtn} font-mono tabular-nums`}>{a}°</button>
             ))}
-            <span class="font-mono text-sm text-[#5C5347] tabular-nums">{total} {ui.pages}</span>
+            <span class="font-mono text-sm text-(--color-ink-soft) tabular-nums">{total} {ui.pages}</span>
           </div>
           <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {thumbs.map((thumb, idx) => (
-              <li key={idx} class="min-w-0 rounded-2xl border border-[#E3D9C4] bg-white p-2">
-                <span class="relative block overflow-hidden rounded-lg bg-[#FBF7ED]">
+              <li key={idx} class="min-w-0 rounded-2xl border border-(--color-line) bg-sheet p-2">
+                <span class="relative block overflow-hidden rounded-lg bg-(--color-cream)">
                   <img src={thumb} alt={`${ui.pageWord} ${idx + 1}`} class="h-44 w-full object-contain" draggable={false} />
-                  <span class="absolute top-1.5 left-1.5 rounded-md bg-[#211A13] px-1.5 py-0.5 font-mono text-[11px] text-white tabular-nums">#{idx + 1}</span>
-                  <span class="absolute top-1.5 right-1.5 rounded-md bg-[#FFFDF8]/90 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[#211A13]">{rotations[idx] ?? 0}°</span>
+                  <span class="absolute top-1.5 left-1.5 rounded-md bg-(--color-inkbg) px-1.5 py-0.5 font-mono text-[11px] text-(--color-onink) tabular-nums">#{idx + 1}</span>
+                  <span class="absolute top-1.5 right-1.5 rounded-md bg-sheet/90 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-(--color-ink)">{rotations[idx] ?? 0}°</span>
                 </span>
                 <span class="mt-2 flex flex-wrap items-center justify-center gap-1.5">
-                  <button type="button" aria-label={`${plus.rotateCCW} · ${ui.pageWord} ${idx + 1}`} onClick={() => void setRotation(idx, (rotations[idx] ?? 0) - 90)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] text-lg">↺</button>
-                  <button type="button" aria-label={`${plus.rotateCW} · ${ui.pageWord} ${idx + 1}`} onClick={() => void setRotation(idx, (rotations[idx] ?? 0) + 90)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] text-lg">↻</button>
+                  <button type="button" aria-label={`${plus.rotateCCW} · ${ui.pageWord} ${idx + 1}`} onClick={() => void setRotation(idx, (rotations[idx] ?? 0) - 90)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) text-lg">↺</button>
+                  <button type="button" aria-label={`${plus.rotateCW} · ${ui.pageWord} ${idx + 1}`} onClick={() => void setRotation(idx, (rotations[idx] ?? 0) + 90)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) text-lg">↻</button>
                   <label class="sr-only" htmlFor={`rot-${idx}`}>{plus.rotation} · {ui.pageWord} {idx + 1}</label>
-                  <select id={`rot-${idx}`} value={String(rotations[idx] ?? 0)} onChange={(e) => void setRotation(idx, Number(e.currentTarget.value))} className="min-h-11 rounded-full border border-[#E3D9C4] bg-white px-2 font-mono text-sm tabular-nums">
+                  <select id={`rot-${idx}`} value={String(rotations[idx] ?? 0)} onChange={(e) => void setRotation(idx, Number(e.currentTarget.value))} className="min-h-11 rounded-full border border-(--color-line) bg-sheet px-2 font-mono text-sm tabular-nums">
                     {[0, 90, 180, 270].map((a) => <option key={a} value={a}>{a}°</option>)}
                   </select>
                 </span>
@@ -444,17 +444,17 @@ function CropPages({ ui, plus }: { ui: UIDict; plus: Plus2Dict }) {
       {total > 0 && preview && (
         <>
           <div class="mt-5 flex flex-wrap items-center gap-2">
-            <button type="button" aria-label={plus.prevPage} disabled={pageNum <= 1 || busy} onClick={() => void gotoPage(pageNum - 1)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] bg-white text-lg disabled:opacity-35">‹</button>
-            <p class="font-mono text-sm tabular-nums text-[#5C5347]">{ui.pageWord} {pageNum} / {total}</p>
-            <button type="button" aria-label={plus.nextPage} disabled={pageNum >= total || busy} onClick={() => void gotoPage(pageNum + 1)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] bg-white text-lg disabled:opacity-35">›</button>
-            <span class="ml-auto font-mono text-xs text-[#5C5347] tabular-nums">{Math.round(rect.width)}×{Math.round(rect.height)} pt</span>
+            <button type="button" aria-label={plus.prevPage} disabled={pageNum <= 1 || busy} onClick={() => void gotoPage(pageNum - 1)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) bg-sheet text-lg disabled:opacity-35">‹</button>
+            <p class="font-mono text-sm tabular-nums text-(--color-ink-soft)">{ui.pageWord} {pageNum} / {total}</p>
+            <button type="button" aria-label={plus.nextPage} disabled={pageNum >= total || busy} onClick={() => void gotoPage(pageNum + 1)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) bg-sheet text-lg disabled:opacity-35">›</button>
+            <span class="ml-auto font-mono text-xs text-(--color-ink-soft) tabular-nums">{Math.round(rect.width)}×{Math.round(rect.height)} pt</span>
           </div>
 
           <div class="mt-4 flex justify-center">
             <div
               ref={boxRef}
               role="presentation"
-              class="relative w-full max-w-xl touch-none overflow-hidden rounded-xl border border-[#E3D9C4] bg-white select-none"
+              class="relative w-full max-w-xl touch-none overflow-hidden rounded-xl border border-(--color-line) bg-sheet select-none"
               onPointerDown={onBoxDown}
               onPointerMove={onBoxMove}
               onPointerUp={onBoxUp}
@@ -463,21 +463,21 @@ function CropPages({ ui, plus }: { ui: UIDict; plus: Plus2Dict }) {
               <img src={preview} alt={`${ui.pageWord} ${pageNum}`} class="block w-full" draggable={false} />
               <div
                 aria-hidden="true"
-                class="pointer-events-none absolute border-2 border-[#9A3412]"
+                class="pointer-events-none absolute border-2 border-(--color-accent)"
                 style={{
                   left: `${crop.left}%`, top: `${crop.top}%`,
                   width: `${100 - crop.left - crop.right}%`, height: `${100 - crop.top - crop.bottom}%`,
                   boxShadow: '0 0 0 9999px rgba(33,26,19,0.45)',
                 }}
               >
-                <span class="absolute top-1/2 -left-[22px] h-11 w-11 -translate-y-1/2 rounded-full border-2 border-[#9A3412] bg-[#FFFDF8]"></span>
-                <span class="absolute top-1/2 -right-[22px] h-11 w-11 -translate-y-1/2 rounded-full border-2 border-[#9A3412] bg-[#FFFDF8]"></span>
-                <span class="absolute -top-[22px] left-1/2 h-11 w-11 -translate-x-1/2 rounded-full border-2 border-[#9A3412] bg-[#FFFDF8]"></span>
-                <span class="absolute -bottom-[22px] left-1/2 h-11 w-11 -translate-x-1/2 rounded-full border-2 border-[#9A3412] bg-[#FFFDF8]"></span>
+                <span class="absolute top-1/2 -left-[22px] h-11 w-11 -translate-y-1/2 rounded-full border-2 border-(--color-accent) bg-(--color-sheet)"></span>
+                <span class="absolute top-1/2 -right-[22px] h-11 w-11 -translate-y-1/2 rounded-full border-2 border-(--color-accent) bg-(--color-sheet)"></span>
+                <span class="absolute -top-[22px] left-1/2 h-11 w-11 -translate-x-1/2 rounded-full border-2 border-(--color-accent) bg-(--color-sheet)"></span>
+                <span class="absolute -bottom-[22px] left-1/2 h-11 w-11 -translate-x-1/2 rounded-full border-2 border-(--color-accent) bg-(--color-sheet)"></span>
               </div>
             </div>
           </div>
-          <p class="mt-2 text-center text-xs text-[#5C5347]">{plus.dragHint}</p>
+          <p class="mt-2 text-center text-xs text-(--color-ink-soft)">{plus.dragHint}</p>
 
           <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {sliders.map(([key, label]) => (
@@ -488,15 +488,15 @@ function CropPages({ ui, plus }: { ui: UIDict; plus: Plus2Dict }) {
                 </span>
                 <input type="range" min={0} max={40} step={1} value={crop[key]} aria-label={label}
                   onInput={(e) => updateCrop({ [key]: Number(e.currentTarget.value) } as Partial<CropPercents>)}
-                  className="mt-1 block min-h-11 w-full accent-[#9A3412]" />
+                  className="mt-1 block min-h-11 w-full accent-(--color-accent)" />
               </label>
             ))}
           </div>
 
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <div class="flex flex-wrap gap-2" role="radiogroup" aria-label={plus.cropBtn}>
-              <button type="button" role="radio" aria-checked={scope === 'all'} onClick={() => setScope('all')} class={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${scope === 'all' ? 'bg-[#9A3412] text-white' : 'border border-[#E3D9C4] bg-white'}`}>{plus.cropAllPages}</button>
-              <button type="button" role="radio" aria-checked={scope === 'page'} onClick={() => setScope('page')} class={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${scope === 'page' ? 'bg-[#9A3412] text-white' : 'border border-[#E3D9C4] bg-white'}`}>{plus.cropThisPage}</button>
+              <button type="button" role="radio" aria-checked={scope === 'all'} onClick={() => setScope('all')} class={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${scope === 'all' ? 'bg-(--color-accent) text-white' : 'border border-(--color-line) bg-sheet'}`}>{plus.cropAllPages}</button>
+              <button type="button" role="radio" aria-checked={scope === 'page'} onClick={() => setScope('page')} class={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${scope === 'page' ? 'bg-(--color-accent) text-white' : 'border border-(--color-line) bg-sheet'}`}>{plus.cropThisPage}</button>
             </div>
             <button type="button" onClick={() => setCrop({ left: 0, top: 0, right: 0, bottom: 0 })} class={`${smallBtn} ml-auto`}>{plus.resetCrop}</button>
           </div>

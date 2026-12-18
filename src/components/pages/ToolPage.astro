@@ -53,14 +53,14 @@ const related = TOOLS.filter((t) => t.id !== toolId);
 
 <BaseLayout title={`${tool.name} — We Love PDF`} description={tool.desc} locale={locale} route={{ kind: 'tool', toolId }} schema={schema}>
   <section class="mx-auto max-w-6xl px-4 pt-10 pb-2 sm:px-6 sm:pt-12">
-    <nav aria-label="breadcrumb" class="text-sm text-[#5C5347]">
-      <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={homePath(locale)}>We Love PDF</a>
+    <nav aria-label="breadcrumb" class="text-sm text-(--color-ink-soft)">
+      <a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href={homePath(locale)}>We Love PDF</a>
       <span aria-hidden="true"> / </span>
-      <span aria-current="page" class="font-semibold text-[#211A13]">{tool.name}</span>
+      <span aria-current="page" class="font-semibold text-(--color-ink)">{tool.name}</span>
     </nav>
-    <p class="mt-2 inline-flex min-h-8 items-center rounded-full border border-[#115E59]/30 bg-[#115E59]/10 px-3 text-xs font-bold tracking-wide text-[#115E59] uppercase">{c.ui.localBadge}</p>
+    <p class="mt-2 inline-flex min-h-8 items-center rounded-full border border-savings/30 bg-savings/10 px-3 text-xs font-bold tracking-wide text-(--color-savings-text) uppercase">{c.ui.localBadge}</p>
     <h1 class="mt-3 max-w-3xl font-display text-4xl leading-[1.05] font-bold sm:text-5xl">{tool.name}</h1>
-    <p class="mt-3 max-w-2xl text-lg text-[#5C5347]">{tool.desc}</p>
+    <p class="mt-3 max-w-2xl text-lg text-(--color-ink-soft)">{tool.desc}</p>
     <div class="mt-7" id="workspace">
       <ErrorBoundary client:load>
         {plus4Tool ? <InspectTools client:load toolId={toolId} ui={c.ui} plus={getPlus4(locale).ui} locale={locale} /> : plus3Tool ? <StampTools client:load toolId={toolId} ui={c.ui} plus={getPlus3(locale).ui} /> : plus2Tool ? <PageTools client:load toolId={toolId} ui={c.ui} plus={getPlus2(locale).ui} /> : plusTool ? <ToolsPlus client:load toolId={toolId} ui={c.ui} plus={getPlus(locale).ui} /> : <PdfTool client:load toolId={toolId} ui={c.ui} />}
@@ -72,16 +72,16 @@ const related = TOOLS.filter((t) => t.id !== toolId);
     <div class="grid gap-10 lg:grid-cols-2">
       <div class="min-w-0">
         <h2 class="font-display text-3xl font-bold">{tool.name}</h2>
-        {tool.guides.map((p) => <p class="mt-4 leading-relaxed text-[#3E372D]">{p}</p>)}
-        <p class="mt-4 leading-relaxed text-[#3E372D]">{c.privacyStrip[0]}</p>
+        {tool.guides.map((p) => <p class="mt-4 leading-relaxed text-(--color-body)">{p}</p>)}
+        <p class="mt-4 leading-relaxed text-(--color-body)">{c.privacyStrip[0]}</p>
       </div>
       <div class="min-w-0">
         <h2 class="font-display text-3xl font-bold">{c.howTitle}</h2>
         <ol class="mt-4 space-y-4">
           {c.howSteps.map((s) => (
-            <li class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5">
+            <li class="rounded-2xl border border-(--color-line) bg-(--color-sheet) p-5">
               <p class="font-display text-lg font-bold">{s.t}</p>
-              <p class="mt-1 text-sm leading-relaxed text-[#5C5347]">{s.d}</p>
+              <p class="mt-1 text-sm leading-relaxed text-(--color-ink-soft)">{s.d}</p>
             </li>
           ))}
         </ol>
@@ -93,9 +93,9 @@ const related = TOOLS.filter((t) => t.id !== toolId);
     <h2 class="font-display text-3xl font-bold">{c.faqsTitle}</h2>
     <div class="mt-5 space-y-3">
       {faqs.concat(c.faqs.slice(0, 1)).map((f) => (
-        <details class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] px-5 py-1">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" class="text-[#9A3412]">+</span></summary>
-          <p class="pb-4 leading-relaxed text-[#5C5347]">{f.a}</p>
+        <details class="rounded-2xl border border-(--color-line) bg-(--color-sheet) px-5 py-1">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">{f.q}<span aria-hidden="true" class="text-(--color-accent-text)">+</span></summary>
+          <p class="pb-4 leading-relaxed text-(--color-ink-soft)">{f.a}</p>
         </details>
       ))}
     </div>
@@ -105,10 +105,10 @@ const related = TOOLS.filter((t) => t.id !== toolId);
     <h2 class="font-display text-2xl font-bold sm:text-3xl">{c.relatedTitle}</h2>
     <div class="mt-5 grid gap-4 sm:grid-cols-3">
       {related.map((t) => (
-        <a href={toolPath(locale, t.id)} class="flex min-h-11 flex-col rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5 transition hover:-translate-y-0.5 hover:border-[#9A3412]/50">
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#9A3412]/10 font-display text-lg text-[#9A3412]" aria-hidden="true">{t.glyph}</span>
+        <a href={toolPath(locale, t.id)} class="flex min-h-11 flex-col rounded-2xl border border-(--color-line) bg-(--color-sheet) p-5 transition hover:-translate-y-0.5 hover:border-accent/50">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 font-display text-lg text-(--color-accent-text)" aria-hidden="true">{t.glyph}</span>
           <span class="mt-3 font-display text-lg font-bold">{getToolMeta(locale, t.id).name}</span>
-          <span class="mt-1 text-sm text-[#5C5347]">{getToolMeta(locale, t.id).desc}</span>
+          <span class="mt-1 text-sm text-(--color-ink-soft)">{getToolMeta(locale, t.id).desc}</span>
         </a>
       ))}
     </div>

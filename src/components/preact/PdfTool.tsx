@@ -243,17 +243,17 @@ export default function PdfTool({ toolId, ui }: Props) {
   const primaryLabel = toolId === 'merge' ? ui.mergeBtn : toolId === 'split' ? ui.splitBtn : toolId === 'compress' ? ui.compressBtn : ui.convertBtn;
 
   return (
-    <div class="rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
+    <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
       <div
         role="presentation"
         aria-hidden="true"
-        class={`rounded-2xl border-2 border-dashed px-4 py-8 text-center transition ${dragOver ? 'border-[#9A3412] bg-[#F6F1E7]' : 'border-[#D8CBA8] bg-[#FBF7ED]'}`}
+        class={`rounded-2xl border-2 border-dashed px-4 py-8 text-center transition ${dragOver ? 'border-(--color-accent) bg-(--color-paper)' : 'border-(--color-line) bg-(--color-cream)'}`}
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={(e) => { e.preventDefault(); setDragOver(false); if (e.dataTransfer) void addFiles(e.dataTransfer.files); }}
       >
-        <p class="font-display text-xl font-semibold text-[#211A13]">{single ? ui.dropSingle : ui.dropTitle}</p>
-        <p class="mx-auto mt-1 max-w-sm text-sm text-[#5C5347]">{ui.dropHint}</p>
+        <p class="font-display text-xl font-semibold text-(--color-ink)">{single ? ui.dropSingle : ui.dropTitle}</p>
+        <p class="mx-auto mt-1 max-w-sm text-sm text-(--color-ink-soft)">{ui.dropHint}</p>
         <input
           ref={inputRef}
           type="file"
@@ -270,44 +270,44 @@ export default function PdfTool({ toolId, ui }: Props) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          class="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-6 text-sm font-semibold text-white transition hover:bg-[#7C2D12]"
+          class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-inkbg) px-6 text-sm font-semibold text-(--color-onink) transition hover:bg-(--color-accent-deep)"
         >
           {single ? ui.browse : ui.addFiles}
         </button>
-        <p class="mt-3 text-xs font-semibold tracking-wide text-[#115E59] uppercase">{ui.localBadge}</p>
+        <p class="mt-3 text-xs font-semibold tracking-wide text-(--color-savings-text) uppercase">{ui.localBadge}</p>
       </div>
 
       {files.length > 0 && (
         <div class="mt-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-sm font-semibold text-[#211A13]">
+            <p class="text-sm font-semibold text-(--color-ink)">
               {ui.yourFiles}: <span class="font-mono tabular-nums">{files.length}</span>
               {toolId === 'merge' && <> · <span class="font-mono tabular-nums">{totalPages}</span> {ui.totalPages}</>}
               {single && files[0].pageCount != null && (
                 <> · <span class="font-mono tabular-nums">{files[0].pageCount}</span> {ui.pageInfo}</>
               )}
             </p>
-            <button type="button" onClick={() => { setFiles([]); setResult(null); setImages([]); }} class="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-[#9A3412] hover:bg-[#F6F1E7]">
+            <button type="button" onClick={() => { setFiles([]); setResult(null); setImages([]); }} class="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-(--color-accent-text) hover:bg-(--color-paper)">
               {ui.clear}
             </button>
           </div>
-          <ul class="mt-2 divide-y divide-[#E3D9C4]">
+          <ul class="mt-2 divide-y divide-(--color-line)">
             {files.map((f, idx) => (
               <li key={f.id} class="flex min-w-0 items-center gap-2 py-2.5">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#9A3412]/10 font-display text-sm font-bold text-[#9A3412]" aria-hidden="true">PDF</span>
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 font-display text-sm font-bold text-(--color-accent-text)" aria-hidden="true">PDF</span>
                 <span class="min-w-0 flex-1">
-                  <span class="block truncate text-sm font-medium text-[#211A13]" title={f.name}>{f.name}</span>
-                  <span class="block font-mono text-xs text-[#5C5347] tabular-nums">
+                  <span class="block truncate text-sm font-medium text-(--color-ink)" title={f.name}>{f.name}</span>
+                  <span class="block font-mono text-xs text-(--color-ink-soft) tabular-nums">
                     {formatBytes(f.size)}{f.pageCount != null ? ` · ${f.pageCount} ${ui.pages}` : ''}
                   </span>
                 </span>
                 {toolId === 'merge' && (
                   <>
-                    <button type="button" aria-label={`${ui.moveUp}: ${f.name}`} disabled={idx === 0} onClick={() => move(idx, -1)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg disabled:opacity-35">↑</button>
-                    <button type="button" aria-label={`${ui.moveDown}: ${f.name}`} disabled={idx === files.length - 1} onClick={() => move(idx, 1)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg disabled:opacity-35">↓</button>
+                    <button type="button" aria-label={`${ui.moveUp}: ${f.name}`} disabled={idx === 0} onClick={() => move(idx, -1)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg disabled:opacity-35">↑</button>
+                    <button type="button" aria-label={`${ui.moveDown}: ${f.name}`} disabled={idx === files.length - 1} onClick={() => move(idx, 1)} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg disabled:opacity-35">↓</button>
                   </>
                 )}
-                <button type="button" aria-label={`${ui.remove}: ${f.name}`} onClick={() => setFiles((p) => p.filter((x) => x.id !== f.id))} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg">×</button>
+                <button type="button" aria-label={`${ui.remove}: ${f.name}`} onClick={() => setFiles((p) => p.filter((x) => x.id !== f.id))} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg">×</button>
               </li>
             ))}
           </ul>
@@ -324,7 +324,7 @@ export default function PdfTool({ toolId, ui }: Props) {
                 role="radio"
                 aria-checked={splitMode === v}
                 onClick={() => { setSplitMode(v); saveSettings({ splitMode: v }); }}
-                class={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${splitMode === v ? 'bg-[#9A3412] text-white' : 'border border-[#E3D9C4] bg-white text-[#211A13]'}`}
+                class={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${splitMode === v ? 'bg-(--color-accent) text-white' : 'border border-(--color-line) bg-sheet text-(--color-ink)'}`}
               >
                 {label}
               </button>
@@ -332,27 +332,27 @@ export default function PdfTool({ toolId, ui }: Props) {
           </div>
           {splitMode === 'ranges' && (
             <label class="block">
-              <span class="text-sm font-semibold text-[#211A13]">{ui.rangeLabel}</span>
+              <span class="text-sm font-semibold text-(--color-ink)">{ui.rangeLabel}</span>
               <input
                 type="text"
                 value={rangeInput}
                 inputMode="text"
                 onInput={(e) => setRangeInput(e.currentTarget.value)}
-                className="mt-1 block min-h-11 w-full rounded-xl border border-[#E3D9C4] bg-white px-4 font-mono text-base tabular-nums"
+                className="mt-1 block min-h-11 w-full rounded-xl border border-(--color-line) bg-sheet px-4 font-mono text-base tabular-nums"
               />
-              <span class="mt-1 block text-xs text-[#5C5347]">{ui.rangeHint}</span>
+              <span class="mt-1 block text-xs text-(--color-ink-soft)">{ui.rangeHint}</span>
             </label>
           )}
           {splitMode === 'remove' && (
             <label class="block">
-              <span class="text-sm font-semibold text-[#211A13]">{ui.removeLabel}</span>
+              <span class="text-sm font-semibold text-(--color-ink)">{ui.removeLabel}</span>
               <input
                 type="text"
                 value={removeInput}
                 onInput={(e) => setRemoveInput(e.currentTarget.value)}
-                className="mt-1 block min-h-11 w-full rounded-xl border border-[#E3D9C4] bg-white px-4 font-mono text-base tabular-nums"
+                className="mt-1 block min-h-11 w-full rounded-xl border border-(--color-line) bg-sheet px-4 font-mono text-base tabular-nums"
               />
-              <span class="mt-1 block text-xs text-[#5C5347]">{ui.rangeHint}</span>
+              <span class="mt-1 block text-xs text-(--color-ink-soft)">{ui.rangeHint}</span>
             </label>
           )}
         </div>
@@ -360,7 +360,7 @@ export default function PdfTool({ toolId, ui }: Props) {
 
       {toolId === 'compress' && files.length > 0 && (
         <div class="mt-5">
-          <p class="text-sm font-semibold text-[#211A13]">{ui.presetLabel}</p>
+          <p class="text-sm font-semibold text-(--color-ink)">{ui.presetLabel}</p>
           <div class="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={ui.presetLabel}>
             {COMPRESS_PRESETS.map((p) => {
               const label = p.id === 'strong' ? ui.presetStrong : p.id === 'light' ? ui.presetLight : ui.presetBalanced;
@@ -371,16 +371,16 @@ export default function PdfTool({ toolId, ui }: Props) {
                   role="radio"
                   aria-checked={preset === p.id}
                   onClick={() => { setPreset(p.id); saveSettings({ preset: p.id }); }}
-                  class={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${preset === p.id ? 'bg-[#9A3412] text-white' : 'border border-[#E3D9C4] bg-white text-[#211A13]'}`}
+                  class={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${preset === p.id ? 'bg-(--color-accent) text-white' : 'border border-(--color-line) bg-sheet text-(--color-ink)'}`}
                 >
                   {label}
                 </button>
               );
             })}
           </div>
-          <p class="mt-2 text-xs text-[#5C5347]">{ui.presetHint}</p>
+          <p class="mt-2 text-xs text-(--color-ink-soft)">{ui.presetHint}</p>
           {result && (
-            <p class="mt-3 rounded-xl bg-[#115E59]/10 px-4 py-3 font-mono text-sm tabular-nums text-[#115E59]" aria-live="polite">
+            <p class="mt-3 rounded-xl bg-savings/10 px-4 py-3 font-mono text-sm tabular-nums text-(--color-savings-text)" aria-live="polite">
               {ui.before}: {formatBytes(result.before)} → {ui.after}: {formatBytes(result.after)} · {ui.saved}: {savingsPercent(result.before, result.after)}%
             </p>
           )}
@@ -390,28 +390,28 @@ export default function PdfTool({ toolId, ui }: Props) {
       {toolId === 'images' && files.length > 0 && (
         <div class="mt-5 grid gap-4 sm:grid-cols-3">
           <label class="block">
-            <span class="text-sm font-semibold text-[#211A13]">{ui.dpiLabel}</span>
+            <span class="text-sm font-semibold text-(--color-ink)">{ui.dpiLabel}</span>
             <select
               value={String(dpi)}
               onChange={(e) => { const v = clampDpi(Number(e.currentTarget.value)); setDpi(v); saveSettings({ dpi: v }); }}
-              className="mt-1 block min-h-11 w-full rounded-xl border border-[#E3D9C4] bg-white px-3 text-base"
+              className="mt-1 block min-h-11 w-full rounded-xl border border-(--color-line) bg-sheet px-3 text-base"
             >
               {[72, 150, 200, 300].map((d) => <option key={d} value={d}>{d} DPI</option>)}
             </select>
           </label>
           <label class="block">
-            <span class="text-sm font-semibold text-[#211A13]">{ui.formatLabel}</span>
+            <span class="text-sm font-semibold text-(--color-ink)">{ui.formatLabel}</span>
             <select
               value={imgFormat}
               onChange={(e) => { setImgFormat(e.currentTarget.value); saveSettings({ format: e.currentTarget.value }); }}
-              className="mt-1 block min-h-11 w-full rounded-xl border border-[#E3D9C4] bg-white px-3 text-base"
+              className="mt-1 block min-h-11 w-full rounded-xl border border-(--color-line) bg-sheet px-3 text-base"
             >
               <option value="png">PNG</option>
               <option value="jpg">JPG</option>
             </select>
           </label>
           <label class="block">
-            <span class="flex justify-between text-sm font-semibold text-[#211A13]">
+            <span class="flex justify-between text-sm font-semibold text-(--color-ink)">
               <span>{ui.qualityLabel}</span>
               <span class="font-mono tabular-nums">{quality}%</span>
             </span>
@@ -422,7 +422,7 @@ export default function PdfTool({ toolId, ui }: Props) {
               value={quality}
               disabled={imgFormat === 'png'}
               onInput={(e) => setQuality(clampQuality(Number(e.currentTarget.value)))}
-              className="mt-3 block min-h-11 w-full accent-[#9A3412]"
+              className="mt-3 block min-h-11 w-full accent-(--color-accent)"
             />
           </label>
         </div>
@@ -431,21 +431,21 @@ export default function PdfTool({ toolId, ui }: Props) {
       {images.length > 0 && (
         <div class="mt-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-sm font-semibold text-[#211A13]">{images.length} {imgFormat.toUpperCase()}</p>
+            <p class="text-sm font-semibold text-(--color-ink)">{images.length} {imgFormat.toUpperCase()}</p>
             {images.length > 1 && (
-              <button type="button" onClick={() => void downloadAllZip()} class="inline-flex min-h-11 items-center rounded-full bg-[#115E59] px-5 text-sm font-semibold text-white hover:bg-[#0B4F4A]">
+              <button type="button" onClick={() => void downloadAllZip()} class="inline-flex min-h-11 items-center rounded-full bg-(--color-savings) px-5 text-sm font-semibold text-white hover:bg-(--color-savings-deep)">
                 {ui.downloadAll}
               </button>
             )}
           </div>
           <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {images.map((img) => (
-              <li key={img.name} class="min-w-0 rounded-xl border border-[#E3D9C4] bg-white p-2">
+              <li key={img.name} class="min-w-0 rounded-xl border border-(--color-line) bg-sheet p-2">
                 <img src={img.url} alt={`${ui.pageWord} ${img.page}`} class="h-36 w-full rounded-lg object-contain" />
                 <button
                   type="button"
                   onClick={() => downloadBlob(img.blob, img.name)}
-                  class="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#211A13] px-3 text-xs font-semibold text-white"
+                  class="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-(--color-inkbg) px-3 text-xs font-semibold text-(--color-onink)"
                 >
                   {ui.download} · {img.page}
                 </button>
@@ -456,17 +456,17 @@ export default function PdfTool({ toolId, ui }: Props) {
       )}
 
       {error && (
-        <p role="alert" class="mt-4 rounded-xl border border-[#9A3412]/40 bg-[#9A3412]/10 px-4 py-3 text-sm font-medium text-[#7C2D12]">{error}</p>
+        <p role="alert" class="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-medium text-(--color-accent-text)">{error}</p>
       )}
       {status && !error && (
-        <p aria-live="polite" class="mt-4 rounded-xl bg-[#115E59]/10 px-4 py-3 text-sm font-medium text-[#115E59]">{status}</p>
+        <p aria-live="polite" class="mt-4 rounded-xl bg-savings/10 px-4 py-3 text-sm font-medium text-(--color-savings-text)">{status}</p>
       )}
 
       <button
         type="button"
         disabled={busy || files.length === 0}
         onClick={() => void primary()}
-        class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#9A3412] px-6 text-base font-bold text-white transition hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+        class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-(--color-accent) px-6 text-base font-bold text-white transition hover:bg-(--color-accent-deep) disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
       >
         {busy ? ui.working : primaryLabel}
       </button>

@@ -9,6 +9,7 @@ export interface UIDict {
   brandTag: string;
   navTools: string;
   language: string;
+  theme: string;
   dropTitle: string;
   dropHint: string;
   dropSingle: string;
@@ -108,7 +109,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
     heroH1: 'Your PDFs never leave this tab.',
     heroSub: 'Merge, split, compress and convert PDFs entirely in your browser. No uploads, no accounts, no waiting queues — just your files and a tidy workspace.',
     ui: ui({
-      skip: 'Skip to content', brandTag: 'Local-first · No uploads', navTools: 'Tools', language: 'Language',
+      skip: 'Skip to content', brandTag: 'Local-first · No uploads', navTools: 'Tools', language: 'Language', theme: 'Theme',
       dropTitle: 'Drop PDF files here', dropHint: 'or click to browse — files stay on your device', dropSingle: 'Drop a PDF here',
       browse: 'Choose files', addFiles: 'Add more PDFs', pages: 'pages', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down',
       clear: 'Clear all', working: 'Working locally…', invalidPdf: 'That file could not be read as a PDF. Try another file.',
@@ -239,7 +240,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
     heroH1: 'आपकी PDF फ़ाइलें इस टैब से बाहर नहीं जातीं।',
     heroSub: 'PDF मर्ज करें, स्प्लिट करें, कंप्रेस करें और इमेज में बदलें — पूरी तरह आपके ब्राउज़र के अंदर। कोई अपलोड नहीं, कोई अकाउंट नहीं, कोई कतार नहीं।',
     ui: ui({
-      skip: 'सामग्री पर जाएँ', brandTag: 'Local-first · कोई अपलोड नहीं', navTools: 'टूल्स', language: 'भाषा',
+      skip: 'सामग्री पर जाएँ', brandTag: 'Local-first · कोई अपलोड नहीं', navTools: 'टूल्स', language: 'भाषा', theme: 'थीम',
       dropTitle: 'PDF फ़ाइलें यहाँ डालें', dropHint: 'या चुनने के लिए क्लिक करें — फ़ाइलें आपके डिवाइस पर ही रहती हैं', dropSingle: 'PDF यहाँ डालें',
       browse: 'फ़ाइलें चुनें', addFiles: 'और PDF जोड़ें', pages: 'पेज', remove: 'हटाएँ', moveUp: 'ऊपर ले जाएँ', moveDown: 'नीचे ले जाएँ',
       clear: 'सब साफ़ करें', working: 'स्थानीय रूप से काम हो रहा है…', invalidPdf: 'यह फ़ाइल PDF के रूप में नहीं पढ़ी जा सकी। दूसरी फ़ाइल आज़माएँ।',
@@ -370,7 +371,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
     heroH1: 'Tus PDF nunca salen de esta pestaña.',
     heroSub: 'Une, divide, comprime y convierte PDF por completo en tu navegador. Sin subidas, sin cuentas y sin colas: solo tus archivos y un espacio de trabajo ordenado.',
     ui: ui({
-      skip: 'Saltar al contenido', brandTag: 'Local · Sin subidas', navTools: 'Herramientas', language: 'Idioma',
+      skip: 'Saltar al contenido', brandTag: 'Local · Sin subidas', navTools: 'Herramientas', language: 'Idioma', theme: 'Tema',
       dropTitle: 'Suelta aquí tus archivos PDF', dropHint: 'o haz clic para explorar — los archivos permanecen en tu dispositivo', dropSingle: 'Suelta un PDF aquí',
       browse: 'Elegir archivos', addFiles: 'Añadir más PDF', pages: 'páginas', remove: 'Quitar', moveUp: 'Subir', moveDown: 'Bajar',
       clear: 'Borrar todo', working: 'Trabajando localmente…', invalidPdf: 'No se pudo leer ese archivo como PDF. Prueba con otro.',
@@ -501,7 +502,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
     heroH1: 'Deine PDFs verlassen diesen Tab nie.',
     heroSub: 'Füge PDFs zusammen, teile sie auf, komprimiere und wandle sie um — vollständig in deinem Browser. Keine Uploads, keine Konten, keine Warteschlangen.',
     ui: ui({
-      skip: 'Zum Inhalt springen', brandTag: 'Lokal · Keine Uploads', navTools: 'Werkzeuge', language: 'Sprache',
+      skip: 'Zum Inhalt springen', brandTag: 'Lokal · Keine Uploads', navTools: 'Werkzeuge', language: 'Sprache', theme: 'Design',
       dropTitle: 'PDF-Dateien hier ablegen', dropHint: 'oder zum Durchsuchen klicken — Dateien bleiben auf deinem Gerät', dropSingle: 'PDF hier ablegen',
       browse: 'Dateien auswählen', addFiles: 'Weitere PDFs hinzufügen', pages: 'Seiten', remove: 'Entfernen', moveUp: 'Nach oben', moveDown: 'Nach unten',
       clear: 'Alle löschen', working: 'Wird lokal verarbeitet…', invalidPdf: 'Diese Datei konnte nicht als PDF gelesen werden. Versuche eine andere Datei.',
@@ -632,7 +633,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
     heroH1: 'Vos PDF ne quittent jamais cet onglet.',
     heroSub: 'Fusionnez, divisez, compressez et convertissez des PDF entièrement dans votre navigateur. Aucun envoi, aucun compte, aucune file d’attente — juste vos fichiers et un espace de travail épuré.',
     ui: ui({
-      skip: 'Aller au contenu', brandTag: 'Local · Aucun envoi', navTools: 'Outils', language: 'Langue',
+      skip: 'Aller au contenu', brandTag: 'Local · Aucun envoi', navTools: 'Outils', language: 'Langue', theme: 'Thème',
       dropTitle: 'Déposez vos fichiers PDF ici', dropHint: 'ou cliquez pour parcourir — les fichiers restent sur votre appareil', dropSingle: 'Déposez un PDF ici',
       browse: 'Choisir des fichiers', addFiles: 'Ajouter d’autres PDF', pages: 'pages', remove: 'Retirer', moveUp: 'Monter', moveDown: 'Descendre',
       clear: 'Tout effacer', working: 'Traitement local en cours…', invalidPdf: 'Ce fichier n’a pas pu être lu comme PDF. Essayez un autre fichier.',
@@ -763,7 +764,7 @@ export const CONTENT: Record<Locale, LocaleContent> = {
     heroH1: 'Os seus PDFs nunca saem deste separador.',
     heroSub: 'Junte, divida, comprima e converta PDFs inteiramente no seu navegador. Sem envios, sem contas e sem filas — apenas os seus ficheiros e um espaço de trabalho limpo.',
     ui: ui({
-      skip: 'Saltar para o conteúdo', brandTag: 'Local · Sem envios', navTools: 'Ferramentas', language: 'Idioma',
+      skip: 'Saltar para o conteúdo', brandTag: 'Local · Sem envios', navTools: 'Ferramentas', language: 'Idioma', theme: 'Tema',
       dropTitle: 'Solte aqui os seus ficheiros PDF', dropHint: 'ou clique para procurar — os ficheiros ficam no seu dispositivo', dropSingle: 'Solte um PDF aqui',
       browse: 'Escolher ficheiros', addFiles: 'Adicionar mais PDFs', pages: 'páginas', remove: 'Remover', moveUp: 'Mover para cima', moveDown: 'Mover para baixo',
       clear: 'Limpar tudo', working: 'A trabalhar localmente…', invalidPdf: 'Esse ficheiro não pôde ser lido como PDF. Tente outro ficheiro.',

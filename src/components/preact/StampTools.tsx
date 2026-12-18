@@ -51,10 +51,10 @@ async function openPdf(bytes: Uint8Array): Promise<PdfDoc> {
 }
 
 function pillCls(active: boolean) {
-  return `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${active ? 'bg-[#9A3412] text-white' : 'border border-[#E3D9C4] bg-white text-[#211A13]'}`;
+  return `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${active ? 'bg-(--color-accent) text-white' : 'border border-(--color-line) bg-sheet text-(--color-ink)'}`;
 }
-const primaryCls = 'mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#9A3412] px-6 text-base font-bold text-white hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto';
-const sliderCls = 'mt-1 block min-h-11 w-full accent-[#9A3412]';
+const primaryCls = 'mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-(--color-accent) px-6 text-base font-bold text-white hover:bg-(--color-accent-deep) disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto';
+const sliderCls = 'mt-1 block min-h-11 w-full accent-(--color-accent)';
 
 function FilePicker({ ui, fileName, fileSize, onFile, onClear }: {
   ui: UIDict; fileName: string | null; fileSize: number;
@@ -63,26 +63,26 @@ function FilePicker({ ui, fileName, fileSize, onFile, onClear }: {
   const inputRef = useRef<HTMLInputElement>(null);
   return (
     <div>
-      <div role="presentation" aria-hidden="true" class="rounded-2xl border-2 border-dashed border-[#D8CBA8] bg-[#FBF7ED] px-4 py-8 text-center"
+      <div role="presentation" aria-hidden="true" class="rounded-2xl border-2 border-dashed border-(--color-line) bg-(--color-cream) px-4 py-8 text-center"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) onFile(f); }}>
         <p class="font-display text-xl font-semibold">{ui.dropSingle}</p>
-        <p class="mx-auto mt-1 max-w-sm text-sm text-[#5C5347]">{ui.dropHint}</p>
+        <p class="mx-auto mt-1 max-w-sm text-sm text-(--color-ink-soft)">{ui.dropHint}</p>
         <input ref={inputRef} type="file" accept="application/pdf,.pdf" className="sr-only" aria-label={ui.browse}
           onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) onFile(f); e.currentTarget.value = ''; }} />
-        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-6 text-sm font-semibold text-white hover:bg-[#7C2D12]">
+        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-inkbg) px-6 text-sm font-semibold text-(--color-onink) hover:bg-(--color-accent-deep)">
           {ui.browse}
         </button>
-        <p class="mt-3 text-xs font-semibold tracking-wide text-[#115E59] uppercase">{ui.localBadge}</p>
+        <p class="mt-3 text-xs font-semibold tracking-wide text-(--color-savings-text) uppercase">{ui.localBadge}</p>
       </div>
       {fileName && (
-        <div class="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-[#E3D9C4] bg-white px-3 py-2">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#9A3412]/10 font-display text-sm font-bold text-[#9A3412]" aria-hidden="true">PDF</span>
+        <div class="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-(--color-line) bg-sheet px-3 py-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 font-display text-sm font-bold text-(--color-accent-text)" aria-hidden="true">PDF</span>
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-medium" title={fileName}>{fileName}</span>
-            <span class="block font-mono text-xs text-[#5C5347] tabular-nums">{formatBytes(fileSize)}</span>
+            <span class="block font-mono text-xs text-(--color-ink-soft) tabular-nums">{formatBytes(fileSize)}</span>
           </span>
-          <button type="button" aria-label={`${ui.remove}: ${fileName}`} onClick={onClear} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg">×</button>
+          <button type="button" aria-label={`${ui.remove}: ${fileName}`} onClick={onClear} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg">×</button>
         </div>
       )}
     </div>
@@ -92,15 +92,15 @@ function FilePicker({ ui, fileName, fileSize, onFile, onClear }: {
 function StatusBlock({ error, status }: { error: string; status: string }) {
   return (
     <>
-      {error && <p role="alert" class="mt-4 rounded-xl border border-[#9A3412]/40 bg-[#9A3412]/10 px-4 py-3 text-sm font-medium text-[#7C2D12]">{error}</p>}
-      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-[#115E59]/10 px-4 py-3 text-sm font-medium text-[#115E59]">{status}</p>}
+      {error && <p role="alert" class="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-medium text-(--color-accent-text)">{error}</p>}
+      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-savings/10 px-4 py-3 text-sm font-medium text-(--color-savings-text)">{status}</p>}
     </>
   );
 }
 
 function shell(children: preact.ComponentChildren, footer: preact.ComponentChildren) {
   return (
-    <div class="rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
+    <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
       {children}
       {footer}
     </div>
@@ -337,11 +337,11 @@ function SignPdf({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
         {tab === 'draw' && (
           <div class="mt-3">
             <canvas ref={drawRef} width={560} height={170} aria-label={plus.drawTab}
-              className="block h-44 w-full touch-none rounded-2xl border border-[#E3D9C4] bg-white"
+              className="block h-44 w-full touch-none rounded-2xl border border-(--color-line) bg-sheet"
               onPointerDown={drawStart} onPointerMove={drawMove} onPointerUp={drawEnd} onPointerCancel={drawEnd} />
             <div class="mt-2 flex flex-wrap items-center gap-2">
-              <p class="text-xs text-[#5C5347]">{plus.drawHint}</p>
-              <button type="button" onClick={clearDraw} class="ml-auto inline-flex min-h-11 items-center rounded-full border border-[#E3D9C4] bg-white px-4 text-sm font-semibold">{plus.clearSig}</button>
+              <p class="text-xs text-(--color-ink-soft)">{plus.drawHint}</p>
+              <button type="button" onClick={clearDraw} class="ml-auto inline-flex min-h-11 items-center rounded-full border border-(--color-line) bg-sheet px-4 text-sm font-semibold">{plus.clearSig}</button>
             </div>
           </div>
         )}
@@ -352,20 +352,20 @@ function SignPdf({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
               <span class="text-sm font-semibold">{plus.typeNameLabel}</span>
               <input type="text" value={typedName} maxLength={48} autoComplete="off"
                 onInput={(e) => setTypedName(e.currentTarget.value)}
-                className="mt-1 block min-h-11 w-full rounded-xl border border-[#E3D9C4] bg-white px-4 text-base" />
+                className="mt-1 block min-h-11 w-full rounded-xl border border-(--color-line) bg-sheet px-4 text-base" />
             </label>
-            <canvas ref={typeRef} width={640} height={170} aria-hidden="true" className="mt-3 block h-24 w-full max-w-md rounded-2xl border border-[#E3D9C4] bg-white" />
+            <canvas ref={typeRef} width={640} height={170} aria-hidden="true" className="mt-3 block h-24 w-full max-w-md rounded-2xl border border-(--color-line) bg-sheet" />
           </div>
         )}
 
         {tab === 'upload' && (
           <div class="mt-3">
-            <label class="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-[#211A13] px-5 text-sm font-semibold text-white hover:bg-[#7C2D12]">
+            <label class="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-(--color-inkbg) px-5 text-sm font-semibold text-(--color-onink) hover:bg-(--color-accent-deep)">
               {plus.uploadSig}
               <input type="file" accept="image/png,.png" className="sr-only"
                 onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) void onUploadSig(f); e.currentTarget.value = ''; }} />
             </label>
-            {uploadSig && <img src={uploadSig.url} alt="" className="mt-3 h-24 rounded-xl border border-[#E3D9C4] bg-white object-contain p-2" />}
+            {uploadSig && <img src={uploadSig.url} alt="" className="mt-3 h-24 rounded-xl border border-(--color-line) bg-sheet object-contain p-2" />}
           </div>
         )}
       </div>
@@ -373,9 +373,9 @@ function SignPdf({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
       {total > 0 && preview && (
         <>
           <div class="mt-5 flex flex-wrap items-center gap-2">
-            <button type="button" aria-label={plus.prevPage} disabled={pageNum <= 1 || busy} onClick={() => void gotoPage(pageNum - 1)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] bg-white text-lg disabled:opacity-35">‹</button>
-            <p class="font-mono text-sm tabular-nums text-[#5C5347]">{ui.pageWord} {pageNum} / {total}</p>
-            <button type="button" aria-label={plus.nextPage} disabled={pageNum >= total || busy} onClick={() => void gotoPage(pageNum + 1)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3D9C4] bg-white text-lg disabled:opacity-35">›</button>
+            <button type="button" aria-label={plus.prevPage} disabled={pageNum <= 1 || busy} onClick={() => void gotoPage(pageNum - 1)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) bg-sheet text-lg disabled:opacity-35">‹</button>
+            <p class="font-mono text-sm tabular-nums text-(--color-ink-soft)">{ui.pageWord} {pageNum} / {total}</p>
+            <button type="button" aria-label={plus.nextPage} disabled={pageNum >= total || busy} onClick={() => void gotoPage(pageNum + 1)} class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-line) bg-sheet text-lg disabled:opacity-35">›</button>
             <div class="ml-auto flex flex-wrap gap-2" role="radiogroup" aria-label={plus.signBtn}>
               <button type="button" role="radio" aria-checked={scope === 'page'} onClick={() => setScope('page')} class={pillCls(scope === 'page')}>{plus.applyPage}</button>
               <button type="button" role="radio" aria-checked={scope === 'all'} onClick={() => setScope('all')} class={pillCls(scope === 'all')}>{plus.applyAll}</button>
@@ -386,7 +386,7 @@ function SignPdf({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
             <div
               ref={previewRef}
               role="presentation"
-              class="relative w-full max-w-xl touch-none overflow-hidden rounded-xl border border-[#E3D9C4] bg-white select-none"
+              class="relative w-full max-w-xl touch-none overflow-hidden rounded-xl border border-(--color-line) bg-sheet select-none"
               onPointerDown={(e) => { draggingRef.current = true; (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); placeFromEvent(e); }}
               onPointerMove={(e) => { if (draggingRef.current) placeFromEvent(e); }}
               onPointerUp={() => { draggingRef.current = false; }}
@@ -404,7 +404,7 @@ function SignPdf({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
               )}
             </div>
           </div>
-          <p class="mt-2 text-center text-xs text-[#5C5347]">{plus.positionHint}</p>
+          <p class="mt-2 text-center text-xs text-(--color-ink-soft)">{plus.positionHint}</p>
 
           <label class="mx-auto mt-3 block max-w-xl">
             <span class="flex justify-between text-sm font-semibold">
@@ -555,16 +555,16 @@ function WatermarkPdf({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
         <label class="mt-3 block max-w-md">
           <span class="text-sm font-semibold">{plus.wmTextLabel}</span>
           <input type="text" value={text} maxLength={60} onInput={(e) => setText(e.currentTarget.value)}
-            className="mt-1 block min-h-11 w-full rounded-xl border border-[#E3D9C4] bg-white px-4 text-base" />
+            className="mt-1 block min-h-11 w-full rounded-xl border border-(--color-line) bg-sheet px-4 text-base" />
         </label>
       ) : (
         <div class="mt-3">
-          <label class="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-[#211A13] px-5 text-sm font-semibold text-white hover:bg-[#7C2D12]">
+          <label class="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-(--color-inkbg) px-5 text-sm font-semibold text-(--color-onink) hover:bg-(--color-accent-deep)">
             {plus.uploadWm}
             <input type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" className="sr-only"
               onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) void onWmImage(f); e.currentTarget.value = ''; }} />
           </label>
-          {wmImage && <img src={wmImage.url} alt="" className="mt-3 h-20 rounded-xl border border-[#E3D9C4] bg-white object-contain p-2" />}
+          {wmImage && <img src={wmImage.url} alt="" className="mt-3 h-20 rounded-xl border border-(--color-line) bg-sheet object-contain p-2" />}
         </div>
       )}
 
@@ -600,7 +600,7 @@ function WatermarkPdf({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
 
       {preview && (
         <div class="mt-4 flex justify-center">
-          <div class="relative w-full max-w-xl overflow-hidden rounded-xl border border-[#E3D9C4] bg-white">
+          <div class="relative w-full max-w-xl overflow-hidden rounded-xl border border-(--color-line) bg-sheet">
             <img src={preview} alt={`${ui.pageWord} 1`} class="block w-full" draggable={false} />
             {placement === 'center' ? (
               mode === 'text' ? (
@@ -769,7 +769,7 @@ function PageNumbers({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
               <input type="number" min={1} max={9999} inputMode="numeric" value={startStr}
                 onInput={(e) => setStartStr(e.currentTarget.value.replace(/[^\d]/g, '').slice(0, 4))}
                 onBlur={() => setStartStr(String(clampStartNumber(Number(startStr))))}
-                className="mt-1 block min-h-11 w-full rounded-xl border border-[#E3D9C4] bg-white px-4 font-mono text-base tabular-nums" />
+                className="mt-1 block min-h-11 w-full rounded-xl border border-(--color-line) bg-sheet px-4 font-mono text-base tabular-nums" />
             </label>
             <label class="block">
               <span class="flex justify-between text-sm font-semibold"><span>{plus.fontSizeLabel}</span><span class="font-mono tabular-nums">{fontSize}pt</span></span>
@@ -782,15 +782,15 @@ function PageNumbers({ ui, plus }: { ui: UIDict; plus: Plus3Dict }) {
           </div>
 
           <label class="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
-            <input type="checkbox" checked={skipFirst} onChange={(e) => void toggleSkip(e.currentTarget.checked)} className="h-5 w-5 accent-[#9A3412]" />
+            <input type="checkbox" checked={skipFirst} onChange={(e) => void toggleSkip(e.currentTarget.checked)} className="h-5 w-5 accent-(--color-accent)" />
             {plus.skipFirst}
           </label>
 
           {preview && (
             <div class="mt-4 flex justify-center">
-              <div class="relative w-full max-w-xl overflow-hidden rounded-xl border border-[#E3D9C4] bg-white">
+              <div class="relative w-full max-w-xl overflow-hidden rounded-xl border border-(--color-line) bg-sheet">
                 <img src={preview} alt={`${ui.pageWord} ${skipFirst ? 2 : 1}`} class="block w-full" draggable={false} />
-                <span aria-hidden="true" class="pointer-events-none absolute font-mono text-[#5C5347] tabular-nums" style={posStyle}>{previewLabel}</span>
+                <span aria-hidden="true" class="pointer-events-none absolute font-mono text-(--color-ink-soft) tabular-nums" style={posStyle}>{previewLabel}</span>
               </div>
             </div>
           )}

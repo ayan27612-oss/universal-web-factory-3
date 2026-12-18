@@ -22,7 +22,7 @@ export default function CopyEmail({ label = 'Copy email address', copiedLabel = 
     <button
       type="button"
       onClick={copy}
-      class="inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-6 text-sm font-semibold text-white transition hover:bg-[#7C2D12]"
+      class="inline-flex min-h-11 items-center rounded-full bg-(--color-inkbg) px-6 text-sm font-semibold text-(--color-onink) transition hover:bg-(--color-accent-deep)"
       aria-live="polite"
     >
       {copied ? copiedLabel : label}

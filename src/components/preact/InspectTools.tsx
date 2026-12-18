@@ -71,10 +71,10 @@ function applyGrayscale(canvas: HTMLCanvasElement, contrast: number, bw: boolean
 }
 
 function pillCls(active: boolean) {
-  return `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${active ? 'bg-[#9A3412] text-white' : 'border border-[#E3D9C4] bg-white text-[#211A13]'}`;
+  return `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${active ? 'bg-(--color-accent) text-white' : 'border border-(--color-line) bg-sheet text-(--color-ink)'}`;
 }
-const primaryCls = 'mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#9A3412] px-6 text-base font-bold text-white hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto';
-const inputCls = 'mt-1 block min-h-11 w-full rounded-xl border border-[#E3D9C4] bg-white px-4 text-base';
+const primaryCls = 'mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-(--color-accent) px-6 text-base font-bold text-white hover:bg-(--color-accent-deep) disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto';
+const inputCls = 'mt-1 block min-h-11 w-full rounded-xl border border-(--color-line) bg-sheet px-4 text-base';
 
 function FilePicker({ ui, fileName, fileSize, onFile, onClear }: {
   ui: UIDict; fileName: string | null; fileSize: number;
@@ -83,26 +83,26 @@ function FilePicker({ ui, fileName, fileSize, onFile, onClear }: {
   const inputRef = useRef<HTMLInputElement>(null);
   return (
     <div>
-      <div role="presentation" aria-hidden="true" class="rounded-2xl border-2 border-dashed border-[#D8CBA8] bg-[#FBF7ED] px-4 py-8 text-center"
+      <div role="presentation" aria-hidden="true" class="rounded-2xl border-2 border-dashed border-(--color-line) bg-(--color-cream) px-4 py-8 text-center"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) onFile(f); }}>
         <p class="font-display text-xl font-semibold">{ui.dropSingle}</p>
-        <p class="mx-auto mt-1 max-w-sm text-sm text-[#5C5347]">{ui.dropHint}</p>
+        <p class="mx-auto mt-1 max-w-sm text-sm text-(--color-ink-soft)">{ui.dropHint}</p>
         <input ref={inputRef} type="file" accept="application/pdf,.pdf" className="sr-only" aria-label={ui.browse}
           onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) onFile(f); e.currentTarget.value = ''; }} />
-        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-6 text-sm font-semibold text-white hover:bg-[#7C2D12]">
+        <button type="button" onClick={() => inputRef.current?.click()} class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-inkbg) px-6 text-sm font-semibold text-(--color-onink) hover:bg-(--color-accent-deep)">
           {ui.browse}
         </button>
-        <p class="mt-3 text-xs font-semibold tracking-wide text-[#115E59] uppercase">{ui.localBadge}</p>
+        <p class="mt-3 text-xs font-semibold tracking-wide text-(--color-savings-text) uppercase">{ui.localBadge}</p>
       </div>
       {fileName && (
-        <div class="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-[#E3D9C4] bg-white px-3 py-2">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#9A3412]/10 font-display text-sm font-bold text-[#9A3412]" aria-hidden="true">PDF</span>
+        <div class="mt-4 flex min-w-0 items-center gap-2 rounded-xl border border-(--color-line) bg-sheet px-3 py-2">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 font-display text-sm font-bold text-(--color-accent-text)" aria-hidden="true">PDF</span>
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-medium" title={fileName}>{fileName}</span>
-            <span class="block font-mono text-xs text-[#5C5347] tabular-nums">{formatBytes(fileSize)}</span>
+            <span class="block font-mono text-xs text-(--color-ink-soft) tabular-nums">{formatBytes(fileSize)}</span>
           </span>
-          <button type="button" aria-label={`${ui.remove}: ${fileName}`} onClick={onClear} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E3D9C4] text-lg">×</button>
+          <button type="button" aria-label={`${ui.remove}: ${fileName}`} onClick={onClear} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg">×</button>
         </div>
       )}
     </div>
@@ -112,15 +112,15 @@ function FilePicker({ ui, fileName, fileSize, onFile, onClear }: {
 function StatusBlock({ error, status }: { error: string; status: string }) {
   return (
     <>
-      {error && <p role="alert" class="mt-4 rounded-xl border border-[#9A3412]/40 bg-[#9A3412]/10 px-4 py-3 text-sm font-medium text-[#7C2D12]">{error}</p>}
-      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-[#115E59]/10 px-4 py-3 text-sm font-medium text-[#115E59]">{status}</p>}
+      {error && <p role="alert" class="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-medium text-(--color-accent-text)">{error}</p>}
+      {status && !error && <p aria-live="polite" class="mt-4 rounded-xl bg-savings/10 px-4 py-3 text-sm font-medium text-(--color-savings-text)">{status}</p>}
     </>
   );
 }
 
 function shell(children: preact.ComponentChildren, footer: preact.ComponentChildren) {
   return (
-    <div class="rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
+    <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-4 shadow-[0_18px_40px_-24px_rgba(33,26,19,0.35)] sm:p-6">
       {children}
       {footer}
     </div>
@@ -216,11 +216,11 @@ function MetadataEditor({ ui, plus, locale }: { ui: UIDict; plus: Plus4Dict; loc
               </label>
             ))}
           </div>
-          <p class="mt-3 font-mono text-xs text-[#5C5347] tabular-nums">
+          <p class="mt-3 font-mono text-xs text-(--color-ink-soft) tabular-nums">
             {plus.createdLabel}: {dates.created || plus.notSet} · {plus.modifiedLabel}: {dates.modified || plus.notSet}
           </p>
           <button type="button" onClick={() => setFields({ ...EMPTY_META })}
-            class="mt-4 inline-flex min-h-11 items-center rounded-full border border-[#9A3412]/40 bg-white px-4 text-sm font-semibold text-[#9A3412]">
+            class="mt-4 inline-flex min-h-11 items-center rounded-full border border-accent/40 bg-sheet px-4 text-sm font-semibold text-(--color-accent-text)">
             {plus.wipeAll}
           </button>
         </>
@@ -326,10 +326,10 @@ function GrayscaleConverter({ ui, plus }: { ui: UIDict; plus: Plus4Dict }) {
             </span>
             <input type="range" min={-60} max={60} step={1} value={contrast} aria-label={plus.contrastLabel}
               onInput={(e) => setContrast(clampRange(Number(e.currentTarget.value), -60, 60, 0))}
-              className="mt-1 block min-h-11 w-full accent-[#9A3412]" />
+              className="mt-1 block min-h-11 w-full accent-(--color-accent)" />
           </label>
           {result && (
-            <p class="mt-3 rounded-xl bg-[#115E59]/10 px-4 py-3 font-mono text-sm tabular-nums text-[#115E59]" aria-live="polite">
+            <p class="mt-3 rounded-xl bg-savings/10 px-4 py-3 font-mono text-sm tabular-nums text-(--color-savings-text)" aria-live="polite">
               {ui.before}: {formatBytes(result.before)} → {ui.after}: {formatBytes(result.after)} · {ui.saved}: {savingsPercent(result.before, result.after)}%
             </p>
           )}
@@ -337,14 +337,14 @@ function GrayscaleConverter({ ui, plus }: { ui: UIDict; plus: Plus4Dict }) {
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
               <figure class="min-w-0">
                 <figcaption class="mb-1.5 text-sm font-semibold">{ui.before}</figcaption>
-                <img src={before} alt={ui.before} className="w-full rounded-xl border border-[#E3D9C4] bg-white" draggable={false} />
+                <img src={before} alt={ui.before} className="w-full rounded-xl border border-(--color-line) bg-sheet" draggable={false} />
               </figure>
               <figure class="min-w-0">
                 <figcaption class="mb-1.5 text-sm font-semibold">{ui.after}</figcaption>
                 {after ? (
-                  <img src={after} alt={ui.after} className="w-full rounded-xl border border-[#E3D9C4] bg-white" draggable={false} />
+                  <img src={after} alt={ui.after} className="w-full rounded-xl border border-(--color-line) bg-sheet" draggable={false} />
                 ) : (
-                  <div class="flex min-h-40 items-center justify-center rounded-xl border border-[#E3D9C4] bg-white text-sm text-[#5C5347]">{plus.rendering}</div>
+                  <div class="flex min-h-40 items-center justify-center rounded-xl border border-(--color-line) bg-sheet text-sm text-(--color-ink-soft)">{plus.rendering}</div>
                 )}
               </figure>
             </div>
@@ -431,17 +431,17 @@ function PdfInspector({ ui, plus, locale }: { ui: UIDict; plus: Plus4Dict; local
     [plus.modifiedLabel, report.modified],
   ] : [];
 
-  const rowCls = 'flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-[#E3D9C4] py-2.5 last:border-0';
+  const rowCls = 'flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-(--color-line) py-2.5 last:border-0';
 
   return shell(
     <>
       <FilePicker ui={ui} fileName={fileName} fileSize={report?.size ?? 0} onFile={(f) => void onFile(f)}
         onClear={() => { setFileName(null); setReport(null); setError(''); }} />
-      {busy && <p class="mt-4 text-sm text-[#5C5347]" aria-live="polite">{plus.rendering}</p>}
-      {error && <p role="alert" class="mt-4 rounded-xl border border-[#9A3412]/40 bg-[#9A3412]/10 px-4 py-3 text-sm font-medium text-[#7C2D12]">{error}</p>}
+      {busy && <p class="mt-4 text-sm text-(--color-ink-soft)" aria-live="polite">{plus.rendering}</p>}
+      {error && <p role="alert" class="mt-4 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-medium text-(--color-accent-text)">{error}</p>}
       {report && (
         <div class="mt-5 grid gap-6 lg:grid-cols-2">
-          <div class="min-w-0 rounded-2xl border border-[#E3D9C4] bg-white p-5">
+          <div class="min-w-0 rounded-2xl border border-(--color-line) bg-sheet p-5">
             <div class={rowCls}>
               <dt class="text-sm font-semibold">{plus.fileSizeLabel}</dt>
               <dd class="font-mono text-sm tabular-nums">{formatBytes(report.size)}</dd>
@@ -462,20 +462,20 @@ function PdfInspector({ ui, plus, locale }: { ui: UIDict; plus: Plus4Dict; local
               <dt class="text-sm font-semibold">{plus.pageSizesLabel}</dt>
               <dd class="mt-2 flex flex-wrap gap-2">
                 {report.sizes.map((s) => (
-                  <span key={s.label + s.dims} class="inline-flex min-h-8 items-center rounded-full border border-[#E3D9C4] bg-[#FBF7ED] px-3 font-mono text-xs tabular-nums">
+                  <span key={s.label + s.dims} class="inline-flex min-h-8 items-center rounded-full border border-(--color-line) bg-(--color-cream) px-3 font-mono text-xs tabular-nums">
                     {s.label} · {s.count} {ui.pages} · {s.dims}
                   </span>
                 ))}
               </dd>
             </div>
           </div>
-          <div class="min-w-0 rounded-2xl border border-[#E3D9C4] bg-white p-5">
+          <div class="min-w-0 rounded-2xl border border-(--color-line) bg-sheet p-5">
             <h3 class="font-display text-lg font-bold">{plus.metadataLabel}</h3>
             <dl class="mt-2">
               {metaRows.map(([label, value]) => (
                 <div key={label} class={rowCls}>
                   <dt class="text-sm font-semibold">{label}</dt>
-                  <dd class={`min-w-0 max-w-[60%] truncate text-right font-mono text-sm tabular-nums ${value ? 'text-[#211A13]' : 'text-[#5C5347]'}`} title={value || plus.notSet}>
+                  <dd class={`min-w-0 max-w-[60%] truncate text-right font-mono text-sm tabular-nums ${value ? 'text-(--color-ink)' : 'text-(--color-ink-soft)'}`} title={value || plus.notSet}>
                     {value || plus.notSet}
                   </dd>
                 </div>
