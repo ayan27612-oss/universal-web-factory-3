@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About PixelTrim — Built by Ayan, Founder & Developer"
+  description="Why PixelTrim exists: a fast, local-first image compressor with honest before/after sizes. Meet Ayan, its founder and developer."
+  path="/about"
+>
+  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
+    <p class="text-xs font-bold tracking-[0.18em] text-[#9A3412] uppercase">About PixelTrim</p>
+    <h1 class="mt-3 font-display text-4xl leading-tight font-bold sm:text-5xl">
+      Big photos, smaller files, nothing uploaded.
+    </h1>
+    <p class="mt-5 leading-relaxed text-[#5C5347]">
+      PixelTrim began with a familiar frustration: needing to shrink a perfectly ordinary photo
+      before a website, form or inbox would accept it — and being asked to upload that photo to a
+      stranger's server to do it. The work a compressor does is notsecret or heavy. Modern browsers
+      can decode, resize and re-encode an image in a fraction of a second, on the device, with no
+      round trip. So PixelTrim does exactly that, and shows its working: the original size, the new
+      size, and the percentage saved, measured from the real file you are about to download.
+    </p>
+    <p class="mt-4 leading-relaxed text-[#5C5347]">
+      That honesty shapes everything else. There is no account, no queue, no fake progress bar.
+      Presets exist for the jobs people actually have — a website hero, an email attachment under a
+      size limit, a marketplace thumbnail — and the quality slider is there when you want to trade
+      a little softness for a lot of kilobytes, with your own eyes on the before and after.
+    </p>
+
+    <div class="mt-10 flex flex-col gap-6 rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-6 sm:flex-row sm:p-8">
+      <img
+        src="/images/founder-ayan.webp"
+        alt="Ayan, Founder and Developer of PixelTrim"
+        width="176"
+        height="176"
+        class="h-36 w-36 shrink-0 rounded-2xl object-cover sm:h-44 sm:w-44"
+      />
+      <div class="min-w-0">
+        <p class="text-xs font-bold tracking-[0.18em] text-[#9A3412] uppercase">
+          Founder &amp; Developer
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-bold">Ayan</h2>
+        <p class="mt-3 leading-relaxed text-[#5C5347]">
+          PixelTrim is designed, built and maintained by <strong class="text-[#211A13]">Ayan</strong>,
+          an independent founder and developer focused on fast, thoughtful tools that respect the
+          people using them. Ayan's approach is consistent across every product: ship a small tool
+          that does one job beautifully, keep processing on the user's own device wherever possible,
+          and be straight about what a tool does and does not do. With PixelTrim that meant refusing
+          the upload-based model entirely, even though it is the industry default.
+        </p>
+        <p class="mt-3 leading-relaxed text-[#5C5347]">
+          Questions, bug reports and ideas for the next preset are genuinely welcome — a short email
+          beats a support ticket queue, and every message is read.
+        </p>
+        <p class="mt-4 text-sm text-[#5C5347]">
+          Email Ayan at{' '}
+          <a
+            class="whitespace-nowrap font-semibold text-[#9A3412] hover:underline"
+            href="mailto:ayan.careers.123@gmail.com"
+          >
+            ayan.careers.123@gmail.com
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      <article class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5">
+        <h3 class="font-display text-lg font-bold">Local-first, always</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#5C5347]">
+          Images are processed in your browser tab. There is no upload endpoint, so your photos
+          cannot leak from a server that never receives them.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5">
+        <h3 class="font-display text-lg font-bold">Honest numbers</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#5C5347]">
+          Before and after sizes come from the actual encoded files. If a PNG conversion grows a
+          photo, PixelTrim tells you that too.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5">
+        <h3 class="font-display text-lg font-bold">Small on purpose</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#5C5347]">
+          One job, done fast: compress and convert PNG, JPG and WebP with a live comparison. No
+          accounts, no upsells, no clutter.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

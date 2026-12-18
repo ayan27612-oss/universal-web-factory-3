@@ -1,0 +1,61 @@
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f1e7;
+  --color-sheet: #fffdf8;
+  --color-ink: #211a13;
+  --color-ink-soft: #5c5347;
+  --color-accent: #9a3412;
+  --color-accent-deep: #7c2d12;
+  --color-savings: #115e59;
+  --color-line: #e3d9c4;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Transparency checkerboard behind image previews (photo-editor convention). */
+.checkerboard {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(45deg, #ede6d6 25%, transparent 25%),
+    linear-gradient(-45deg, #ede6d6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ede6d6 75%),
+    linear-gradient(-45deg, transparent 75%, #ede6d6 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

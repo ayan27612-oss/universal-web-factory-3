@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, path = '/', schema = [] } = Astro.props;
+const site = 'https://pixeltrim.pages.dev';
+const canonical = new URL(path, site).toString();
+
+const org = {
+  '@type': 'Organization',
+  '@id': `${site}/#organization`,
+  name: 'PixelTrim',
+  url: `${site}/`,
+  founder: { '@id': `${site}/#ayan` },
+};
+const person = {
+  '@type': 'Person',
+  '@id': `${site}/#ayan`,
+  name: 'Ayan',
+  jobTitle: 'Founder & Developer',
+  image: `${site}/images/founder-ayan.webp`,
+  email: 'ayan.careers.123@gmail.com',
+  worksFor: { '@id': `${site}/#organization` },
+};
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [org, person, ...schema],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239A3412'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Georgia'%3EP%3C/text%3E%3C/svg%3E" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  </head>
+  <body class="min-h-screen bg-[#F6F1E7] text-[#211A13] antialiased">
+    <header class="sticky top-0 z-40 border-b border-[#E3D9C4] bg-[#F6F1E7]/95 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="/" class="flex min-w-0 items-center gap-2.5" aria-label="PixelTrim home">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#9A3412] font-display text-lg text-white" aria-hidden="true">P</span>
+          <span class="min-w-0">
+            <span class="block truncate font-display text-xl leading-none font-bold">PixelTrim</span>
+            <span class="mt-0.5 block text-[10px] font-semibold tracking-widest text-[#115E59] uppercase">Local-first · No uploads</span>
+          </span>
+        </a>
+        <nav class="flex items-center gap-1 text-sm font-medium" aria-label="Primary">
+          <a href="/" class="hidden min-h-11 items-center rounded-full px-3 hover:bg-white sm:inline-flex">Tool</a>
+          <a href="/#guide" class="hidden min-h-11 items-center rounded-full px-3 hover:bg-white md:inline-flex">Guide</a>
+          <a href="/about" class="hidden min-h-11 items-center rounded-full px-3 hover:bg-white sm:inline-flex">About</a>
+          <a href="/contact" class="inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-4 font-semibold text-white hover:bg-[#7C2D12]">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-[#E3D9C4] bg-[#FFFDF8]">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+        <div class="min-w-0">
+          <p class="font-display text-lg font-bold">PixelTrim</p>
+          <p class="mt-2 max-w-xs text-sm text-[#5C5347]">
+            Compress and convert PNG, JPG and WebP images in your browser — with live before/after
+            file sizes and zero uploads.
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <p class="text-xs font-semibold tracking-widest text-[#5C5347] uppercase">Site</p>
+          <ul class="mt-3 space-y-1 text-sm">
+            <li><a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href="/">Image compressor &amp; converter</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href="/about">About &amp; founder</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <p class="text-xs font-semibold tracking-widest text-[#5C5347] uppercase">Legal</p>
+          <ul class="mt-3 space-y-1 text-sm">
+            <li><a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href="/privacy">Privacy Policy</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href="/terms">Terms of Use</a></li>
+            <li class="pt-2 text-sm text-[#5C5347]">
+              Built by Ayan ·{' '}
+              <a class="whitespace-nowrap font-medium text-[#9A3412] hover:underline" href="mailto:ayan.careers.123@gmail.com">
+                ayan.careers.123@gmail.com
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

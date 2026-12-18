@@ -1,14 +1,22 @@
 {
-  "status": "UNINITIALIZED",
-  "projectName": "",
-  "repoName": "",
-  "domain": "",
-  "projectType": "website",
-  "tagline": "",
+  "status": "ACTIVE",
+  "projectName": "PixelTrim",
+  "repoName": "universal-web-factory-3",
+  "domain": "https://pixeltrim.pages.dev",
+  "projectType": "tool-website",
+  "tagline": "Compress and convert PNG, JPG & WebP images locally — live before/after file sizes, nothing uploaded.",
   "primaryRoute": "/",
   "languages": ["en"],
-  "localFirst": false,
+  "localFirst": true,
   "adsEnabled": false,
-  "pages": [],
-  "tools": []
+  "pages": [
+    { "route": "/", "title": "PixelTrim — Local Image Compressor & Converter" },
+    { "route": "/about", "title": "About PixelTrim & Founder Ayan" },
+    { "route": "/contact", "title": "Contact PixelTrim" },
+    { "route": "/privacy", "title": "Privacy Policy — PixelTrim" },
+    { "route": "/terms", "title": "Terms of Use — PixelTrim" }
+  ],
+  "tools": [
+    { "route": "/", "slug": "pixeltrim", "name": "PixelTrim Image Compressor & Converter" }
+  ]
 }

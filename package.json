@@ -1,0 +1,27 @@
+{
+  "name": "pixeltrim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "tsc src/lib/engine.ts src/lib/engine.test.ts --outDir /tmp/pixeltrim-tests --module esnext --target es2022 --moduleResolution bundler && node --test /tmp/pixeltrim-tests/engine.test.js"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^4.0.0",
+    "@astrojs/sitemap": "^3.2.0",
+    "@fontsource/fraunces": "^5.1.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "astro": "^5.7.0",
+    "preact": "^10.26.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "playwright": "^1.52.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}

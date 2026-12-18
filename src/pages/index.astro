@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PixelTrimTool from '../components/preact/PixelTrimTool.tsx';
+import ErrorBoundary from '../components/preact/ErrorBoundary.tsx';
+
+const site = 'https://pixeltrim.pages.dev';
+const faqs = [
+  {
+    q: 'Are my images uploaded anywhere?',
+    a: 'No. PixelTrim runs entirely in your browser tab. Your image is decoded, resized and re-encoded on your own device, and the compressed file is downloaded straight from memory. Nothing is sent to a server, so private screenshots, client work and product photos never leave your computer.',
+  },
+  {
+    q: 'Will compressing make my photo look worse?',
+    a: 'It can, slightly — that is the honest trade-off of lossy formats like JPG and WebP. At quality 80–85 most photos look identical to the eye while losing 60–80% of their weight. PixelTrim shows you the real before and after side by side, with exact file sizes, so you — not a preset — decide how much quality to trade for size.',
+  },
+  {
+    q: 'Which format should I choose: WebP, JPG or PNG?',
+    a: 'Choose WebP for website photos: it is usually the smallest at the same visual quality. Choose JPG when a form, marketplace or older app demands it. Choose PNG for logos, screenshots with crisp text, and anything with transparency that must stay pixel-perfect — knowing photographs stored as PNG are often far larger than the original JPG.',
+  },
+  {
+    q: 'Why did my PNG get bigger after conversion?',
+    a: 'PNG is lossless, so a photograph that was squeezed into a JPG originally will balloon again when stored as PNG. That is not a bug — it is the format doing its job. If size matters, convert photos to WebP or JPG; keep PNG for graphics, icons and transparent images.',
+  },
+  {
+    q: 'Does resizing really save that much space?',
+    a: 'Yes — halving the width and height quarters the pixels, and file size roughly follows. A 4000px phone photo displayed at 1200px wide is carrying three times more data than anyone will ever see. The Max width control is often a bigger saving than the quality slider.',
+  },
+  {
+    q: 'What happens to transparency when I convert to JPG?',
+    a: 'JPG cannot store transparency, so PixelTrim flattens transparent areas onto white — the same way most apps handle it. If you need the transparent background preserved, stay with PNG or WebP.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'WebApplication',
+    '@id': `${site}/#tool`,
+    name: 'PixelTrim — Image Compressor & Converter',
+    url: `${site}/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires a modern web browser with canvas support',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    featureList: [
+      'Compress PNG, JPG and WebP images locally',
+      'Convert between PNG, JPG and WebP',
+      'Live before/after file size comparison',
+      'Resize by maximum width',
+      'No uploads, no account',
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${site}/#faq`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="PixelTrim — Compress & Convert PNG, JPG, WebP Locally (No Uploads)"
+  description="Fast local-first image compressor: shrink and convert PNG, JPG and WebP with live before/after file sizes. Nothing is uploaded — compression happens in your browser."
+  path="/"
+  schema={schema}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
+    <p class="text-xs font-bold tracking-[0.18em] text-[#9A3412] uppercase">
+      Local-first image compressor &amp; converter
+    </p>
+    <h1 class="mt-3 max-w-3xl font-display text-4xl leading-[1.05] font-bold sm:text-5xl">
+      Smaller images, honest sizes — without uploading a thing.
+    </h1>
+    <p class="mt-4 max-w-2xl text-base text-[#5C5347] sm:text-lg">
+      Drop a PNG, JPG or WebP, pick a format, and watch the real file size shrink live. PixelTrim
+      compresses entirely in your browser: no uploads, no account, no waiting on a server queue.
+    </p>
+
+    <div class="mt-8" id="tool">
+      <ErrorBoundary client:load>
+        <PixelTrimTool client:load />
+      </ErrorBoundary>
+    </div>
+  </section>
+
+  <section id="guide" class="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+    <h2 class="font-display text-3xl font-bold sm:text-4xl">A quick, honest guide to image size</h2>
+    <p class="mt-4 max-w-3xl leading-relaxed text-[#5C5347]">
+      Most people meet an image compressor at the worst possible moment: a checkout form, a
+      marketplace listing or an email client has just rejected their photo for being too large.
+      The fix is rarely mysterious. A camera or phone photo can be several megabytes and thousands
+      of pixels wide, yet it will usually be displayed at a few hundred pixels on a webpage. Every
+      invisible pixel still costs your readers download time, your hosting bandwidth, and sometimes
+      your place in search results. Working through the three levers PixelTrim gives you — format,
+      quality and max width — almost always finds a file that is 60 to 90 percent smaller while
+      looking, to any normal eye, exactly the same.
+    </p>
+
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8]">
+      <table class="w-full min-w-[560px] text-left text-sm">
+        <caption class="sr-only">PNG, JPG and WebP compared</caption>
+        <thead>
+          <tr class="border-b border-[#E3D9C4] bg-[#FBF7EE] text-[#211A13]">
+            <th class="px-4 py-3 font-semibold">Format</th>
+            <th class="px-4 py-3 font-semibold">Best for</th>
+            <th class="px-4 py-3 font-semibold">Transparency</th>
+            <th class="px-4 py-3 font-semibold">Typical size</th>
+          </tr>
+        </thead>
+        <tbody class="[&_td]:px-4 [&_td]:py-3 [&_tr]:border-b [&_tr]:border-[#E3D9C4] last:[&_tr]:border-0">
+          <tr>
+            <td class="font-semibold">WebP</td>
+            <td>Website photos and product images — the smallest option at equal quality</td>
+            <td>Yes</td>
+            <td class="font-mono tabular-nums">Smallest</td>
+          </tr>
+          <tr>
+            <td class="font-semibold">JPG</td>
+            <td>Photographs everywhere, especially forms and older apps that ask for JPG</td>
+            <td>No — flattened to white</td>
+            <td class="font-mono tabular-nums">Small</td>
+          </tr>
+          <tr>
+            <td class="font-semibold">PNG</td>
+            <td>Logos, icons, screenshots and crisp text that must stay pixel-perfect</td>
+            <td>Yes</td>
+            <td class="font-mono tabular-nums">Largest for photos</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      <article class="min-w-0">
+        <h3 class="font-display text-xl font-bold">How PixelTrim works</h3>
+        <p class="mt-2 leading-relaxed text-[#5C5347]">
+          When you drop an image in, your browser decodes it and draws it onto a canvas at your
+          chosen width. The canvas then re-encodes the pixels as WebP, JPG or PNG at your chosen
+          quality — the exact same technology websites use to serve fast pages. Because every step
+          happens on your device, a 4 MB photo can shrink in well under a second, and a private
+          screenshot never touches a network you do not control. Move the quality slider and the
+          compression runs again immediately: the before and after sizes you see are measured from
+          the real encoded file, not estimated from a formula.
+        </p>
+      </article>
+      <article class="min-w-0">
+        <h3 class="font-display text-xl font-bold">Choosing quality without regret</h3>
+        <p class="mt-2 leading-relaxed text-[#5C5347]">
+          Quality 85 WebP or JPG is visually indistinguishable from the original for almost every
+          photo. Quality 75 is the everyday sweet spot for blogs and listings. Below 65, softening
+          starts to show in skies, skin and fine detail — sometimes acceptable for thumbnails,
+          rarely for a hero image. A sensible habit: compress, zoom the preview to 100 percent,
+          and check faces and text edges before you download. If a PNG grows larger than the JPG
+          you started from, that is lossless maths, not a mistake: photographs belong in WebP or
+          JPG, and PNG belongs to graphics.
+        </p>
+      </article>
+      <article class="min-w-0">
+        <h3 class="font-display text-xl font-bold">Privacy is the feature</h3>
+        <p class="mt-2 leading-relaxed text-[#5C5347]">
+          Upload-based compressors ask you to hand over product photos, scanned documents and
+          personal pictures so a server can do work your laptop can do in a blink. PixelTrim never
+          receives your files: there is no upload endpoint to send them to. Your chosen format and
+          quality are remembered in your own browser storage so follow-up images start where you
+          left off, but the images themselves exist only in memory for as long as the tab is open.
+          Close the tab and they are gone — which is exactly how a tool handling your photos should
+          behave.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="font-display text-3xl font-bold sm:text-4xl">
+      Frequently asked questions
+    </h2>
+    <div class="mt-8 space-y-4">
+      {
+        faqs.map((f) => (
+          <details class="group rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] px-5 py-4">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#211A13]">
+              {f.q}
+              <span aria-hidden="true" class="shrink-0 text-[#9A3412] transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-2 leading-relaxed text-[#5C5347]">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#211A13] px-6 py-8 text-white sm:flex-row sm:items-center">
+      <p class="font-display text-2xl font-bold">Got an image that is too big right now?</p>
+      <a
+        href="#tool"
+        class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#9A3412] px-6 text-sm font-semibold text-white transition hover:bg-[#7C2D12]"
+      >
+        Compress it — locally
+      </a>
+    </div>
+  </section>
+</BaseLayout>

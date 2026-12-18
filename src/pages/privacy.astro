@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — PixelTrim"
+  description="PixelTrim privacy policy: images are processed locally in your browser and never uploaded. No analytics, no advertising trackers, no accounts. Contact ayan.careers.123@gmail.com."
+  path="/privacy"
+>
+  <section class="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
+    <p class="text-xs font-bold tracking-[0.18em] text-[#9A3412] uppercase">Privacy Policy</p>
+    <h1 class="mt-3 font-display text-4xl font-bold">Your images stay on your device</h1>
+    <p class="mt-3 text-sm text-[#5C5347]">Last updated: December 2026</p>
+
+    <div class="mt-8 space-y-8 leading-relaxed text-[#5C5347]">
+      <section>
+        <h2 class="font-display text-2xl font-bold text-[#211A13]">The short version</h2>
+        <p class="mt-2">
+          PixelTrim compresses and converts images entirely inside your browser. Your images are
+          never uploaded to us or to any third party, we run no analytics and no advertising
+          trackers, and there are no accounts to create. The only thing stored is your last-used
+          tool settings (format, quality, max width) in your own browser, so your next image starts
+          where you left off.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-[#211A13]">What happens to your images</h2>
+        <p class="mt-2">
+          When you choose, drop or generate a sample image, your browser decodes it locally and
+          draws it to an in-memory canvas. Compression and format conversion happen in that same
+          tab, and the result is downloaded from memory to your device. PixelTrim has no server
+          endpoint that receives images, and no code path sends image data over the network.
+          Temporary preview URLs exist only in the tab's memory and are revoked as soon as they are
+          replaced or the tab closes. Closing PixelTrim therefore deletes your images from the tool
+          completely — there is nothing of yours on any server to delete.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-[#211A13]">What we store, and where</h2>
+        <p class="mt-2">
+          PixelTrim stores only non-personal tool settings — output format, quality value, maximum
+          width and preset name — in your browser's local storage under a PixelTrim key. Images,
+          file names and file contents are never written to storage. You can clear these settings
+          at any time by clearing your browser's site data for PixelTrim; the tool will simply
+          return to its defaults.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-[#211A13]">Cookies, analytics and ads</h2>
+        <p class="mt-2">
+          PixelTrim sets no cookies, runs no analytics or advertising scripts, embeds no social
+          trackers, and loads no third-party fonts or libraries at runtime — fonts are served from
+          this site itself. If a future version ever introduced analytics or advertising, this
+          policy would be updated first and the change disclosed here before it took effect.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-[#211A13]">Downloads and files on your device</h2>
+        <p class="mt-2">
+          Compressed images are saved wherever your browser puts downloads. Managing or deleting
+          those files is up to you, exactly as with any file you save from the web. PixelTrim does
+          not retain a copy of anything you download.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-[#211A13]">Your rights</h2>
+        <p class="mt-2">
+          Because PixelTrim holds no personal data about you and receives no images, there is
+          ordinarily nothing to access, correct or erase on our side. If you email us, we will use
+          your address only to reply to your message, and you may ask us to delete that correspondence
+          at any time. Users in regions with data-protection rights (such as the EEA/UK) keep all
+          rights granted by their local law; contacting us at the address below is all that is
+          needed to exercise them.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-bold text-[#211A13]">Changes and contact</h2>
+        <p class="mt-2">
+          If this policy changes, the updated version will be posted on this page with a new date.
+          Privacy questions or requests can be sent to{' '}
+          <a
+            class="whitespace-nowrap font-semibold text-[#9A3412] hover:underline"
+            href="mailto:ayan.careers.123@gmail.com"
+          >
+            ayan.careers.123@gmail.com
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

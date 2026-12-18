@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyEmail from '../components/preact/CopyEmail.tsx';
+import ErrorBoundary from '../components/preact/ErrorBoundary.tsx';
+---
+
+<BaseLayout
+  title="Contact PixelTrim — Email Ayan"
+  description="Contact PixelTrim and its founder Ayan at ayan.careers.123@gmail.com for questions, bug reports and feature ideas. Replies usually within 1–2 business days."
+  path="/contact"
+>
+  <section class="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
+    <p class="text-xs font-bold tracking-[0.18em] text-[#9A3412] uppercase">Contact</p>
+    <h1 class="mt-3 font-display text-4xl leading-tight font-bold sm:text-5xl">
+      Talk to the person who built it.
+    </h1>
+    <p class="mt-5 leading-relaxed text-[#5C5347]">
+      PixelTrim is built and run by one person — <strong class="text-[#211A13]">Ayan, Founder &amp;
+      Developer</strong> — so email goes straight to the person who can actually fix things.
+      PixelTrim has no contact-form server and no ticket queue (your images never leave your
+      browser here either); the fastest route is a plain email using the button below, or copy the
+      address and write from your own mail app.
+    </p>
+
+    <div class="mt-8 rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-6 sm:p-8">
+      <p class="text-sm font-semibold text-[#211A13]">Email</p>
+      <p class="mt-2">
+        <a
+          class="whitespace-nowrap font-mono text-lg font-bold text-[#9A3412] hover:underline sm:text-xl"
+          href="mailto:ayan.careers.123@gmail.com"
+        >
+          ayan.careers.123@gmail.com
+        </a>
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href="mailto:ayan.careers.123@gmail.com"
+          class="inline-flex min-h-11 items-center rounded-full bg-[#9A3412] px-6 text-sm font-semibold text-white transition hover:bg-[#7C2D12]"
+        >
+          Write an email
+        </a>
+        <ErrorBoundary client:visible>
+          <CopyEmail client:visible />
+        </ErrorBoundary>
+      </div>
+      <p class="mt-4 text-sm text-[#5C5347]">
+        Tip: do not attach the private images you were compressing — PixelTrim never needs them,
+        and email is not a place for files you care about keeping private.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      <article class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5">
+        <h2 class="font-display text-lg font-bold">What to include</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#5C5347]">
+          <li>Your browser and device (for bug reports)</li>
+          <li>The format you converted from and to, plus the quality setting</li>
+          <li>What you expected, and what happened instead</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5">
+        <h2 class="font-display text-lg font-bold">Response times</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[#5C5347]">
+          Expect a reply within <strong class="text-[#211A13]">1–2 business days</strong>. Bug
+          reports that block compression are triaged first; feature ideas are collected and
+          answered even when they are not scheduled right away.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
