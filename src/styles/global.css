@@ -1,30 +1,33 @@
-@import "@fontsource/space-grotesk/500.css";
-@import "@fontsource/space-grotesk/700.css";
-@import "@fontsource/manrope/400.css";
-@import "@fontsource/manrope/500.css";
-@import "@fontsource/manrope/600.css";
-@import "@fontsource/manrope/700.css";
-@import "@fontsource/manrope/800.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/sora/800.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/700.css";
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #faf6ee;
-  --color-sheet: #ffffff;
-  --color-ink: #171512;
-  --color-ink-soft: #5e574d;
-  --color-body: #332e27;
-  --color-accent: #c2410c;
-  --color-accent-deep: #9a3412;
-  --color-accent-text: #9a3412;
-  --color-avail: #12795b;
-  --color-line: #e7dcc6;
-  --color-deep: #171512;
-  --color-ondeep: #faf6ee;
-  --color-mute-deep: #c9bfa9;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-paper: #fff4de;
+  --color-sheet: #fffbf0;
+  --color-ink: #12201b;
+  --color-ink-soft: #55665e;
+  --color-body: #2e3b33;
+  --color-accent: #e0520d;
+  --color-accent-deep: #b93e08;
+  --color-accent-dark: #8f2f05;
+  --color-accent-text: #b93e08;
+  --color-teal: #0f766e;
+  --color-teal-deep: #0b5b55;
+  --color-gold: #b45309;
+  --color-line: #ead9b8;
+  --color-deep: #12201b;
+  --color-ondeep: #fff4de;
+  --color-mute-deep: #bfd3c5;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -48,22 +51,40 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.hero-lines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 31px,
-    rgb(250 246 238 / 0.055) 31px,
-    rgb(250 246 238 / 0.055) 32px
-  );
+.hard-shadow {
+  box-shadow: 10px 10px 0 0 var(--color-deep);
 }
 
-.hard-shadow {
-  box-shadow: 10px 10px 0 0 #c2410c;
+.stage-shadow {
+  box-shadow: 12px 12px 0 0 var(--color-deep);
+}
+
+@keyframes score-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -42px) scale(1);
+  }
+}
+
+.score-pop {
+  animation: score-pop 900ms ease-out forwards;
 }
 
 summary::-webkit-details-marker {
   display: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-teal-deep);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -74,5 +95,6 @@ summary::-webkit-details-marker {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

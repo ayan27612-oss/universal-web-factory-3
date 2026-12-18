@@ -5,19 +5,19 @@ const email = 'ayan.careers.123@gmail.com';
 ---
 
 <BaseLayout
-  title="About Ayan — Founder & Developer | Freelance Web Developer"
-  description="Meet Ayan, Founder & Developer behind fast, affordable websites for small businesses. Starting freelancing with direct founder access, honest prices, and live builds you can try."
+  title="About Sky Hunter 3D & Ayan — Founder & Developer"
+  description="Meet Ayan, Founder & Developer behind Sky Hunter 3D, a free Three.js bird hunting game. Why a dawn marsh, how the game is built, and how to reach the person who made it."
 >
   <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
     <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">About</p>
-    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Hi, I’m Ayan — I build websites people actually enquire from.</h1>
+    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Hi, I’m Ayan — I built a marsh you can hunt at dawn.</h1>
     <p class="mt-4 text-lg leading-relaxed text-(--color-ink-soft)">
-      This site exists for a simple reason: I am starting freelancing as a web developer, and I would rather earn your trust with
-      live work and plain pricing than with a clever sales page. If we work together, you will deal with me directly — the person
-      on this page — from the first email to launch day and beyond.
+      Sky Hunter 3D exists for a simple reason: classic bird-hunting games are all instant fun and terrible websites — download
+      walls, fake play buttons and adverts before the first duck. I wanted the opposite: one honest page where the game is
+      already flying behind the start panel, and pressing Play is the only obstacle between you and your first mallard.
     </p>
 
-    <article class="hard-shadow mt-10 flex flex-col gap-6 rounded-3xl bg-(--color-sheet) p-6 sm:flex-row sm:p-8">
+    <article class="stage-shadow mt-10 flex flex-col gap-6 rounded-3xl bg-(--color-sheet) p-6 sm:flex-row sm:p-8">
       <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer, smiling at the camera" width="480" height="480" class="aspect-square w-44 shrink-0 rounded-2xl object-cover sm:w-52" />
       <div class="min-w-0">
         <h2 class="font-display text-2xl font-bold">Ayan</h2>
@@ -28,9 +28,10 @@ const email = 'ayan.careers.123@gmail.com';
           performance, and respect for user privacy.
         </p>
         <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">
-          For this portfolio, that means the same discipline you would get on a client project: a bespoke design built for one
-          audience, a working cost estimator instead of a vague “request a quote”, and this page — with my real photo and a direct
-          email — instead of a stock “team” photo of people who do not exist.
+          For Sky Hunter 3D, that discipline shows up in the game itself: a hand-built Three.js sunrise marsh, four procedurally
+          animated bird species with distinct flight speeds and scores, raycast shots that reward leading your target, a six-shell
+          clip with real reload timing, streak multipliers, and a best-score system that lives only in your browser. No account,
+          no waiting room, no server watching you play.
         </p>
         <p class="mt-4 text-sm">
           <span class="font-bold">Email me directly:</span>{' '}
@@ -40,35 +41,43 @@ const email = 'ayan.careers.123@gmail.com';
       </div>
     </article>
 
-    <h2 class="mt-14 font-display text-3xl font-bold tracking-tight">Why I’m starting freelancing now</h2>
+    <h2 class="mt-14 font-display text-3xl font-bold tracking-tight">Why build a hunting game with Three.js?</h2>
     <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-      I have spent my building time shipping real, working products — including a complete multi-tool PDF website with sixteen
-      browser-based tools, built and refined end-to-end by me. Clients repeatedly face the same problems: agency websites that cost
-      more than the business can justify, marketplace gigs where you never learn who is actually building your site, and templates
-      that look impressive but never bring a single enquiry. Starting my own freelance practice is how I fix that for small
-      businesses: one accountable builder, transparent starting prices, a preview you can check on your phone, and a written quote
-      before any money changes hands.
+      Because a flat shooting gallery is only fun for a minute, and a real 3D scene changes what "aiming" means. In Sky Hunter 3D
+      the birds are actual geometry on flight paths — sine-bobbing, banking, flapping at species-specific rates — so a shot has to
+      meet them in space and time, and the zoom scope changes your field of view and your judgement with it. Building that loop
+      well meant separating concerns the way I build every product: pure, tested scoring rules in one place (streak multipliers,
+      round timing, spawn weights, accuracy), a Three.js scene that renders and animates, and a small Preact shell for HUD, menus
+      and settings. Each layer can be reasoned about, tested and improved on its own.
     </p>
     <p class="mt-4 leading-relaxed text-(--color-ink-soft)">
-      Being at the start has honest advantages for you. My overhead is deliberately low, so a landing page starts at ₹9,999 rather
-      than a multiple of that. I reply personally, usually within a day. And because every early project becomes part of my
-      reputation, I have every reason to make yours genuinely good — fast-loading, clean on mobile, and easy for your customers to
-      act on. What I will never do is invent testimonials, client logos, or years of experience I do not have. The work on this
-      site is live; try the estimator, open the examples, and judge for yourself.
+      The rest of the craft is restraint. The marsh is low-poly and shadow-free so it runs on a school Chromebook, the sound is
+      synthesized in the browser instead of streamed, fonts are served locally, and the whole game is a static site — private by
+      architecture, not by promise. When WebGL cannot start, the game says so calmly and the written guide below the marsh still
+      teaches the skill. That is the standard I hold every build to: if something fails, it should fail politely.
+    </p>
+
+    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">The design: first light, not camouflage</h2>
+    <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
+      Most hunting games dress in camo greens and gunmetal. Sky Hunter 3D chooses the other end of dawn: warm cream paper around
+      a deep-pine framed stage, a blaze-orange accent borrowed from a clay target, and a sky dome that grades from marsh blue to
+      golden hour. The idea is a shooting gallery at sunrise — welcoming enough for a first-timer tapping a bird on a phone,
+      atmospheric enough that the ambient flock behind the start panel already feels like the marsh at 6 a.m. Sora headlines,
+      Outfit carries the reading, and JetBrains Mono keeps every score and timer rock-steady while it counts.
     </p>
 
     <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">How I like to work</h2>
     <ul class="mt-4 space-y-3 leading-relaxed text-(--color-ink-soft)">
-      <li><strong class="text-(--color-ink)">Plain language, written quotes.</strong> You approve scope, price and timeline in writing before we start. No surprise extras.</li>
-      <li><strong class="text-(--color-ink)">Preview first.</strong> You see a private preview on your own phone and request changes before launch, not after.</li>
-      <li><strong class="text-(--color-ink)">You own everything.</strong> Your domain, your files, your content — handed over clearly at launch, with no lock-in.</li>
-      <li><strong class="text-(--color-ink)">Fast and private.</strong> Static, lightweight sites that respect visitors’ privacy and load quickly even on modest connections.</li>
+      <li><strong class="text-(--color-ink)">Playable first.</strong> The game is above the fold and one tap from running — marketing copy never stands between you and the product.</li>
+      <li><strong class="text-(--color-ink)">Private by default.</strong> Best scores and settings never leave your device; there is no analytics-per-player profile to leak.</li>
+      <li><strong class="text-(--color-ink)">Honest failure.</strong> No fake download buttons, no broken forms, no "sign up to continue" — if WebGL is unavailable, the page tells you plainly.</li>
+      <li><strong class="text-(--color-ink)">Direct founder access.</strong> Feedback, bug reports and "the golden rail never spawns" theories reach the person who wrote the spawn weights — me.</li>
     </ul>
 
     <div class="mt-12 rounded-[28px] bg-(--color-deep) px-6 py-10 text-center text-(--color-ondeep)">
-      <h2 class="font-display text-2xl font-bold sm:text-3xl">Have a project in mind?</h2>
+      <h2 class="font-display text-2xl font-bold sm:text-3xl">Found a bug, or a bird that flies wrong?</h2>
       <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-(--color-mute-deep)">
-        Send two or three lines about your business and what the website needs to do. I reply within 24 hours with honest next steps.
+        Tell me your device, browser and difficulty, and what happened. I read every message personally.
       </p>
       <p class="mt-5">
         <a class="whitespace-nowrap font-display text-lg font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>

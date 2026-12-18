@@ -8,13 +8,13 @@ interface Props {
 }
 
 const { title, description, schema = [] } = Astro.props;
-const site = 'https://universal-web-factory-3.pages.dev';
+const site = 'https://sky-hunter-3d.pages.dev';
 const canonical = new URL(Astro.url.pathname, site).toString();
 
 const org = {
   '@type': 'Organization',
   '@id': `${site}/#organization`,
-  name: 'Ayan — Freelance Developer',
+  name: 'Sky Hunter 3D',
   url: `${site}/`,
   founder: { '@id': `${site}/#ayan` },
   email: 'ayan.careers.123@gmail.com',
@@ -34,9 +34,9 @@ const year = 2026;
 const email = 'ayan.careers.123@gmail.com';
 
 const nav = [
-  { href: '/#services', label: 'Services' },
-  { href: '/#work', label: 'Work' },
-  { href: '/#pricing', label: 'Pricing' },
+  { href: '/#play', label: 'Play' },
+  { href: '/#guide', label: 'How to play' },
+  { href: '/#birds', label: 'Birds & scores' },
   { href: '/#faq', label: 'FAQ' },
 ];
 ---
@@ -53,28 +53,31 @@ const nav = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Ayan — Freelance Developer" />
+    <meta property="og:site_name" content="Sky Hunter 3D" />
     <meta property="og:image" content={`${site}/images/founder-ayan.webp`} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171512'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='bold' fill='%23FAF6EE' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23B93E08' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2312201B'/%3E%3C/svg%3E" />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body class="min-h-screen bg-(--color-paper) text-(--color-ink) antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-(--color-ink) focus:px-4 focus:py-2 focus:text-(--color-ondeep)">Skip to content</a>
     <header class="sticky top-0 z-40 border-b border-(--color-line) bg-(--color-paper)/95 backdrop-blur">
-      <div class="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <a href="/" class="flex min-w-0 items-center gap-2.5" aria-label="Ayan — Freelance Developer — home">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--color-ink) font-display text-lg font-bold text-(--color-ondeep)" aria-hidden="true">A</span>
-          <span class="truncate font-display text-[15px] font-bold whitespace-nowrap sm:text-lg">Ayan — Freelance Developer</span>
+      <div class="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
+        <a href="/" class="flex min-w-0 items-center gap-2" aria-label="Sky Hunter 3D — home">
+          <span class="relative flex h-10 w-10 shrink-0 items-center justify-center" aria-hidden="true">
+            <span class="absolute inset-0 rounded-full border-[3px] border-(--color-accent-deep)"></span>
+            <span class="h-2 w-2 rounded-full bg-(--color-ink)"></span>
+          </span>
+          <span class="font-display text-[15px] font-bold whitespace-nowrap sm:text-lg">Sky Hunter 3D</span>
         </a>
-        <nav class="hidden items-center gap-1 text-sm font-semibold md:flex" aria-label="Primary">
+        <nav class="hidden items-center gap-1 text-sm font-semibold lg:flex" aria-label="Primary">
           {nav.map((n) => (
             <a href={n.href} class="inline-flex min-h-11 items-center rounded-full px-3.5 hover:bg-(--color-line)/60">{n.label}</a>
           ))}
         </nav>
-        <a href="/contact" class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-(--color-accent-deep) px-5 text-sm font-bold text-white transition hover:bg-(--color-ink)">Start a project</a>
+        <a href="/#play" class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-(--color-accent-deep) px-4 text-sm font-bold text-white transition hover:bg-(--color-accent-dark) sm:px-5">Play free</a>
       </div>
     </header>
 
@@ -82,35 +85,35 @@ const nav = [
       <slot />
     </main>
 
-    <footer class="mt-20 border-t border-(--color-line) bg-(--color-sheet)">
+    <footer class="mt-20 bg-(--color-deep) text-(--color-ondeep)">
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4">
         <div class="min-w-0 md:col-span-2">
-          <p class="font-display text-lg font-bold">Ayan — Freelance Developer</p>
-          <p class="mt-2 max-w-sm text-sm leading-relaxed text-(--color-ink-soft)">
-            Fast, good-looking websites for founders and small businesses. You talk directly to the person who builds your site — no account managers, no layers.
+          <p class="font-display text-lg font-bold">Sky Hunter 3D</p>
+          <p class="mt-2 max-w-sm text-sm leading-relaxed text-(--color-mute-deep)">
+            A free 3D bird hunting game built with Three.js — a sunrise marsh, four species of birds, six shells, and a streak worth protecting. No download, no sign-up, nothing leaves your device.
           </p>
-          <p class="mt-4 text-sm text-(--color-ink-soft)">
-            Email me:{' '}
-            <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>
+          <p class="mt-4 text-sm text-(--color-mute-deep)">
+            Game feedback:{' '}
+            <a class="whitespace-nowrap font-bold text-(--color-ondeep) hover:underline" href={`mailto:${email}`}>{email}</a>
           </p>
-          <p class="mt-1 text-xs text-(--color-ink-soft)">© {year} Ayan. Built by Ayan — Founder &amp; Developer.</p>
+          <p class="mt-1 text-xs text-(--color-mute-deep)">© {year} Sky Hunter 3D. Built by Ayan — Founder &amp; Developer.</p>
         </div>
-        <nav aria-label="Explore">
-          <p class="text-xs font-extrabold tracking-widest text-(--color-ink-soft) uppercase">Explore</p>
+        <nav aria-label="Game">
+          <p class="text-xs font-extrabold tracking-widest text-(--color-mute-deep) uppercase">Game</p>
           <ul class="mt-3 space-y-1 text-sm font-semibold">
-            <li><a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href="/#services">Services</a></li>
-            <li><a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href="/#work">Studio work</a></li>
-            <li><a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href="/#pricing">Pricing &amp; estimator</a></li>
-            <li><a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href="/#faq">FAQ</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-white" href="/#play">Play the game</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-white" href="/#guide">How to play</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-white" href="/#birds">Birds &amp; scores</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-white" href="/#faq">FAQ</a></li>
           </ul>
         </nav>
         <nav aria-label="Trust and legal">
-          <p class="text-xs font-extrabold tracking-widest text-(--color-ink-soft) uppercase">Trust &amp; legal</p>
+          <p class="text-xs font-extrabold tracking-widest text-(--color-mute-deep) uppercase">Trust &amp; legal</p>
           <ul class="mt-3 space-y-1 text-sm font-semibold">
-            <li><a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href="/about">About Ayan</a></li>
-            <li><a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href="/contact">Contact</a></li>
-            <li><a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href="/privacy">Privacy Policy</a></li>
-            <li><a class="inline-flex min-h-11 items-center hover:text-(--color-accent-text)" href="/terms">Terms of Use</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-white" href="/about">About Ayan</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-white" href="/contact">Contact</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-white" href="/privacy">Privacy Policy</a></li>
+            <li><a class="inline-flex min-h-11 items-center hover:text-white" href="/terms">Terms of Use</a></li>
           </ul>
         </nav>
       </div>

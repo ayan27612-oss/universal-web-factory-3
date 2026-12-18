@@ -1,49 +1,48 @@
-# Ayan — Freelance Developer — Bespoke Design System
+# Sky Hunter 3D — Bespoke Design System (Dawn Marsh)
 
-Research basis: specs/01-niche-research.md. Category: solo-freelancer portfolio landing page for founders & small businesses. This is deliberately NOT an agency template, NOT a purple-gradient SaaS hero, and NOT the previous project's warm-paper/rust PDF-editor identity.
+Research basis: specs/01-niche-research.md. Category: free browser 3D bird-hunting game (Three.js) for casual/nostalgia players on phones and Chromebooks. Deliberately NOT a dark neon FPS, NOT a camouflage/milsim look, and NOT the previous project's warm-paper freelancer identity — this is a **sunrise over a marsh**, seen from a hunter's hide: cream dawn sky paper around a deep-pine framed 3D stage, one blaze-orange accent like a clay target / shotgun bead.
 
 ## 1. Niche & audience analysis
-A nervous small-business owner lands here for ~30 seconds deciding "can I trust this person with my first website?" Benchmarks (Framer templates, Upwork gigs, Contra portfolios) either look generic or hide price/next-step. Emotional signal we design for: **a builder's workbench** — ink-black hero panel where the founder's photo sits like a workcard, warm ivory sheet below, one vermilion accent used like a highlighter pen. Honest, tactile, human. No stock-office photography, no fake testimonial stars.
+Players arrive wanting play in under five seconds, not a landing page. Benchmarks (Duck Hunt clones, itch.io web games, Three.js demos) are either ad-cluttered shells or pretty scenes with no game loop. Emotional signal: **dawn stillness + instant action** — the page around the game is calm cream/pine editorial; the stage itself is a living sunrise (gradient sky dome, drifting clouds, glowing sun, reeds, pond, bobbing birds) with a start panel floating over ambient birds. No gore, no camo patterns, no fake download buttons. Feeling: a friendly shooting-gallery at first light.
 
 ## 2. Bespoke colour system (exact)
-- Canvas (page): `#FAF6EE` warm ivory
-- Sheet surface: `#FFFFFF`
-- Primary ink: `#171512`
-- Muted ink: `#5E574D` (≥6:1 on canvas for body copy)
-- Accent (highlighter vermilion): `#C2410C`, hover/deep `#9A3412` — white text on `#9A3412` passes AA; accent text on ivory used only bold/large or deep variant
-- Availability green: `#12795B`
-- Deep hero panel: `#171512` with ivory text `#FAF6EE`, muted-on-dark `#C9BFA9`
-- Hairline border: `#E7DCC6`
-- No gradients as decoration. No purple/indigo anywhere.
+- Page canvas (dawn paper): `#FFF4DE`
+- Sheet surface: `#FFFBF0`
+- Deep pine (stage frame, footer bands, primary ink): `#12201B`
+- Primary ink on cream: `#12201B`; body ink: `#2E3B33`
+- Muted ink: `#55665E` (≥5.5:1 on canvas for body copy)
+- Blaze accent (Play button bg / clay orange): bg `#B93E08` with white text (AA), decorative blaze `#E0520D`, hover deep `#8F2F05`
+- Marsh teal (success, hits, links-alt): `#0F766E`, deep text variant `#0B5B55`
+- Golden hour amber (rare bird, score popups): `#B45309` text on cream
+- Hairline border: `#EAD9B8`
+- On-deep cream text: `#FFF4DE`; muted-on-deep: `#BFD3C5`
+- In-scene sky (Three.js shader dome, not CSS): zenith `#8FD0E8` → horizon `#FFD9A3` → low glow `#F7B267`; marsh grass `#6F9E52`, pond `#4EA3B8`, sun `#FFB84D`.
+- No purple/indigo gradients anywhere. No gradients in CSS UI at all (the only gradient lives inside the WebGL sky dome).
 
 ## 3. Typography (`@fontsource`, local, CSP-clean)
-- Display: **Space Grotesk 500/700** — engineered, confident, builder-like headlines; tight tracking, left-aligned, never centred hero mush.
-- Body/UI: **Manrope 400/500/600/700/800** — warm grotesque, highly legible for non-technical clients.
-- Labels/numbers/prices: **JetBrains Mono 500/700** with `tabular-nums` for estimator prices, timelines, starting-at figures.
-- Scale: H1 clamp(2.4rem, 6vw, 4.25rem)/1.02; H2 clamp(1.75rem,4vw,2.6rem); body 1.05–1.125rem/1.65.
+- Display: **Sora 600/700/800** — rounded-geometric, gamey but grown-up; H1/H2 tight tracking, left-aligned.
+- Body/UI: **Outfit 400/500/600/700** — friendly geometric sans, large x-height for HUD labels on small phones.
+- Numbers/HUD: **JetBrains Mono 500/700** with `tabular-nums` for score, timer, shells, accuracy (no digit jitter while counting).
+- Scale: H1 clamp(2.3rem, 6vw, 3.9rem)/1.04; H2 clamp(1.7rem,4vw,2.4rem); HUD score clamp(1.1rem,3vw,1.5rem) mono; body 1.02–1.125rem/1.65.
 
 ## 4. Surface, depth, motion
-- Radius: cards 18px, panels 24px, buttons full pill. 1px hairlines, almost no shadow except the founder workcard (offset hard shadow `8px 8px 0 #C2410C` — a printed-card/print-shop feel, zero blur-glass).
-- Texture: faint ruled-line / dot rhythm in hero panel via CSS gradients (solid colours only).
-- Motion: 160ms ease hovers (translate on cards), focus-visible 3px accent outline. `prefers-reduced-motion` honoured. No scroll-jacking, no parallax.
+- Radius: stage frame 24px (the "hide window"), cards 18–24px, buttons full pill.
+- Depth: 1px hairlines + deep-pine stage frame with an offset hard shadow `10px 10px 0 #12201B` on the game frame only — printed-field-guide feel, zero glassmorphism blur over gameplay (HUD chips use solid deep-pine at 82% opacity instead).
+- Motion: feather bursts and tumbling falls in-scene; DOM score popups rise/fade 900ms; button hovers 150ms; `prefers-reduced-motion` disables popup animation. Camera is fixed (aiming is pointer-driven, so no camera sickness and raycasts stay exact). Zoom toggle animates FOV 70→38.
 
-## 5. Layout architecture (landing-page)
-High-conversion narrative rhythm, single column flow with max-w-6xl (72rem):
-1. Header ≤72px mobile / ≤72px desktop, sticky, ivory/95 blur, hairline bottom: brand mark + "Ayan — Freelance Developer", nav (Services · Work · Pricing · FAQ) + `Start a project` pill (≥44px).
-2. Hero (deep ink panel, rounded-3xl inset on ivory): left = availability pill, H1 "Websites that turn visitors into customers.", sub with niche (founders, cafés, coaches, startups), price/timeline anchor in mono, dual CTA (Start a project → /contact, See pricing ↓ #pricing). Right = founder photo workcard with hard vermilion shadow, name/role, "Replies within 24 hours".
-3. Proof strip: three mono statscards (live studio builds, 16 working web tools shipped, from-price) — honest, verifiable.
-4. Services: 3 cards (Landing pages / Business websites / Web apps & tools) each with deliverables list + starting price + timeline.
-5. Selected studio work: 3 build cards presented as "what I can build for you — live examples", each linking to live demo concepts; explicitly no fake clients.
-6. Process: 4 numbered steps (Say hello → Design → Build → Launch & care) with day ranges.
-7. Pricing + interactive estimator (Preact island, ErrorBoundary): project-type presets, add-on toggles, live range + timeline, builds a prefilled `mailto:` enquiry. Zero outbound, zero stored data.
-8. Why hire me starting out: 4 honest advantages vs agency.
-9. FAQ: `<details>` x6 handling price, timeline, revisions, hosting/domain, payment, "you're new — why trust you?".
-10. Founder band: photo + short story → /about.
-11. Closing CTA (deep ink panel): one line + email CTA + copy-email button.
-12. Footer: brand, Services links (#), trust links (/about /contact /privacy /terms), "Built by Ayan" + nowrap email, © 2026.
+## 5. Layout architecture (tool-website, zero-click start)
+1. Header ≤72px, sticky, dawn-paper/95, hairline bottom: blaze target mark + "Sky Hunter 3D", nav (Play · How to play · Birds & scores · FAQ) + "Play free" pill (≥44px).
+2. Compact title block (max-w-6xl): eyebrow "Free browser game · Three.js 3D", H1 "Bird hunting at first light.", one-line subtitle + three mono trust chips (No download · No sign-up · Works on touch).
+3. **Game stage immediately in view:** deep-pine frame, aspect 4/3 mobile → 16/10 → 16/9 desktop. Live Three.js marsh behind a start panel (3 difficulty presets, best score, Play). HUD overlays: score/streak left, timer centre, accuracy right; shells bottom-left, escaped bottom-right. Custom crosshair follows pointer (desktop), tap-to-shoot (touch).
+4. Control bar directly under stage (always visible): difficulty segmented group, Reload, Zoom, Sound, Pause, Restart — all ≥44px, flex groups, zero overlapping symbols.
+5. End-of-round panel swaps the start panel in-place (score, accuracy, best streak, escaped, saved best, Hunt again).
+6. Guide sections below (≥600 words static): How to play (3 steps), Birds & scores table (4 species cards), Controls table, Field tips (lead, streaks, reload early, golden bird), FAQ `<details>` ×6, closing founder band, footer.
 
-## 6. Responsive & accessible laws
-375/768/1440 zero horizontal overflow (`min-w-0` on flex/grid children, `overflow-x: hidden` guard on body); WCAG AA contrast (body ink/muted on ivory, ivory on ink/vermilion-deep); all interactive ≥44px; single H1 per page; logical heading order; alt text on founder photo; FAQ using native `<details>` (keyboard-free, JS-free).
+## 6. Header & footer
+Header as above (brand text is exactly manifest `projectName` "Sky Hunter 3D"). Footer: deep-pine band, brand + one-line pitch + nowrap email + "Built by Ayan", columns Play/Guide/Birds/FAQ and Trust & legal (/about /contact /privacy /terms).
 
-## 7. SEO / schema
-Unique title/description/canonical/OG/Twitter per page (BaseLayout). JSON-LD graph on every page: Organization + Person (Ayan, Founder & Developer, `/images/founder-ayan.webp`). Homepage adds WebSite, ProfessionalService (Service), and FAQPage matching the visible FAQ exactly.
+## 7. Responsive & accessible laws
+375/768/1440 zero horizontal overflow (`min-w-0` on flex/grid children, `overflow-x: hidden` guard); stage is fluid-width with aspect-ratio, canvas resizes via ResizeObserver; WCAG AA (cream on pine, white on blaze-deep `#B93E08`, pine on dawn paper); all controls ≥44px with visible focus outlines; keyboard play (R reload, P pause) plus real buttons for everything; reduced-motion honoured; WebGL failure falls back to a calm notice panel (never a console error) with the static guide still readable.
+
+## 8. SEO / schema
+Unique title/description/canonical/OG/Twitter per page (BaseLayout). JSON-LD graph everywhere: Organization + Person (Ayan, Founder & Developer, `/images/founder-ayan.webp`). Homepage adds `WebApplication` (GameApplication category, offers 0, WebGL requirement), `WebSite`, and `FAQPage` matching the visible FAQs exactly.

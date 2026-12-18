@@ -1,20 +1,22 @@
 {
   "status": "ACTIVE",
-  "projectName": "Ayan — Freelance Developer",
+  "projectName": "Sky Hunter 3D",
   "repoName": "universal-web-factory-3",
-  "domain": "https://universal-web-factory-3.pages.dev",
-  "projectType": "landing-page",
-  "tagline": "Fast, good-looking websites for founders and small businesses — direct with Ayan, no agency layers.",
+  "domain": "https://sky-hunter-3d.pages.dev",
+  "projectType": "tool-website",
+  "tagline": "A free 3D bird hunting game in your browser — dawn marsh, Three.js targets, no download, no sign-up.",
   "primaryRoute": "/",
   "languages": ["en"],
   "localFirst": true,
   "adsEnabled": false,
   "pages": [
-    { "route": "/", "title": "Ayan — Freelance Developer: Websites that get you customers" },
-    { "route": "/about", "title": "About Ayan — Founder & Developer" },
-    { "route": "/contact", "title": "Contact Ayan — Start a project" },
-    { "route": "/privacy", "title": "Privacy Policy — Ayan Freelance Developer" },
-    { "route": "/terms", "title": "Terms of Use — Ayan Freelance Developer" }
+    { "route": "/", "title": "Sky Hunter 3D — Free Bird Hunting Game Online (Three.js)" },
+    { "route": "/about", "title": "About Sky Hunter 3D & Ayan, Founder & Developer" },
+    { "route": "/contact", "title": "Contact Ayan — Game Feedback & Bug Reports | Sky Hunter 3D" },
+    { "route": "/privacy", "title": "Privacy Policy — Sky Hunter 3D" },
+    { "route": "/terms", "title": "Terms of Use — Sky Hunter 3D" }
   ],
-  "tools": []
+  "tools": [
+    { "route": "/", "slug": "", "title": "Sky Hunter 3D — Bird Hunting Game", "type": "game" }
+  ]
 }

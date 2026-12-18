@@ -1,110 +1,141 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyEmail from '../components/preact/CopyEmail';
-import Estimator from '../components/preact/Estimator';
+import BirdHuntGame from '../components/preact/BirdHuntGame';
 import ErrorBoundary from '../components/preact/ErrorBoundary';
 
-const site = 'https://universal-web-factory-3.pages.dev';
+const site = 'https://sky-hunter-3d.pages.dev';
 const email = 'ayan.careers.123@gmail.com';
 
 const faqs = [
   {
-    q: 'How much does a website actually cost with you?',
-    a: 'Landing pages start at ₹9,999, business websites at ₹24,999, and interactive web tools at ₹39,999. Those are starting points for a normal, well-scoped project — the estimator above shows a realistic range for your exact choices. Before any payment you get a written quote with the exact price, what is included, and what is not. No surprise invoices later, and a 50% advance / 50% on launch split is standard unless we agree otherwise.',
+    q: 'Is Sky Hunter 3D free to play?',
+    a: 'Yes — completely free, forever, with no ads hiding inside the hunt. There is nothing to buy and no premium currency. Every difficulty, every bird species and the zoom scope are available from your first round. The game is a Three.js showcase built by Ayan, so the point is simply that you get a proper little hunting round in your browser.',
   },
   {
-    q: 'How long will my website take?',
-    a: 'Most landing pages are live within 5–7 days of us starting, business websites within 10–18 days, and web tools within 2–4 weeks depending on features. Timelines depend on how quickly content (photos, text, prices) comes from your side, and I will tell you honestly at the start if your deadline is unrealistic rather than promising and disappointing you.',
+    q: 'Do I need to download anything or create an account?',
+    a: 'No. Sky Hunter 3D runs entirely in your browser tab: press Play and the marsh loads. There are no installs, no launchers and no sign-up forms, and your best score is kept only on your own device. If you clear your browser storage, the best-score counter resets — that is the housekeeping of your device, not a lost account.',
   },
   {
-    q: 'I am not technical. Can you handle everything?',
-    a: 'Yes — that is the point. I handle design, building, hosting setup, the domain connection, and launch. You approve the design before I build the real thing, and I will explain anything in plain language. If you need help writing your page text, that is an add-on in the estimator; if you already have photos and text, send them over and I will shape them for you.',
+    q: 'Does it work on phones, tablets and Chromebooks?',
+    a: 'Yes. On a desktop you aim with the mouse and shoot with a click; on touch screens you simply tap where the bird is. The stage resizes itself to your screen, the control buttons stay thumb-sized, and the zoom scope helps on small screens. A recent browser with WebGL enabled is the only requirement; a keyboard is handy for R (reload) and P (pause) but never required.',
   },
   {
-    q: 'You are just starting freelancing. Why should I trust you?',
-    a: 'Fair question, and I would rather answer it honestly than invent fake clients. This portfolio and a working 16-tool PDF website (We Love PDF) were designed and built by me end-to-end — you can open and use them right now to judge the quality of my work. You also deal directly with me, get a written quote before paying, and approve each stage before we move on. Starting out means lower overhead for you and hungrier, faster work from me.',
+    q: 'Is this real hunting, or are animals harmed?',
+    a: 'Neither. Sky Hunter 3D is a cartoon video game rendered with Three.js: low-poly birds flap over a sunrise marsh, a hit puffs feathers and the bird tumbles to the grass. No real animals, photographs or footage are involved, and nothing in the game teaches or encourages harm to real wildlife. Think of it as a shooting gallery at dawn — the skill being trained is leading a moving target.',
   },
   {
-    q: 'Do I own my website and domain?',
-    a: 'Yes. Your domain is registered in your name, your website files are yours, and I will hand over access details and a short handover note at launch. There is no lock-in and no monthly fee to me unless you choose ongoing care. If you ever move to another developer, everything you need is yours to take with you.',
+    q: 'How is my best score saved, and can other people see it?',
+    a: 'Your best score, chosen difficulty, sound preference and zoom preference are saved in your browser local storage on this device only. They are never uploaded, there is no leaderboard and no account — other players cannot see your score unless you tell them. You can erase everything any time by clearing this site’s data in your browser settings.',
   },
   {
-    q: 'What happens after launch if something breaks or I want changes?',
-    a: 'Every project includes a launch check where we walk through the live site together. Small text or photo tweaks in the first 30 days are covered; after that, I offer simple care arrangements or per-change pricing agreed in advance. You will never be left with a broken site and no way to reach the person who built it — my email is on this page.',
-  },
-];
-
-const services = [
-  {
-    title: 'Landing pages',
-    price: 'from ₹9,999',
-    time: '5–7 days',
-    blurb: 'One sharp page built around a single offer: a coaching programme, a product launch, a café menu with bookings, a waitlist.',
-    points: ['Offer-first hero with one clear enquiry button', 'Services, prices and FAQ that answer objections', 'Email / WhatsApp enquiry wired up and tested', 'Fast, mobile-perfect, ready to share anywhere'],
-  },
-  {
-    title: 'Business websites',
-    price: 'from ₹24,999',
-    time: '10–18 days',
-    blurb: 'A complete small-business site: home, services, about, contact — the pages customers check before they trust you.',
-    points: ['Up to 5 pages, consistent design throughout', 'Google-ready titles, descriptions and sitemap', 'Contact form or booking enquiry that actually reaches you', 'You own the domain and files, no lock-in'],
-  },
-  {
-    title: 'Web apps & tools',
-    price: 'from ₹39,999',
-    time: '2–4 weeks',
-    blurb: 'A working interactive tool — a quote calculator, a booking flow, a document utility — built like my own PDF tools.',
-    points: ['Real working features, not mock-up pictures', 'Private by design: tools run in the visitor’s browser', 'Tested on phones, tablets and desktops', 'Written handover so you are never stuck'],
+    q: 'I clicked and nothing happened. What went wrong?',
+    a: 'Three usual suspects: the round is paused (press Resume), the gun is reloading (watch the shells chip — a fresh clip takes under a second), or your browser could not start WebGL, in which case you will see a calm notice panel instead of the marsh. Also remember birds move fast: aim where the bird is going to be, not where it is. If the marsh never loads on a modern browser, email ayan.careers.123@gmail.com with your device and browser name and Ayan will look into it.',
   },
 ];
 
-const work = [
+const birds = [
   {
-    tag: 'Live example · Web tools',
-    title: 'We Love PDF — a 16-tool document suite',
-    text: 'A complete tool website I designed and built: merge, split, compress, sign and convert PDFs entirely in the browser, in six languages. This is the level of polish your own interactive tool or calculator gets.',
+    name: 'Mallard Duck',
+    points: '100 pts',
+    speed: 'Steady',
+    color: '#8a7a63',
+    head: '#1e9e57',
+    text: 'The honest workbird of the marsh — big green head, easy line, forgiving pace. Your first hits and your first streaks will probably come from mallards. On Dawn Rookie they are huge and slow; on Sky Ace they still reward a patient lead.',
   },
   {
-    tag: 'Live example · This page',
-    title: 'This portfolio landing page',
-    text: 'The site you are reading right now is itself a working example: bespoke design, an interactive cost estimator, FAQ schema, and a legal suite — built as a static site that loads fast everywhere.',
+    name: 'Ringneck Pheasant',
+    points: '150 pts',
+    speed: 'Quick',
+    color: '#b45a2a',
+    head: '#17665a',
+    text: 'Rust-red with a long streaming tail and a burstier flap. The tail makes it look bigger than its hitbox is — aim at the body, not the feathers behind it. A pheasant on a ×1.5 streak is worth more than two cold mallards.',
   },
   {
-    tag: 'What I build next · For you',
-    title: 'Your business, presented properly',
-    text: 'Café menus with opening hours and directions, coach pages with programmes and prices, startup landing pages people actually enquire from. Bring the business; I bring the website it deserves.',
+    name: 'Songbird',
+    points: '200 pts',
+    speed: 'Fastest',
+    color: '#3f8fd2',
+    head: '#3f8fd2',
+    text: 'Small, sky-blue and in a hurry. Songbirds cross the marsh roughly one-and-a-half times quicker than mallards and present the smallest target in the game, which is exactly why they pay double. Zoom scope on, aim well ahead, breathe out, tap.',
+  },
+  {
+    name: 'Golden Rail',
+    points: '500 pts',
+    speed: 'Graceful',
+    color: '#e8a812',
+    head: '#f5c542',
+    text: 'The legend of the dawn marsh: a glowing golden bird that shows up about once in twenty spawns. It flies no faster than a mallard but breaks hearts when it escapes untouched. Five hundred points before multipliers — do not rush the shot and throw the streak away.',
   },
 ];
 
 const steps = [
-  { n: '01', title: 'Say hello', days: 'Day 1', text: 'Email me a few lines about your business and what the website must do. I reply within 24 hours with honest first thoughts, a price range, and times for a short call.' },
-  { n: '02', title: 'Agree the plan', days: 'Days 1–2', text: 'You approve a written quote: exact pages, features, price and timeline. I show you a design direction before building anything real, so there are no expensive surprises.' },
-  { n: '03', title: 'Design & build', days: 'Days 3–12', text: 'I design and build your site, sending you a private preview link to look at on your phone. You request tweaks; I fix and refine until it feels like yours.' },
-  { n: '04', title: 'Launch & care', days: 'Launch day +', text: 'We connect your domain, check every button and form together, and launch. I hand over your files and access, with 30 days of small-fix cover included.' },
+  {
+    n: '01',
+    title: 'Pick your patrol',
+    text: 'Dawn Rookie gives you 90 seconds, big slow birds and a gentle pace while you learn to lead a target. Dawn Patrol is the classic 60-second hunt. Sky Ace doubles every score but shrinks the birds, speeds them up and shortens the round to 45 seconds — pick it when your streak discipline is ready.',
+  },
+  {
+    n: '02',
+    title: 'Aim ahead of the bird',
+    text: 'Birds never stop moving, so clicking on the bird itself shoots where it used to be. Aim a wingspan or more ahead of its flight direction — further for songbirds and on Sky Ace — and let it fly into your shot. That small habit, leading the target, is the whole skill of the game and the difference between 40% and 80% accuracy.',
+  },
+  {
+    n: '03',
+    title: 'Mind shells and streaks',
+    text: 'You carry six shells. Every hit builds your streak: three in a row pays ×1.5, five pays ×2, and a single miss resets it to zero. Reload during a lull instead of discovering an empty click mid-flock, let the far bird go rather than spraying late shots, and finish rounds with accuracy you are proud of, not just a pile of attempts.',
+  },
+];
+
+const tips = [
+  ['Lead, don’t chase', 'Follow a bird with your crosshair and you will always be behind it. Park the crosshair ahead on its flight line and tap as it crosses — like a real wing shot, the bird does the travelling.'],
+  ['Reload in the lull', 'Empty-clip panic is the number one streak killer. When only one slow bird is crossing, spend that moment reloading; a full clip is worth more than one rushed 20% shot.'],
+  ['Protect the multiplier', 'At ×2, one patient mallard (200 pts) beats three panicked shots at a songbird. Let hopeless targets escape — an escape costs nothing but pride, a miss costs your whole streak.'],
+  ['Zoom is a skill, not a crutch', 'The scope narrows your view but makes distant songbirds and Sky Ace birds hittable on a phone. Toggle it before the flock arrives, not while one is already crossing your nose.'],
+];
+
+const controls = [
+  ['Aim', 'Move the mouse (crosshair follows)', 'Drag… no — just tap where the bird will be'],
+  ['Shoot', 'Left click', 'Tap the bird’s flight path'],
+  ['Reload', 'R key, or the Reload button', 'Reload button under the marsh'],
+  ['Pause / resume', 'P key, or the Pause button', 'Pause button under the marsh'],
+  ['Zoom scope', 'Zoom scope button', 'Zoom scope button (great on small screens)'],
+  ['Sound', 'Sound button toggles the synth shots', 'Same button — your choice is remembered'],
 ];
 
 const schema = [
   {
     '@type': 'WebSite',
     '@id': `${site}/#website`,
-    name: 'Ayan — Freelance Developer',
+    name: 'Sky Hunter 3D',
     url: `${site}/`,
     inLanguage: 'en',
     publisher: { '@id': `${site}/#organization` },
   },
   {
-    '@type': 'ProfessionalService',
-    '@id': `${site}/#service`,
-    name: 'Ayan — Freelance Developer',
+    '@type': 'WebApplication',
+    '@id': `${site}/#game`,
+    name: 'Sky Hunter 3D — Bird Hunting Game',
     url: `${site}/`,
-    email,
-    founder: { '@id': `${site}/#ayan` },
-    priceRange: '₹9,999+',
-    areaServed: 'Worldwide (remote)',
-    makesOffer: services.map((s) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, description: s.blurb },
-    })),
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any (web browser)',
+    browserRequirements: 'Requires WebGL',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@id': `${site}/#ayan` },
+    publisher: { '@id': `${site}/#organization` },
+    description: 'A free 3D bird hunting game built with Three.js. Hunt mallards, pheasants, songbirds and the rare golden rail over a sunrise marsh in timed rounds.',
+  },
+  {
+    '@type': 'VideoGame',
+    '@id': `${site}/#videogame`,
+    name: 'Sky Hunter 3D',
+    url: `${site}/`,
+    genre: ['Shooting', 'Casual', 'Sports'],
+    gamePlatform: 'Web browser',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+    author: { '@id': `${site}/#ayan` },
+    description: 'Timed 3D bird hunting rounds at dawn: lead your shots, manage six shells, build streak multipliers and chase the golden rail.',
   },
   {
     '@type': 'FAQPage',
@@ -118,174 +149,110 @@ const schema = [
 ---
 
 <BaseLayout
-  title="Ayan — Freelance Developer | Websites that get you customers"
-  description="Freelance web developer for founders and small businesses. Landing pages from ₹9,999, live in 5–7 days. Direct with Ayan — no agency layers. Email ayan.careers.123@gmail.com."
+  title="Sky Hunter 3D — Free Bird Hunting Game Online (Three.js, No Download)"
+  description="Play a free 3D bird hunting game in your browser. Sunrise marsh, mallards, pheasants and a rare golden bird — lead your shots, mind your shells. No download, no sign-up. Built with Three.js by Ayan."
   schema={schema}
 >
-  <!-- HERO -->
-  <section class="mx-auto max-w-6xl px-3 pt-4 sm:px-6 sm:pt-6">
-    <div class="hero-lines rounded-[28px] bg-(--color-deep) px-5 py-10 text-(--color-ondeep) sm:px-10 sm:py-14">
-      <div class="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
-        <div class="min-w-0">
-          <p class="inline-flex min-h-9 items-center gap-2 rounded-full border border-(--color-ondeep)/25 px-4 text-xs font-extrabold tracking-widest uppercase">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#3ddc97]" aria-hidden="true"></span>
-            Available for new projects
-          </p>
-          <h1 class="mt-5 font-display text-[2.55rem] leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-[4.2rem]">
-            Websites that turn visitors into customers.
-          </h1>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-(--color-mute-deep) sm:text-lg">
-            I’m <strong class="text-(--color-ondeep)">Ayan</strong>, a freelance developer building fast, good-looking landing pages and business
-            websites for founders, cafés, coaches and startups. You talk directly to me — the person who designs and builds your site.
-          </p>
-          <p class="tnum mt-4 font-mono text-sm font-bold text-(--color-ondeep)">
-            Landing pages from ₹9,999 · live in 5–7 days · replies within 24h
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a href="/contact" class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-base font-bold text-white transition hover:bg-(--color-accent)">
-              Start a project
-            </a>
-            <a href="#pricing" class="inline-flex min-h-12 items-center rounded-full border border-(--color-ondeep)/40 px-7 text-base font-bold text-(--color-ondeep) transition hover:bg-(--color-ondeep)/10">
-              Estimate your price ↓
-            </a>
-          </div>
-          <p class="mt-4 text-sm text-(--color-mute-deep)">
-            Prefer email?{' '}
-            <a class="whitespace-nowrap font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
-          </p>
-        </div>
-        <figure class="hard-shadow min-w-0 rotate-[-1.5deg] rounded-3xl bg-(--color-paper) p-3 text-(--color-ink)">
-          <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer, smiling at the camera" width="640" height="640" class="aspect-square w-full rounded-2xl object-cover" loading="eager" />
-          <figcaption class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1">
-            <span>
-              <span class="block font-display text-lg leading-tight font-bold">Ayan</span>
-              <span class="block text-xs font-bold tracking-widest text-(--color-ink-soft) uppercase">Founder &amp; Developer</span>
-            </span>
-            <span class="tnum rounded-full bg-[#e8f6f0] px-3 py-1.5 font-mono text-[11px] font-bold text-(--color-avail)">● replies &lt; 24h</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <!-- proof strip -->
-    <div class="mt-4 grid gap-4 sm:grid-cols-3">
-      <div class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-5">
-        <p class="tnum font-display text-3xl font-bold">16</p>
-        <p class="mt-1 text-sm leading-relaxed text-(--color-ink-soft)"><strong class="text-(--color-ink)">working web tools shipped</strong> in my own live PDF suite — real products, not mock-ups.</p>
-      </div>
-      <div class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-5">
-        <p class="tnum font-display text-3xl font-bold">₹9,999<span class="text-base text-(--color-ink-soft)">+</span></p>
-        <p class="mt-1 text-sm leading-relaxed text-(--color-ink-soft)"><strong class="text-(--color-ink)">honest starting prices</strong>, quoted in writing before you pay anything. No hourly-meter anxiety.</p>
-      </div>
-      <div class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-5">
-        <p class="tnum font-display text-3xl font-bold">1 person</p>
-        <p class="mt-1 text-sm leading-relaxed text-(--color-ink-soft)"><strong class="text-(--color-ink)">you deal directly with the builder</strong> — no account managers, no hand-offs, no telephone game.</p>
+  <section class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-10">
+    <div class="min-w-0">
+      <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Free browser game · Built with Three.js</p>
+      <h1 class="mt-2 max-w-3xl font-display text-[2.5rem] leading-[1.04] font-bold tracking-tight sm:text-6xl">Bird hunting at first light.</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-(--color-ink-soft) sm:text-lg">
+        A dawn marsh, four kinds of birds and six shells in your clip. Sky Hunter 3D is a proper little hunting round that
+        lives in this tab — lead your shots ahead of the flock, protect your streak, and try to catch the golden rail before it crosses the sun.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2" aria-label="Game facts">
+        {['No download', 'No sign-up', 'Touch or mouse', 'Best score stays on your device'].map((chip) => (
+          <span class="tnum inline-flex min-h-9 items-center rounded-full border border-(--color-line) bg-(--color-sheet) px-3.5 font-mono text-xs font-bold text-(--color-ink)">{chip}</span>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Services</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">What I can build for you</h2>
-    <p class="mt-3 max-w-2xl leading-relaxed text-(--color-ink-soft)">
-      Three clear offerings, each with a starting price and a realistic timeline. If your idea does not quite fit, email me — the honest answer might be a smaller, cheaper version that still does the job.
+  <section id="play" class="mx-auto max-w-6xl scroll-mt-24 px-3 pt-6 sm:px-6 sm:pt-8" aria-label="Play Sky Hunter 3D">
+    <ErrorBoundary>
+      <BirdHuntGame client:load />
+    </ErrorBoundary>
+  </section>
+
+  <section id="guide" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
+    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">How to play</p>
+    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">Three habits that turn clicking into hunting</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed text-(--color-ink-soft)">
+      Sky Hunter 3D is deliberately simple to start — pick a patrol, press Play, tap the birds — but it rewards the same discipline
+      as real wing shooting: anticipation over reaction, patience over spray. Rounds run 45 to 90 seconds, your clip holds six shells,
+      and consecutive hits without a miss raise a score multiplier up to ×2 (before the Sky Ace double-points bonus). Everything you
+      need is on the marsh: the timer up top, your shells at bottom-left, accuracy at top-right, and a floating score popup every time
+      a bird tumbles. The three habits below are the whole curriculum.
     </p>
     <div class="mt-8 grid gap-4 md:grid-cols-3">
-      {services.map((s) => (
-        <article class="flex min-w-0 flex-col rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6 transition hover:-translate-y-1">
-          <h3 class="font-display text-xl font-bold">{s.title}</h3>
-          <p class="tnum mt-2 font-mono text-sm font-bold text-(--color-accent-text)">{s.price} · {s.time}</p>
-          <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft)">{s.blurb}</p>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed">
-            {s.points.map((p) => (
-              <li class="flex gap-2.5"><span class="mt-0.5 font-bold text-(--color-avail)" aria-hidden="true">✓</span><span>{p}</span></li>
-            ))}
-          </ul>
-          <a href="#pricing" class="mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-extrabold text-(--color-accent-text) hover:underline">Estimate this project ↓</a>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section id="work" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Studio work</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">Proof you can open and click</h2>
-    <p class="mt-3 max-w-2xl leading-relaxed text-(--color-ink-soft)">
-      I am starting freelancing, so I will not show you invented client logos. Instead, here are live things I actually designed and built — use them to judge my work the way you would judge anyone’s: by trying it.
-    </p>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
-      {work.map((w) => (
-        <article class="min-w-0 rounded-3xl bg-(--color-ink) p-6 text-(--color-ondeep)">
-          <p class="font-mono text-[11px] font-bold tracking-widest text-[#f0a35e] uppercase">{w.tag}</p>
-          <h3 class="mt-2 font-display text-xl leading-snug font-bold">{w.title}</h3>
-          <p class="mt-3 text-sm leading-relaxed text-(--color-mute-deep)">{w.text}</p>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Process</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">From first email to live site, in four steps</h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((s) => (
         <article class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6">
-          <p class="tnum font-mono text-sm font-bold text-(--color-accent-text)">{s.n} · {s.days}</p>
-          <h3 class="mt-2 font-display text-lg font-bold">{s.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-(--color-ink-soft)">{s.text}</p>
+          <p class="tnum font-mono text-sm font-bold text-(--color-accent-text)">{s.n}</p>
+          <h3 class="mt-2 font-display text-xl font-bold">{s.title}</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-(--color-ink-soft)">{s.text}</p>
         </article>
       ))}
     </div>
   </section>
 
-  <!-- PRICING / ESTIMATOR -->
-  <section id="pricing" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Pricing</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">An honest price, before you commit to anything</h2>
-    <p class="mt-3 max-w-2xl leading-relaxed text-(--color-ink-soft)">
-      Agencies charge for layers of people. With me there is one person, so your money goes into the website itself. Try the estimator — it builds a ready-to-send enquiry, and nothing leaves your device until you press send in your own email app.
+  <section id="birds" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
+    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Birds &amp; scores</p>
+    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">Four species on the dawn flight path</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed text-(--color-ink-soft)">
+      Every bird that crosses the marsh is procedurally built in Three.js — body, head, beak, flapping wings and tail — and each
+      species flies differently. Base points below are before your streak multiplier (×1.5 at three straight hits, ×2 at five) and
+      before the Sky Ace ×2 round bonus, so a golden rail on a hot streak on Sky Ace is worth a genuinely silly 2,000 points.
+      Escaped birds cost you nothing except pride; misses cost your streak. That asymmetry is the game.
     </p>
-    <div class="mt-8">
-      <ErrorBoundary>
-        <Estimator client:load />
-      </ErrorBoundary>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {birds.map((b) => (
+        <article class="flex min-w-0 flex-col rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6">
+          <span class="relative flex h-12 w-12 items-center justify-center" aria-hidden="true">
+            <span class="absolute inset-0 rounded-full border-[3px]" style={`border-color:${b.color}`}></span>
+            <span class="h-3 w-3 rounded-full" style={`background-color:${b.head}`}></span>
+          </span>
+          <h3 class="mt-3 font-display text-lg leading-snug font-bold">{b.name}</h3>
+          <p class="tnum mt-1.5 font-mono text-sm font-bold text-(--color-accent-text)">{b.points} · {b.speed}</p>
+          <p class="mt-2.5 text-sm leading-relaxed text-(--color-ink-soft)">{b.text}</p>
+        </article>
+      ))}
     </div>
-  </section>
 
-  <!-- WHY -->
-  <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
-    <div class="grid gap-8 rounded-[28px] border border-(--color-line) bg-(--color-sheet) p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
-      <div class="min-w-0">
-        <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Starting out, on purpose</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight">Why hire someone who is just starting?</h2>
-        <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-          Because “just starting” means you get the founder, not a sales rep — faster replies, lower overhead passed on as a fairer price, and a developer who treats your project as the portfolio piece it is. You still get a written quote, stage approvals, and work you can preview on your phone before launch.
+    <div class="mt-10 grid gap-4 lg:grid-cols-2">
+      <div class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6 sm:p-7">
+        <h3 class="font-display text-xl font-bold">Controls — mouse, touch and keyboard</h3>
+        <ul class="mt-4 divide-y divide-(--color-line)">
+          {controls.map((c) => (
+            <li class="grid gap-1 py-3 text-sm sm:grid-cols-[0.8fr_1.2fr_1.2fr] sm:gap-3">
+              <strong class="font-bold">{c[0]}</strong>
+              <span class="text-(--color-ink-soft)">{c[1]}</span>
+              <span class="text-(--color-ink-soft)">{c[2]}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft)">
+          Everything a keyboard can do, a button under the marsh can also do — the game is fully playable with taps alone. Your
+          difficulty, sound and zoom choices are remembered on this device for next time.
         </p>
-        <a href="/about" class="mt-4 inline-flex min-h-11 items-center text-sm font-extrabold text-(--color-accent-text) hover:underline">Read my full story on the About page →</a>
       </div>
-      <ul class="grid gap-3 sm:grid-cols-2">
-        {[
-          ['Direct access', 'Email me and I answer — usually the same day. No ticket queues or “your account manager will revert”.'],
-          ['Preview before launch', 'You see and tap through a private preview link on your own phone before anything goes live.'],
-          ['No lock-in, ever', 'Your domain and files are yours. I hand everything over in writing at launch.'],
-          ['Priced for small budgets', 'Agency-quality craft at freelance-starting prices, because my overhead is a laptop and discipline.'],
-        ].map(([t, d]) => (
-          <li class="min-w-0 rounded-2xl bg-(--color-paper) p-5">
-            <h3 class="font-display text-base font-bold">{t}</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-(--color-ink-soft)">{d}</p>
-          </li>
-        ))}
-      </ul>
+      <div class="min-w-0 rounded-3xl bg-(--color-deep) p-6 text-(--color-ondeep) sm:p-7">
+        <h3 class="font-display text-xl font-bold">Field tips from the hide</h3>
+        <ul class="mt-4 space-y-4">
+          {tips.map(([t, d]) => (
+            <li class="min-w-0">
+              <h4 class="font-display text-base font-bold">{t}</h4>
+              <p class="mt-1 text-sm leading-relaxed text-(--color-mute-deep)">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section id="faq" class="mx-auto max-w-4xl scroll-mt-24 px-4 pt-20 sm:px-6">
     <p class="text-center text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Questions</p>
-    <h2 class="mt-2 text-center font-display text-3xl font-bold tracking-tight sm:text-4xl">Asked before every first project</h2>
+    <h2 class="mt-2 text-center font-display text-3xl font-bold tracking-tight sm:text-4xl">Before your first dawn patrol</h2>
     <div class="mt-8 space-y-3">
       {faqs.map((f) => (
         <details class="group rounded-3xl border border-(--color-line) bg-(--color-sheet) px-6 open:pb-5">
@@ -299,21 +266,42 @@ const schema = [
     </div>
   </section>
 
-  <!-- CLOSING CTA -->
   <section class="mx-auto max-w-6xl px-3 pt-20 sm:px-6">
-    <div class="hero-lines rounded-[28px] bg-(--color-deep) px-5 py-12 text-center text-(--color-ondeep) sm:px-10">
-      <h2 class="mx-auto max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">Tell me about your project. Let’s make it real.</h2>
+    <div class="stage-shadow grid items-center gap-8 rounded-[28px] border-2 border-(--color-deep) bg-(--color-sheet) p-6 sm:p-10 md:grid-cols-[240px_1fr]">
+      <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer of Sky Hunter 3D" width="480" height="480" class="aspect-square w-44 rounded-3xl object-cover sm:w-56 md:w-full" loading="eager" />
+      <div class="min-w-0">
+        <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Built by a person, not a portal</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight">Ayan built this marsh — code, birds and all.</h2>
+        <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
+          Sky Hunter 3D is a working Three.js game made by <strong class="text-(--color-ink)">Ayan, Founder &amp; Developer</strong>:
+          the gradient sunrise dome, the pond and reed beds, four procedurally-animated bird species, raycast wing shots, feather
+          bursts, synthesized gunfire and a local-storage best-score system — all running in your browser tab with no server keeping
+          score for you. If a bird ever flies through a tree or the golden rail feels shy, that is exactly the kind of thing Ayan
+          wants to hear about.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="/about" class="inline-flex min-h-11 items-center rounded-full bg-(--color-deep) px-6 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-accent-deep)">Meet Ayan →</a>
+          <CopyEmail client:load label="Copy Ayan’s email" />
+        </div>
+        <p class="mt-3 text-sm text-(--color-ink-soft)">
+          Prefer typing? <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-[28px] bg-(--color-deep) px-5 py-12 text-center text-(--color-ondeep) sm:px-10">
+      <h2 class="mx-auto max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">One more dawn is waiting. Beat your best.</h2>
       <p class="mx-auto mt-4 max-w-xl leading-relaxed text-(--color-mute-deep)">
-        Two or three lines is plenty to start: what your business does, who it is for, and when you would like the site live. I reply within 24 hours with honest next steps and a price range — no pressure, no obligation.
+        Tell a friend your score, then go and ruin it. Sky Hunter 3D is free, instant and saved nowhere but your own device —
+        the only thing left to protect is that streak.
       </p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href={`mailto:${email}?subject=${encodeURIComponent('New project enquiry — let’s talk')}`} class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-base font-bold text-white transition hover:bg-(--color-accent)">
-          Email Ayan now
-        </a>
+        <a href="#play" class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-base font-bold text-white transition hover:bg-(--color-accent-dark)">Play Sky Hunter 3D</a>
         <CopyEmail client:load dark label="Copy my email address" />
       </div>
       <p class="mt-4 text-sm text-(--color-mute-deep)">
-        Or write directly: <a class="whitespace-nowrap font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
+        Feedback welcome:{' '}
+        <a class="whitespace-nowrap font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
       </p>
     </div>
   </section>

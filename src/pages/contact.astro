@@ -3,23 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyEmail from '../components/preact/CopyEmail';
 const email = 'ayan.careers.123@gmail.com';
 const starters = [
-  'A landing page for my coaching programme — I need enquiries by next month.',
-  'A website for my café: menu, opening hours, location and a booking enquiry.',
-  'Pages for my services with prices, so customers stop asking the same questions.',
-  'A simple web tool / calculator my customers can use on their phones.',
+  'Bug report: on my phone the marsh never loads — Chrome on Android, Dawn Patrol.',
+  'The golden rail escaped with 2 seconds left and I am still thinking about it. 500 points, right?',
+  'Feature idea: a longest-streak trophy saved next to my best score.',
+  'Can I use this game in my classroom / youth club? What should I know?',
 ];
 ---
 
 <BaseLayout
-  title="Contact Ayan — Start a Project | Freelance Developer"
-  description="Contact Ayan directly at ayan.careers.123@gmail.com to start a website project. Replies within 24 hours with an honest price range and next steps. No forms, no obligation."
+  title="Contact Ayan — Game Feedback & Bug Reports | Sky Hunter 3D"
+  description="Contact Ayan directly at ayan.careers.123@gmail.com with Sky Hunter 3D feedback, bug reports or questions. Replies within 24 hours. No forms, no accounts, no obligation."
 >
   <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
     <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Contact</p>
-    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Let’s talk about your website.</h1>
+    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Talk to the person who built the marsh.</h1>
     <p class="mt-4 text-lg leading-relaxed text-(--color-ink-soft)">
-      The fastest way to reach me is email. There is no contact form to get lost, no sales team, and no obligation — just tell me
-      what you are building and I will reply with honest next steps and a realistic price range.
+      Sky Hunter 3D has no support portal, no ticket queue and no community-manager copy-paste — it has an email address and the
+      developer reads it. Feedback, bug reports, scoring arguments and classroom questions all land in the same place: my inbox.
     </p>
 
     <div class="mt-8 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6 sm:p-8">
@@ -28,23 +28,24 @@ const starters = [
         <a class="whitespace-nowrap font-display font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>
       </p>
       <div class="mt-5 flex flex-wrap gap-3">
-        <a href={`mailto:${email}?subject=${encodeURIComponent('New project enquiry — let’s talk')}`} class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-sm font-bold text-white transition hover:bg-(--color-ink)">
+        <a href={`mailto:${email}?subject=${encodeURIComponent('Sky Hunter 3D — feedback')}`} class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-sm font-bold text-white transition hover:bg-(--color-accent-dark)">
           Write an email to Ayan
         </a>
         <CopyEmail client:load label="Copy email address" />
       </div>
       <p class="mt-4 text-sm leading-relaxed text-(--color-ink-soft)">
-        I reply personally — usually within 24 hours, and always within two working days. If I am in the middle of a build, you
-        will still get a short reply acknowledging your email and telling you exactly when to expect a fuller answer.
+        I reply personally — usually within 24 hours, and always within two working days. If I am mid-build on something else you
+        may first get a short acknowledgement with a when, rather than silence. There is no newsletter and no marketing follow-up;
+        your message is used to answer your message.
       </p>
     </div>
 
-    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">What to include in your first email</h2>
+    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">What helps in a bug report</h2>
     <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-      Two or three lines is plenty to start. If you can, mention: what your business does, who the website is for, what visitors
-      should do on it (enquire, book, buy, call), and any deadline you are working towards. Links to websites you like — mine or
-      anyone else’s — are genuinely helpful. If you have used the estimator on the home page, mention the range it suggested and I
-      will confirm or adjust it in my reply.
+      Two or three lines is plenty. If something broke, the four details that save a round of "please try reproducing…" are: your
+      device (phone model or laptop), your browser and its version if you know it, the difficulty you were playing, and what you
+      expected to happen versus what happened. Screenshots are gold — especially if a bird clipped a tree or the marsh failed to
+      load. For pure feedback ("songbirds are impossible on Sky Ace"), just say that; balance complaints are how rounds get tuned.
     </p>
     <ul class="mt-5 space-y-3">
       {starters.map((s) => (
@@ -56,17 +57,22 @@ const starters = [
 
     <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">What happens after you email</h2>
     <ol class="mt-4 space-y-3 leading-relaxed text-(--color-ink-soft)">
-      <li><strong class="text-(--color-ink)">Within 24 hours:</strong> a personal reply with first thoughts, a price range, and times for a short call if needed.</li>
-      <li><strong class="text-(--color-ink)">Before any payment:</strong> a written quote covering exactly what is included, the price, and the timeline.</li>
-      <li><strong class="text-(--color-ink)">During the build:</strong> a private preview link so you can check the site on your phone and request tweaks.</li>
-      <li><strong class="text-(--color-ink)">At launch:</strong> we connect your domain, test every button together, and I hand over your files and access in writing.</li>
+      <li><strong class="text-(--color-ink)">Within 24 hours:</strong> a personal reply — a fix, a workaround, honest balance notes, or a clear "that needs a bigger change, here is my plan".</li>
+      <li><strong class="text-(--color-ink)">If it is a real bug:</strong> I reproduce it, fix the cause (not just the symptom), and tell you when the updated game is live.</li>
+      <li><strong class="text-(--color-ink)">If it is an idea:</strong> your suggestion joins the hunt-improvements list; popular, cheap, delightful ideas jump the queue.</li>
+      <li><strong class="text-(--color-ink)">Your data:</strong> your email is only used to reply to you. Nothing is added to a mailing list, ever.</li>
     </ol>
 
+    <p class="mt-6 leading-relaxed text-(--color-ink-soft)">
+      One honest boundary: I cannot recover best scores deleted from a browser, merge scores between devices, or publish leaderboards,
+      because the game deliberately stores scores only on your device and there is no account to attach them to. That is a privacy
+      feature wearing a limitation's clothes — the Privacy page explains it fully.
+    </p>
+
     <div class="mt-12 rounded-[28px] bg-(--color-deep) px-6 py-10 text-center text-(--color-ondeep)">
-      <h2 class="font-display text-2xl font-bold sm:text-3xl">Not sure what you need yet?</h2>
+      <h2 class="font-display text-2xl font-bold sm:text-3xl">Rather be playing than writing?</h2>
       <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-(--color-mute-deep)">
-        That is completely fine — most first emails are half-formed ideas. Ask anyway; a short honest conversation costs nothing and
-        often saves you building the wrong thing.
+        Completely fair. The marsh is one tap away — but your feedback is how the next dawn gets better.
       </p>
       <p class="mt-5">
         <a class="whitespace-nowrap font-display text-lg font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
