@@ -8,6 +8,9 @@ export interface StoredSettings {
   format?: string;
   quality?: number;
   splitMode?: string;
+  pageSize?: string;
+  margin?: number;
+  mdMode?: string;
 }
 
 export function loadSettings(): StoredSettings {

@@ -2,16 +2,19 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ErrorBoundary from '../preact/ErrorBoundary';
 import PdfTool from '../preact/PdfTool';
+import ToolsPlus from '../preact/ToolsPlus';
+import { getToolMeta, getPlus, isPlus } from '../../data/i18n-plus';
 import { getContent } from '../../data/i18n';
 import { TOOLS, toolPath, homePath, type Locale, type ToolId } from '../../data/tools-registry';
 
 interface Props { locale: Locale; toolId: ToolId }
 const { locale, toolId } = Astro.props;
 const c = getContent(locale);
-const tool = c.toolsNav[toolId];
+const tool = getToolMeta(locale, toolId);
+const plusTool = isPlus(toolId);
 const site = 'https://pdfnest.pages.dev';
 const url = `${site}${toolPath(locale, toolId)}`;
-const faqs = c.toolFaqs[toolId];
+const faqs = tool.faqs;
 const schema = [
   {
     '@type': 'WebApplication',
@@ -51,7 +54,7 @@ const related = TOOLS.filter((t) => t.id !== toolId);
     <p class="mt-3 max-w-2xl text-lg text-[#5C5347]">{tool.desc}</p>
     <div class="mt-7" id="workspace">
       <ErrorBoundary client:load>
-        <PdfTool client:load toolId={toolId} ui={c.ui} />
+        {plusTool ? <ToolsPlus client:load toolId={toolId} ui={c.ui} plus={getPlus(locale).ui} /> : <PdfTool client:load toolId={toolId} ui={c.ui} />}
       </ErrorBoundary>
     </div>
   </section>
@@ -60,7 +63,7 @@ const related = TOOLS.filter((t) => t.id !== toolId);
     <div class="grid gap-10 lg:grid-cols-2">
       <div class="min-w-0">
         <h2 class="font-display text-3xl font-bold">{tool.name}</h2>
-        {c.toolGuides[toolId].map((p) => <p class="mt-4 leading-relaxed text-[#3E372D]">{p}</p>)}
+        {tool.guides.map((p) => <p class="mt-4 leading-relaxed text-[#3E372D]">{p}</p>)}
         <p class="mt-4 leading-relaxed text-[#3E372D]">{c.privacyStrip[0]}</p>
       </div>
       <div class="min-w-0">
@@ -95,8 +98,8 @@ const related = TOOLS.filter((t) => t.id !== toolId);
       {related.map((t) => (
         <a href={toolPath(locale, t.id)} class="flex min-h-11 flex-col rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5 transition hover:-translate-y-0.5 hover:border-[#9A3412]/50">
           <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#9A3412]/10 font-display text-lg text-[#9A3412]" aria-hidden="true">{t.glyph}</span>
-          <span class="mt-3 font-display text-lg font-bold">{c.toolsNav[t.id].name}</span>
-          <span class="mt-1 text-sm text-[#5C5347]">{c.toolsNav[t.id].desc}</span>
+          <span class="mt-3 font-display text-lg font-bold">{getToolMeta(locale, t.id).name}</span>
+          <span class="mt-1 text-sm text-[#5C5347]">{getToolMeta(locale, t.id).desc}</span>
         </a>
       ))}
     </div>

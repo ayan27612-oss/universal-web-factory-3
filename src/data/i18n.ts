@@ -1,4 +1,6 @@
-import type { Locale, ToolId } from './tools-registry';
+import type { Locale } from './tools-registry';
+
+export type CoreToolId = 'merge' | 'split' | 'compress' | 'images';
 
 export interface Faq { q: string; a: string }
 
@@ -60,15 +62,15 @@ export interface LocaleContent {
   heroH1: string;
   heroSub: string;
   ui: UIDict;
-  toolsNav: Record<ToolId, { name: string; desc: string }>;
+  toolsNav: Record<CoreToolId, { name: string; desc: string }>;
   homeIntro: string[];
   howTitle: string;
   howSteps: { t: string; d: string }[];
   privacyStripTitle: string;
   privacyStrip: string[];
   guideTitle: string;
-  toolGuides: Record<ToolId, string[]>;
-  toolFaqs: Record<ToolId, Faq[]>;
+  toolGuides: Record<CoreToolId, string[]>;
+  toolFaqs: Record<CoreToolId, Faq[]>;
   faqsTitle: string;
   faqs: Faq[];
   relatedTitle: string;

@@ -232,6 +232,78 @@
     {
       "route": "/pt/terms",
       "title": "terms (pt)"
+    },
+    {
+      "route": "/images-to-pdf",
+      "title": "Images to PDF (en)"
+    },
+    {
+      "route": "/extract-text-from-pdf",
+      "title": "Extract Text from PDF (en)"
+    },
+    {
+      "route": "/markdown-to-pdf",
+      "title": "Markdown & Text to PDF (en)"
+    },
+    {
+      "route": "/hi/images-to-pdf",
+      "title": "Images to PDF (hi)"
+    },
+    {
+      "route": "/hi/extract-text-from-pdf",
+      "title": "Extract Text from PDF (hi)"
+    },
+    {
+      "route": "/hi/markdown-to-pdf",
+      "title": "Markdown & Text to PDF (hi)"
+    },
+    {
+      "route": "/es/imagenes-a-pdf",
+      "title": "Images to PDF (es)"
+    },
+    {
+      "route": "/es/extraer-texto-pdf",
+      "title": "Extract Text from PDF (es)"
+    },
+    {
+      "route": "/es/markdown-a-pdf",
+      "title": "Markdown & Text to PDF (es)"
+    },
+    {
+      "route": "/de/bilder-in-pdf",
+      "title": "Images to PDF (de)"
+    },
+    {
+      "route": "/de/text-aus-pdf",
+      "title": "Extract Text from PDF (de)"
+    },
+    {
+      "route": "/de/markdown-in-pdf",
+      "title": "Markdown & Text to PDF (de)"
+    },
+    {
+      "route": "/fr/images-en-pdf",
+      "title": "Images to PDF (fr)"
+    },
+    {
+      "route": "/fr/extraire-texte-pdf",
+      "title": "Extract Text from PDF (fr)"
+    },
+    {
+      "route": "/fr/markdown-en-pdf",
+      "title": "Markdown & Text to PDF (fr)"
+    },
+    {
+      "route": "/pt/imagens-para-pdf",
+      "title": "Images to PDF (pt)"
+    },
+    {
+      "route": "/pt/extrair-texto-pdf",
+      "title": "Extract Text from PDF (pt)"
+    },
+    {
+      "route": "/pt/markdown-para-pdf",
+      "title": "Markdown & Text to PDF (pt)"
     }
   ],
   "tools": [
@@ -254,6 +326,21 @@
       "route": "/pdf-to-images",
       "slug": "pdf-to-images",
       "name": "PDF to Images"
+    },
+    {
+      "route": "/images-to-pdf",
+      "slug": "images-to-pdf",
+      "name": "Images to PDF"
+    },
+    {
+      "route": "/extract-text-from-pdf",
+      "slug": "extract-text-from-pdf",
+      "name": "Extract Text from PDF"
+    },
+    {
+      "route": "/markdown-to-pdf",
+      "slug": "markdown-to-pdf",
+      "name": "Markdown & Text to PDF"
     }
   ]
 }

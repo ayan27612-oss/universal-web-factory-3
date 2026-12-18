@@ -97,3 +97,133 @@ export function fileStem(name: string): string {
   const stem = base.replace(/\.pdf$/i, '').replace(/[^\w\- ]+/g, '').trim();
   return stem || 'document';
 }
+
+// ---------- Images -> PDF helpers ----------
+
+export type PageSizeMode = 'a4' | 'letter' | 'fit';
+
+export const PAGE_SIZES: Record<'a4' | 'letter', { w: number; h: number }> = {
+  a4: { w: 595.28, h: 841.89 },
+  letter: { w: 612, h: 792 },
+};
+
+export const MARGIN_OPTIONS = [0, 24, 48] as const;
+
+export function clampMargin(m: number): number {
+  if (!Number.isFinite(m)) return 0;
+  const allowed = MARGIN_OPTIONS as readonly number[];
+  return allowed.includes(m) ? m : 0;
+}
+
+/** Page dimensions (pt) for one image. Fixed sizes auto-swap to landscape for wide images. */
+export function pageSizeFor(mode: PageSizeMode, imgW: number, imgH: number): { w: number; h: number } {
+  const w = Number.isFinite(imgW) && imgW > 0 ? imgW : 612;
+  const h = Number.isFinite(imgH) && imgH > 0 ? imgH : 792;
+  if (mode === 'fit') return { w: Math.min(w, 1440), h: Math.min(h, 1440) };
+  const base = PAGE_SIZES[mode === 'letter' ? 'letter' : 'a4'];
+  return w > h ? { w: base.h, h: base.w } : { w: base.w, h: base.h };
+}
+
+export interface FitRect { x: number; y: number; width: number; height: number }
+
+/** Fit an image inside a page minus margins, preserving aspect ratio, centered. */
+export function fitRect(pageW: number, pageH: number, imgW: number, imgH: number, margin: number): FitRect {
+  const m = Math.max(0, Math.min(margin, Math.min(pageW, pageH) / 2 - 1));
+  const availW = Math.max(1, pageW - m * 2);
+  const availH = Math.max(1, pageH - m * 2);
+  const iw = Number.isFinite(imgW) && imgW > 0 ? imgW : availW;
+  const ih = Number.isFinite(imgH) && imgH > 0 ? imgH : availH;
+  const scale = Math.min(availW / iw, availH / ih);
+  const width = iw * scale;
+  const height = ih * scale;
+  return { x: (pageW - width) / 2, y: (pageH - height) / 2, width, height };
+}
+
+// ---------- Markdown / plain-text parsing (pure) ----------
+
+export interface InlineSeg { text: string; bold: boolean; italic: boolean; code: boolean }
+
+export type MdBlock =
+  | { type: 'heading'; level: 1 | 2 | 3; text: string }
+  | { type: 'paragraph'; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'quote'; text: string }
+  | { type: 'code'; text: string };
+
+/** Split inline markdown (**bold**, *italic*, `code`) into styled segments. */
+export function parseInline(text: string): InlineSeg[] {
+  const segs: InlineSeg[] = [];
+  const re = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) segs.push({ text: text.slice(last, m.index), bold: false, italic: false, code: false });
+    const tok = m[0];
+    if (tok.startsWith('**')) segs.push({ text: tok.slice(2, -2), bold: true, italic: false, code: false });
+    else if (tok.startsWith('*')) segs.push({ text: tok.slice(1, -1), bold: false, italic: true, code: false });
+    else segs.push({ text: tok.slice(1, -1), bold: false, italic: false, code: true });
+    last = m.index + tok.length;
+  }
+  if (last < text.length) segs.push({ text: text.slice(last), bold: false, italic: false, code: false });
+  return segs.length ? segs : [{ text: '', bold: false, italic: false, code: false }];
+}
+
+/** Parse markdown (or plain text when markdown=false) into blocks. */
+export function parseMarkdown(input: string, markdown = true): MdBlock[] {
+  const blocks: MdBlock[] = [];
+  const lines = (input ?? '').replace(/\r\n?/g, '\n').split('\n');
+  let para: string[] = [];
+  let list: string[] = [];
+  let inCode = false;
+  let codeBuf: string[] = [];
+
+  const flushPara = () => { if (para.length) { blocks.push({ type: 'paragraph', text: para.join(' ') }); para = []; } };
+  const flushList = () => { if (list.length) { blocks.push({ type: 'list', items: list }); list = []; } };
+
+  for (const raw of lines) {
+    if (markdown && raw.trim().startsWith('```')) {
+      if (inCode) { blocks.push({ type: 'code', text: codeBuf.join('\n') }); codeBuf = []; inCode = false; }
+      else { flushPara(); flushList(); inCode = true; }
+      continue;
+    }
+    if (inCode) { codeBuf.push(raw); continue; }
+    const trimmed = raw.trim();
+    if (!trimmed) { flushPara(); flushList(); continue; }
+    if (markdown) {
+      const h = trimmed.match(/^(#{1,3})\s+(.*)$/);
+      if (h) { flushPara(); flushList(); blocks.push({ type: 'heading', level: h[1].length as 1 | 2 | 3, text: h[2] }); continue; }
+      const li = trimmed.match(/^[-*•]\s+(.*)$/);
+      if (li) { flushPara(); list.push(li[1]); continue; }
+      const q = trimmed.match(/^>\s?(.*)$/);
+      if (q) { flushPara(); flushList(); blocks.push({ type: 'quote', text: q[1] }); continue; }
+    }
+    flushList();
+    para.push(trimmed);
+  }
+  if (inCode && codeBuf.length) blocks.push({ type: 'code', text: codeBuf.join('\n') });
+  flushPara();
+  flushList();
+  return blocks;
+}
+
+/** Greedy word wrap using a caller-supplied measure function. */
+export function wrapWords(text: string, maxWidth: number, measure: (s: string) => number): string[] {
+  const words = (text ?? '').split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    const trial = cur ? `${cur} ${w}` : w;
+    if (cur && measure(trial) > maxWidth) { lines.push(cur); cur = w; }
+    else cur = trial;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+/** Make text safe for pdf-lib standard fonts (WinAnsi): map common punctuation, strip the rest. */
+export function toWinAnsi(text: string): string {
+  return (text ?? '')
+    .replace(/[‘’‚]/g, "'").replace(/[“”„]/g, '"')
+    .replace(/[–—]/g, '-').replace(/•/g, '-').replace(/…/g, '...')
+    .replace(/[^\x20-\x7E\xA0-\xFF\n\t]/g, '');
+}

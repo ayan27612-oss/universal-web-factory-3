@@ -29,3 +29,9 @@ Date: 2026-12-18 · Project type: tool-website · Languages: en, hi, es, de, fr,
 - CSP in `public/_headers` allows `worker-src 'self' blob:` and `img-src 'self' data: blob:`.
 - All downloads call `URL.revokeObjectURL()`; every tool wrapped in `ErrorBoundary`; preferences persisted via `src/lib/storage.ts` (no file content stored).
 - hreflang (6 locales) + x-default present on sampled localized pages; JSON-LD Organization + Person (Ayan) on every page, WebApplication + FAQPage on tool pages.
+
+## Addendum — 3 tools added (72 pages total)
+- New: Images to PDF, Extract Text from PDF, Markdown & Text to PDF across en/hi/es/de/fr/pt.
+- Gatekeeper: /images-to-pdf 45/45, /extract-text-from-pdf 45/45, /markdown-to-pdf 45/45, /es/imagenes-a-pdf 42/42, /de/text-aus-pdf 42/42, /fr/markdown-en-pdf 42/42, /hi/markdown-to-pdf 42/42, /pt/imagens-para-pdf 42/42, / and /merge-pdf still 45/45.
+- Note: initial de/fr desktop overflow (7 localized names in header nav) fixed by replacing header nav with a single Tools link to the homepage directory; footer still lists all 7 tools.
+- Browser functional tests: JPG+PNG+WebP → 3-page PDF (A4) with reorder; text extraction returned "Alpha page 1" and .txt download; markdown preview + generated PDF verified. Unit tests 12/12.

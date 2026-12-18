@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import LanguageSwitcher from '../components/preact/LanguageSwitcher';
 import { getContent } from '../data/i18n';
+import { getToolMeta } from '../data/i18n-plus';
 import {
   LOCALES, TOOLS, alternates as buildAlternates, homePath, toolPath, trustPath,
   type Locale, type RouteKind,
@@ -93,10 +94,8 @@ const year = 2026;
             <span class="mt-0.5 hidden text-[10px] font-semibold tracking-widest text-[#115E59] uppercase sm:block">{c.ui.brandTag}</span>
           </span>
         </a>
-        <nav class="hidden items-center gap-1 text-sm font-medium lg:flex" aria-label="Primary">
-          {TOOLS.map((t) => (
-            <a href={toolPath(locale, t.id)} class="inline-flex min-h-11 items-center rounded-full px-3 whitespace-nowrap hover:bg-[#FFFDF8]">{c.toolsNav[t.id].name}</a>
-          ))}
+        <nav class="hidden items-center gap-1 text-sm font-medium sm:flex" aria-label="Primary">
+          <a href={`${homePath(locale)}#tools`} class="inline-flex min-h-11 items-center rounded-full px-4 whitespace-nowrap hover:bg-[#FFFDF8]">{c.ui.navTools}</a>
         </nav>
         <div class="flex shrink-0 items-center gap-2">
           <LanguageSwitcher client:load label={c.ui.language} current={currentAltHref} options={langOptions} />
@@ -125,7 +124,7 @@ const year = 2026;
           <p class="text-xs font-semibold tracking-widest text-[#5C5347] uppercase">{c.ui.navTools}</p>
           <ul class="mt-3 space-y-1 text-sm">
             {TOOLS.map((t) => (
-              <li><a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={toolPath(locale, t.id)}>{c.toolsNav[t.id].name}</a></li>
+              <li><a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={toolPath(locale, t.id)}>{getToolMeta(locale, t.id).name}</a></li>
             ))}
           </ul>
         </nav>

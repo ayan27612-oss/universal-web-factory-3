@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ErrorBoundary from '../preact/ErrorBoundary';
 import PdfTool from '../preact/PdfTool';
 import { getContent } from '../../data/i18n';
+import { getToolMeta } from '../../data/i18n-plus';
 import { TOOLS, toolPath, type Locale } from '../../data/tools-registry';
 
 interface Props { locale: Locale }
@@ -30,13 +31,13 @@ const schema = [{
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-label={c.ui.navTools}>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" id="tools" aria-label={c.ui.navTools}>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {TOOLS.map((t) => (
         <a href={toolPath(locale, t.id)} class="group flex min-h-11 flex-col rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5 transition hover:-translate-y-0.5 hover:border-[#9A3412]/50">
           <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#9A3412]/10 font-display text-xl text-[#9A3412]" aria-hidden="true">{t.glyph}</span>
-          <span class="mt-3 font-display text-xl font-bold text-[#211A13]">{c.toolsNav[t.id].name}</span>
-          <span class="mt-1 text-sm text-[#5C5347]">{c.toolsNav[t.id].desc}</span>
+          <span class="mt-3 font-display text-xl font-bold text-[#211A13]">{getToolMeta(locale, t.id).name}</span>
+          <span class="mt-1 text-sm text-[#5C5347]">{getToolMeta(locale, t.id).desc}</span>
           <span class="mt-3 text-sm font-semibold text-[#9A3412]">→</span>
         </a>
       ))}

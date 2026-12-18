@@ -10,6 +10,13 @@ import {
   clampDpi,
   clampQuality,
   fileStem,
+  pageSizeFor,
+  fitRect,
+  clampMargin,
+  parseInline,
+  parseMarkdown,
+  wrapWords,
+  toWinAnsi,
 } from './pdfEngine';
 
 test('formatBytes handles zero, NaN and units', () => {
@@ -58,6 +65,44 @@ test('presets and clamps are safe', () => {
   assert.equal(clampQuality(0), 10);
   assert.equal(clampQuality(500), 100);
   assert.equal(clampQuality(Number.NaN), 85);
+});
+
+test('pageSizeFor handles A4/Letter/Fit and landscape swap', () => {
+  assert.deepEqual(pageSizeFor('a4', 100, 200), { w: 595.28, h: 841.89 });
+  assert.deepEqual(pageSizeFor('a4', 400, 100), { w: 841.89, h: 595.28 });
+  assert.deepEqual(pageSizeFor('letter', 100, 100), { w: 612, h: 792 });
+  assert.deepEqual(pageSizeFor('fit', 800, 600), { w: 800, h: 600 });
+  assert.deepEqual(pageSizeFor('fit', Number.NaN, 0), { w: 612, h: 792 });
+});
+
+test('fitRect centers and respects margins', () => {
+  const r = fitRect(612, 792, 200, 100, 48);
+  assert.equal(r.width, 516);
+  assert.ok(r.x >= 48 && r.y >= 48);
+  assert.equal(clampMargin(24), 24);
+  assert.equal(clampMargin(999), 0);
+  assert.equal(clampMargin(Number.NaN), 0);
+});
+
+test('parseInline splits bold, italic and code', () => {
+  const segs = parseInline('hi **bold** and *it* `x` end');
+  assert.deepEqual(segs.map((s) => s.text), ['hi ', 'bold', ' and ', 'it', ' ', 'x', ' end']);
+  assert.equal(segs[1].bold, true);
+  assert.equal(segs[3].italic, true);
+  assert.equal(segs[5].code, true);
+});
+
+test('parseMarkdown builds blocks and plain mode stays literal', () => {
+  const blocks = parseMarkdown('# Title\n\nHello **world**\n\n- one\n- two\n\n> quote\n\n```\ncode();\n```');
+  assert.deepEqual(blocks.map((b) => b.type), ['heading', 'paragraph', 'list', 'quote', 'code']);
+  const plain = parseMarkdown('# not a heading\n\ntext', false);
+  assert.deepEqual(plain.map((b) => b.type), ['paragraph', 'paragraph']);
+});
+
+test('wrapWords and toWinAnsi are safe', () => {
+  assert.deepEqual(wrapWords('one two three four', 11, (s) => s.length), ['one two', 'three four']);
+  assert.equal(toWinAnsi('“hi” — ok…'), '"hi" - ok...');
+  assert.equal(toWinAnsi('हिन्दी'), '');
 });
 
 test('fileStem sanitizes names', () => {

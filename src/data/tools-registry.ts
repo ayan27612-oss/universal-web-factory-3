@@ -1,5 +1,7 @@
 export type Locale = 'en' | 'hi' | 'es' | 'de' | 'fr' | 'pt';
-export type ToolId = 'merge' | 'split' | 'compress' | 'images';
+export type ToolId =
+  | 'merge' | 'split' | 'compress' | 'images'
+  | 'imagestopdf' | 'extracttext' | 'texttopdf';
 export type TrustPage = 'about' | 'contact' | 'privacy' | 'terms';
 
 export const LOCALES: { code: Locale; label: string; native: string }[] = [
@@ -33,6 +35,21 @@ export const TOOLS: { id: ToolId; slugs: Record<Locale, string>; glyph: string }
     id: 'images',
     glyph: '▣',
     slugs: { en: 'pdf-to-images', hi: 'pdf-to-images', es: 'pdf-a-imagenes', de: 'pdf-in-bilder', fr: 'pdf-en-images', pt: 'pdf-para-imagens' },
+  },
+  {
+    id: 'imagestopdf',
+    glyph: '▦',
+    slugs: { en: 'images-to-pdf', hi: 'images-to-pdf', es: 'imagenes-a-pdf', de: 'bilder-in-pdf', fr: 'images-en-pdf', pt: 'imagens-para-pdf' },
+  },
+  {
+    id: 'extracttext',
+    glyph: '¶',
+    slugs: { en: 'extract-text-from-pdf', hi: 'extract-text-from-pdf', es: 'extraer-texto-pdf', de: 'text-aus-pdf', fr: 'extraire-texte-pdf', pt: 'extrair-texto-pdf' },
+  },
+  {
+    id: 'texttopdf',
+    glyph: '✎',
+    slugs: { en: 'markdown-to-pdf', hi: 'markdown-to-pdf', es: 'markdown-a-pdf', de: 'markdown-in-pdf', fr: 'markdown-en-pdf', pt: 'markdown-para-pdf' },
   },
 ];
 
