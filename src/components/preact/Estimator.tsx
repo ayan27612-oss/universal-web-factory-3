@@ -125,11 +125,11 @@ export default function Estimator() {
         </div>
       </div>
 
-      <div class="mt-8 rounded-2xl bg-(--color-deep) p-5 text-(--color-ondeep) sm:p-6">
+      <div class="mt-8 rounded-2xl bg-(--color-deep) p-5 text-(--color-ink) sm:p-6">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="min-w-0">
             <p class="text-xs font-extrabold tracking-widest text-(--color-mute-deep) uppercase">Estimated starting range</p>
-            <p class="tnum mt-1 font-display text-3xl font-bold sm:text-4xl" aria-live="polite">
+            <p class="tnum mt-1 font-display text-3xl font-bold text-(--color-accent) sm:text-4xl" aria-live="polite">
               {inr(low)} – {inr(high)}
             </p>
             <p class="tnum mt-1 text-sm text-(--color-mute-deep)" aria-live="polite">
@@ -139,14 +139,14 @@ export default function Estimator() {
           </div>
           <a
             href={mailto}
-            class="inline-flex min-h-11 items-center rounded-full bg-(--color-accent-deep) px-6 text-sm font-bold text-white transition hover:bg-(--color-accent)"
+            class="inline-flex min-h-11 items-center rounded-full bg-(--color-accent) px-6 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-ink)"
           >
             Email this enquiry to Ayan
           </a>
         </div>
         <p class="mt-3 text-xs leading-relaxed text-(--color-mute-deep)">
           This opens your own email app with the details already filled in — nothing is sent until you press send. Prefer to write your own words? Email{' '}
-          <span class="whitespace-nowrap font-semibold text-(--color-ondeep)">{EMAIL}</span> and mention the range above.
+          <span class="whitespace-nowrap font-semibold text-(--color-ink)">{EMAIL}</span> and mention the range above.
         </p>
       </div>
     </div>

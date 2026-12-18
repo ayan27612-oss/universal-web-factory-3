@@ -9,78 +9,84 @@ const email = 'ayan.careers.123@gmail.com';
 
 const faqs = [
   {
-    q: 'How much does a website actually cost with you?',
-    a: 'Landing pages start at ₹9,999, business websites at ₹24,999, and interactive web tools at ₹39,999. Those are starting points for a normal, well-scoped project — the estimator above shows a realistic range for your exact choices. Before any payment you get a written quote with the exact price, what is included, and what is not. No surprise invoices later, and a 50% advance / 50% on launch split is standard unless we agree otherwise.',
+    q: 'How much does a website cost?',
+    a: 'Landing pages start at ₹9,999, business websites at ₹24,999, web tools at ₹39,999. Those are starting points for a normal scope — run the estimator above for a realistic range on your exact choices. Before any payment you get a written quote: exact price, exactly what is included, exactly what is not. Standard split is 50% to start, 50% at launch.',
   },
   {
-    q: 'How long will my website take?',
-    a: 'Most landing pages are live within 5–7 days of us starting, business websites within 10–18 days, and web tools within 2–4 weeks depending on features. Timelines depend on how quickly content (photos, text, prices) comes from your side, and I will tell you honestly at the start if your deadline is unrealistic rather than promising and disappointing you.',
+    q: 'How long does it take?',
+    a: 'Landing pages: 5–7 days from start. Business websites: 10–18 days. Web tools: 2–4 weeks depending on features. The honest variable is content — if your text and photos arrive late, launch moves. I will flag an unrealistic deadline in the first email rather than promise it and miss.',
   },
   {
-    q: 'I am not technical. Can you handle everything?',
-    a: 'Yes — that is the point. I handle design, building, hosting setup, the domain connection, and launch. You approve the design before I build the real thing, and I will explain anything in plain language. If you need help writing your page text, that is an add-on in the estimator; if you already have photos and text, send them over and I will shape them for you.',
+    q: 'I’m not technical. Is this going to be painful?',
+    a: 'No. I handle design, build, hosting setup, domain connection and launch. You approve the design direction first, then check a private preview on your phone and request changes in plain words. Need help writing the words on the page? That is an add-on in the estimator. Already have photos and text? Send them over and I will shape them.',
   },
   {
-    q: 'You are just starting freelancing. Why should I trust you?',
-    a: 'Fair question, and I would rather answer it honestly than invent fake clients. This portfolio and a working 16-tool PDF website (We Love PDF) were designed and built by me end-to-end — you can open and use them right now to judge the quality of my work. You also deal directly with me, get a written quote before paying, and approve each stage before we move on. Starting out means lower overhead for you and hungrier, faster work from me.',
+    q: 'You’re just starting freelancing. Why trust you?',
+    a: 'Because you can inspect the work instead of taking my word for it. This page, and a working 16-tool PDF website, were designed and built by me end-to-end — open them, click around, judge the quality yourself. You also get a written quote before paying, stage approvals before moving on, and a direct line to me. Starting out means lower overhead for you and a builder who treats your project as their reputation.',
   },
   {
-    q: 'Do I own my website and domain?',
-    a: 'Yes. Your domain is registered in your name, your website files are yours, and I will hand over access details and a short handover note at launch. There is no lock-in and no monthly fee to me unless you choose ongoing care. If you ever move to another developer, everything you need is yours to take with you.',
+    q: 'Do I own my domain and files?',
+    a: 'Yes — domain in your name, files are yours, access details and a short handover note at launch. No lock-in, no monthly fee to me unless you choose ongoing care. If you ever hand the site to another developer, everything needed travels with you.',
   },
   {
-    q: 'What happens after launch if something breaks or I want changes?',
-    a: 'Every project includes a launch check where we walk through the live site together. Small text or photo tweaks in the first 30 days are covered; after that, I offer simple care arrangements or per-change pricing agreed in advance. You will never be left with a broken site and no way to reach the person who built it — my email is on this page.',
+    q: 'What after launch — fixes and changes?',
+    a: 'We walk through the live site together on launch day. Small text/photo tweaks are covered for the first 30 days. After that, simple care arrangements or per-change pricing, agreed in advance — never a surprise invoice. And if something breaks, the person who built it is one email away: the address is on this page.',
   },
 ];
 
 const services = [
   {
+    n: '01',
     title: 'Landing pages',
     price: 'from ₹9,999',
     time: '5–7 days',
-    blurb: 'One sharp page built around a single offer: a coaching programme, a product launch, a café menu with bookings, a waitlist.',
-    points: ['Offer-first hero with one clear enquiry button', 'Services, prices and FAQ that answer objections', 'Email / WhatsApp enquiry wired up and tested', 'Fast, mobile-perfect, ready to share anywhere'],
+    blurb: 'One page, one job: turn a visitor into an enquiry. For launches, programmes, menus, waitlists — anything with a single clear offer.',
+    points: 'Offer-first hero · one enquiry button · prices + FAQ that pre-answer objections · tested on phones',
   },
   {
+    n: '02',
     title: 'Business websites',
     price: 'from ₹24,999',
     time: '10–18 days',
-    blurb: 'A complete small-business site: home, services, about, contact — the pages customers check before they trust you.',
-    points: ['Up to 5 pages, consistent design throughout', 'Google-ready titles, descriptions and sitemap', 'Contact form or booking enquiry that actually reaches you', 'You own the domain and files, no lock-in'],
+    blurb: 'The site customers check before they trust you: home, services, about, contact — consistent, fast, findable on Google.',
+    points: 'Up to 5 pages · Google-ready meta + sitemap · enquiry/booking that reaches you · you own domain + files',
   },
   {
+    n: '03',
     title: 'Web apps & tools',
     price: 'from ₹39,999',
     time: '2–4 weeks',
-    blurb: 'A working interactive tool — a quote calculator, a booking flow, a document utility — built like my own PDF tools.',
-    points: ['Real working features, not mock-up pictures', 'Private by design: tools run in the visitor’s browser', 'Tested on phones, tablets and desktops', 'Written handover so you are never stuck'],
+    blurb: 'Working interactive bits — calculators, document tools, dashboards — built the same way I built my own PDF suite.',
+    points: 'Real features, not mock-ups · runs in the visitor’s browser, private by design · tested 375→1440px · written handover',
   },
 ];
 
 const work = [
   {
-    tag: 'Live example · Web tools',
-    title: 'We Love PDF — a 16-tool document suite',
-    text: 'A complete tool website I designed and built: merge, split, compress, sign and convert PDFs entirely in the browser, in six languages. This is the level of polish your own interactive tool or calculator gets.',
+    n: '01',
+    tag: 'live · web tools',
+    title: 'We Love PDF — 16 browser tools, one suite',
+    text: 'Merge, split, compress, sign and convert PDFs entirely in the browser, in six languages. Designed, built and shipped by me. This is what "web tool" means when I quote you one.',
   },
   {
-    tag: 'Live example · This page',
-    title: 'This portfolio landing page',
-    text: 'The site you are reading right now is itself a working example: bespoke design, an interactive cost estimator, FAQ schema, and a legal suite — built as a static site that loads fast everywhere.',
+    n: '02',
+    tag: 'live · this page',
+    title: 'This portfolio site',
+    text: 'Bespoke dark build, interactive estimator, spec-table services, full legal suite, FAQ structured data. The fastest way to judge my frontend work is the page you are reading.',
   },
   {
-    tag: 'What I build next · For you',
-    title: 'Your business, presented properly',
-    text: 'Café menus with opening hours and directions, coach pages with programmes and prices, startup landing pages people actually enquire from. Bring the business; I bring the website it deserves.',
+    n: '03',
+    tag: 'next · yours',
+    title: 'Your business, properly presented',
+    text: 'Café menus with hours and directions. Coach pages with programmes and prices. Startup pages people actually enquire from. Bring the business — I bring the build.',
   },
 ];
 
 const steps = [
-  { n: '01', title: 'Say hello', days: 'Day 1', text: 'Email me a few lines about your business and what the website must do. I reply within 24 hours with honest first thoughts, a price range, and times for a short call.' },
-  { n: '02', title: 'Agree the plan', days: 'Days 1–2', text: 'You approve a written quote: exact pages, features, price and timeline. I show you a design direction before building anything real, so there are no expensive surprises.' },
-  { n: '03', title: 'Design & build', days: 'Days 3–12', text: 'I design and build your site, sending you a private preview link to look at on your phone. You request tweaks; I fix and refine until it feels like yours.' },
-  { n: '04', title: 'Launch & care', days: 'Launch day +', text: 'We connect your domain, check every button and form together, and launch. I hand over your files and access, with 30 days of small-fix cover included.' },
+  { n: 'step-01', cmd: 'say-hello', days: 'day 1', text: 'Email me 2–3 lines: what you do, who for, what the site must do. Personal reply within 24h with first thoughts + price range.' },
+  { n: 'step-02', cmd: 'agree-plan', days: 'days 1–2', text: 'Written quote: scope, price, timeline. You see a design direction before anything real is built. Nothing paid until this is agreed.' },
+  { n: 'step-03', cmd: 'design-build', days: 'days 3–12', text: 'I design and build, send a private preview link for your phone, and refine on your feedback until it feels like yours.' },
+  { n: 'step-04', cmd: 'launch', days: 'launch +', text: 'Domain connected, every button tested together, files and access handed over in writing. 30 days of small-fix cover included.' },
 ];
 
 const schema = [
@@ -118,123 +124,153 @@ const schema = [
 ---
 
 <BaseLayout
-  title="Ayan — Freelance Developer | Websites that get you customers"
-  description="Freelance web developer for founders and small businesses. Landing pages from ₹9,999, live in 5–7 days. Direct with Ayan — no agency layers. Email ayan.careers.123@gmail.com."
+  title="Ayan — Freelance Developer | Websites that work"
+  description="Freelance web developer for small businesses and founders. Landing pages from ₹9,999, live in 5–7 days. Direct with Ayan — email ayan.careers.123@gmail.com."
   schema={schema}
 >
-  <!-- HERO -->
-  <section class="mx-auto max-w-6xl px-3 pt-4 sm:px-6 sm:pt-6">
-    <div class="hero-lines rounded-[28px] bg-(--color-deep) px-5 py-10 text-(--color-ondeep) sm:px-10 sm:py-14">
-      <div class="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
-        <div class="min-w-0">
-          <p class="inline-flex min-h-9 items-center gap-2 rounded-full border border-(--color-ondeep)/25 px-4 text-xs font-extrabold tracking-widest uppercase">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#3ddc97]" aria-hidden="true"></span>
-            Available for new projects
-          </p>
-          <h1 class="mt-5 font-display text-[2.55rem] leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-[4.2rem]">
-            Websites that turn visitors into customers.
-          </h1>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-(--color-mute-deep) sm:text-lg">
-            I’m <strong class="text-(--color-ondeep)">Ayan</strong>, a freelance developer building fast, good-looking landing pages and business
-            websites for founders, cafés, coaches and startups. You talk directly to me — the person who designs and builds your site.
-          </p>
-          <p class="tnum mt-4 font-mono text-sm font-bold text-(--color-ondeep)">
-            Landing pages from ₹9,999 · live in 5–7 days · replies within 24h
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a href="/contact" class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-base font-bold text-white transition hover:bg-(--color-accent)">
-              Start a project
-            </a>
-            <a href="#pricing" class="inline-flex min-h-12 items-center rounded-full border border-(--color-ondeep)/40 px-7 text-base font-bold text-(--color-ondeep) transition hover:bg-(--color-ondeep)/10">
-              Estimate your price ↓
-            </a>
-          </div>
-          <p class="mt-4 text-sm text-(--color-mute-deep)">
-            Prefer email?{' '}
-            <a class="whitespace-nowrap font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
-          </p>
+  <!-- HERO: full-bleed dark, code-window proof -->
+  <section class="hero-grid border-b border-(--color-line)">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-20 lg:pb-20">
+      <div class="min-w-0">
+        <p class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase sm:text-sm">
+          {'// freelance web developer'}
+          <span class="ml-3 inline-flex items-center gap-2 rounded-full border border-(--color-line) px-3 py-1 align-middle text-[11px] text-(--color-ink)">
+            <span class="h-2 w-2 rounded-full bg-(--color-avail)" aria-hidden="true"></span>available for work
+          </span>
+        </p>
+        <h1 class="mt-5 font-display text-[2.7rem] leading-[1.0] font-extrabold tracking-tight sm:text-6xl lg:text-[4.4rem]">
+          I build <span class="text-(--color-accent)">websites</span> that work as hard as you do.
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-(--color-ink-soft) sm:text-lg">
+          I’m <strong class="text-(--color-ink)">Ayan</strong>. I design and build fast, clean websites for small businesses, founders
+          and creators — one person, start to finish. You email me, I reply, your site goes live.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/contact" class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent) px-7 text-base font-bold text-(--color-ondeep) transition hover:bg-(--color-ink)">
+            Start a project →
+          </a>
+          <a href="#pricing" class="inline-flex min-h-12 items-center rounded-full border border-(--color-line) px-7 text-base font-bold text-(--color-ink) transition hover:border-(--color-accent) hover:text-(--color-accent)">
+            Run the numbers ↓
+          </a>
         </div>
-        <figure class="hard-shadow min-w-0 rotate-[-1.5deg] rounded-3xl bg-(--color-paper) p-3 text-(--color-ink)">
-          <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer, smiling at the camera" width="640" height="640" class="aspect-square w-full rounded-2xl object-cover" loading="eager" />
-          <figcaption class="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1">
-            <span>
-              <span class="block font-display text-lg leading-tight font-bold">Ayan</span>
-              <span class="block text-xs font-bold tracking-widest text-(--color-ink-soft) uppercase">Founder &amp; Developer</span>
-            </span>
-            <span class="tnum rounded-full bg-[#e8f6f0] px-3 py-1.5 font-mono text-[11px] font-bold text-(--color-avail)">● replies &lt; 24h</span>
-          </figcaption>
-        </figure>
+        <p class="tnum mt-4 font-mono text-sm font-bold text-(--color-ink-soft)">
+          <span class="text-(--color-accent)">from ₹9,999</span> · live in 5–7 days · reply &lt; 24h
+        </p>
+        <p class="mt-2 text-sm text-(--color-ink-soft)">
+          Direct email:{' '}
+          <a class="whitespace-nowrap font-bold text-(--color-ink) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
+        </p>
+      </div>
+
+      <!-- code-window proof -->
+      <div class="min-w-0 overflow-hidden rounded-2xl border border-(--color-line) bg-(--color-deep) shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+        <div class="flex items-center gap-2 border-b border-(--color-line) px-4 py-3">
+          <span class="flex gap-1.5" aria-hidden="true">
+            <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
+          </span>
+          <span class="ml-2 truncate font-mono text-xs text-(--color-ink-soft)">ayan — index.ts</span>
+        </div>
+        <pre class="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-relaxed sm:text-sm" aria-label="Code describing what Ayan builds: landing pages, business sites and web tools"><code><span class="text-[#7DD3FC]">const</span> <span class="text-(--color-ink)">ayan</span> <span class="text-(--color-ink-soft)">=</span> <span class="text-[#7DD3FC]">new</span> <span class="text-(--color-accent)">Developer</span><span class="text-(--color-ink-soft)">();</span>
+<span class="text-(--color-ink)">ayan</span><span class="text-(--color-ink-soft)">.skills = [</span>
+  <span class="text-[#F0A35E]">'landing-pages'</span><span class="text-(--color-ink-soft)">,</span> <span class="text-[#F0A35E]">'business-sites'</span><span class="text-(--color-ink-soft)">,</span> <span class="text-[#F0A35E]">'web-tools'</span><span class="text-(--color-ink-soft)">];</span>
+<span class="text-(--color-ink)">ayan</span><span class="text-(--color-ink-soft)">.process =</span> <span class="text-[#F0A35E]">'direct, preview-first, no lock-in'</span><span class="text-(--color-ink-soft)">;</span>
+<span class="text-[#7DD3FC]">await</span> <span class="text-(--color-ink)">ayan</span><span class="text-(--color-ink-soft)">.build(</span><span class="text-(--color-ink)">yourIdea</span><span class="text-(--color-ink-soft)">)</span>
+  <span class="text-(--color-ink-soft)">.then(site =&gt;</span> <span class="text-(--color-ink)">site</span><span class="text-(--color-accent)">.launch</span><span class="text-(--color-ink-soft)">());</span>
+<span class="text-[#7C8A94]">// → live in days, not months</span></code></pre>
+        <div class="flex items-center gap-3 border-t border-(--color-line) px-5 py-4">
+          <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer" width="96" height="96" class="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-(--color-accent)" loading="eager" />
+          <div class="min-w-0">
+            <p class="truncate font-display text-sm font-bold">Ayan</p>
+            <p class="font-mono text-[11px] tracking-widest text-(--color-ink-soft) uppercase">Founder &amp; Developer</p>
+          </div>
+          <span class="tnum ml-auto shrink-0 rounded-full border border-(--color-line) px-3 py-1 font-mono text-[11px] font-bold text-(--color-accent)">reply &lt; 24h</span>
+        </div>
       </div>
     </div>
 
-    <!-- proof strip -->
-    <div class="mt-4 grid gap-4 sm:grid-cols-3">
-      <div class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-5">
-        <p class="tnum font-display text-3xl font-bold">16</p>
-        <p class="mt-1 text-sm leading-relaxed text-(--color-ink-soft)"><strong class="text-(--color-ink)">working web tools shipped</strong> in my own live PDF suite — real products, not mock-ups.</p>
+    <!-- stat strip -->
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-6 px-4 pt-2 pb-12 sm:px-6 lg:grid-cols-4">
+      <div class="min-w-0 border-t-2 border-(--color-accent) pt-4">
+        <p class="tnum font-display text-2xl font-extrabold sm:text-3xl">16 tools</p>
+        <p class="mt-1 text-sm text-(--color-ink-soft)">shipped in my own live PDF suite</p>
       </div>
-      <div class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-5">
-        <p class="tnum font-display text-3xl font-bold">₹9,999<span class="text-base text-(--color-ink-soft)">+</span></p>
-        <p class="mt-1 text-sm leading-relaxed text-(--color-ink-soft)"><strong class="text-(--color-ink)">honest starting prices</strong>, quoted in writing before you pay anything. No hourly-meter anxiety.</p>
+      <div class="min-w-0 border-t-2 border-(--color-line) pt-4">
+        <p class="tnum font-display text-2xl font-extrabold sm:text-3xl">₹9,999+</p>
+        <p class="mt-1 text-sm text-(--color-ink-soft)">starting prices, quoted in writing</p>
       </div>
-      <div class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-5">
-        <p class="tnum font-display text-3xl font-bold">1 person</p>
-        <p class="mt-1 text-sm leading-relaxed text-(--color-ink-soft)"><strong class="text-(--color-ink)">you deal directly with the builder</strong> — no account managers, no hand-offs, no telephone game.</p>
+      <div class="min-w-0 border-t-2 border-(--color-line) pt-4">
+        <p class="tnum font-display text-2xl font-extrabold sm:text-3xl">5–7 days</p>
+        <p class="mt-1 text-sm text-(--color-ink-soft)">typical landing page, start to live</p>
+      </div>
+      <div class="min-w-0 border-t-2 border-(--color-line) pt-4">
+        <p class="tnum font-display text-2xl font-extrabold sm:text-3xl">1 person</p>
+        <p class="mt-1 text-sm text-(--color-ink-soft)">you deal directly with the builder</p>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- SERVICES: spec table -->
   <section id="services" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Services</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">What I can build for you</h2>
-    <p class="mt-3 max-w-2xl leading-relaxed text-(--color-ink-soft)">
-      Three clear offerings, each with a starting price and a realistic timeline. If your idea does not quite fit, email me — the honest answer might be a smaller, cheaper version that still does the job.
+    <p class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase sm:text-sm">{'// services'}</p>
+    <h2 class="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Pick a build. Know the price first.</h2>
+    <p class="mt-4 max-w-2xl leading-relaxed text-(--color-ink-soft)">
+      Three builds, flat starting prices, honest timelines. Don’t see your idea? Email it anyway — the right answer is often a
+      smaller, cheaper build that still does the job.
     </p>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <div class="mt-10">
       {services.map((s) => (
-        <article class="flex min-w-0 flex-col rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6 transition hover:-translate-y-1">
-          <h3 class="font-display text-xl font-bold">{s.title}</h3>
-          <p class="tnum mt-2 font-mono text-sm font-bold text-(--color-accent-text)">{s.price} · {s.time}</p>
-          <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft)">{s.blurb}</p>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed">
-            {s.points.map((p) => (
-              <li class="flex gap-2.5"><span class="mt-0.5 font-bold text-(--color-avail)" aria-hidden="true">✓</span><span>{p}</span></li>
-            ))}
-          </ul>
-          <a href="#pricing" class="mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-extrabold text-(--color-accent-text) hover:underline">Estimate this project ↓</a>
+        <article class="group grid gap-4 border-t border-(--color-line) py-8 transition-colors last:border-b hover:bg-(--color-sheet)/60 sm:px-4 lg:grid-cols-[3rem_1.1fr_1.4fr_auto] lg:items-start lg:gap-8">
+          <p class="tnum font-mono text-sm font-bold text-(--color-ink-soft)">{s.n}</p>
+          <div class="min-w-0">
+            <h3 class="font-display text-2xl font-bold">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-(--color-ink-soft)">{s.blurb}</p>
+          </div>
+          <p class="min-w-0 text-sm leading-relaxed text-(--color-ink-soft)"><span class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase">includes — </span>{s.points}</p>
+          <div class="flex items-center gap-5 lg:flex-col lg:items-end">
+            <p class="text-right">
+              <span class="tnum block font-mono text-lg font-bold text-(--color-accent)">{s.price}</span>
+              <span class="tnum block font-mono text-xs text-(--color-ink-soft)">{s.time}</span>
+            </p>
+            <a href="#pricing" aria-label={`Estimate a ${s.title} project`} class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-(--color-line) text-lg transition group-hover:border-(--color-accent) group-hover:bg-(--color-accent) group-hover:text-(--color-ondeep)">→</a>
+          </div>
         </article>
       ))}
     </div>
   </section>
 
-  <!-- WORK -->
+  <!-- WORK: numbered rows -->
   <section id="work" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Studio work</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">Proof you can open and click</h2>
-    <p class="mt-3 max-w-2xl leading-relaxed text-(--color-ink-soft)">
-      I am starting freelancing, so I will not show you invented client logos. Instead, here are live things I actually designed and built — use them to judge my work the way you would judge anyone’s: by trying it.
+    <p class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase sm:text-sm">{'// studio work'}</p>
+    <h2 class="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Live work. No fake logos.</h2>
+    <p class="mt-4 max-w-2xl leading-relaxed text-(--color-ink-soft)">
+      I’m starting freelancing, so this page won’t invent clients or testimonials. Below is real, openable work — judge it the way
+      you’d judge a builder’s: by trying it.
     </p>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <div class="mt-10 space-y-0">
       {work.map((w) => (
-        <article class="min-w-0 rounded-3xl bg-(--color-ink) p-6 text-(--color-ondeep)">
-          <p class="font-mono text-[11px] font-bold tracking-widest text-[#f0a35e] uppercase">{w.tag}</p>
-          <h3 class="mt-2 font-display text-xl leading-snug font-bold">{w.title}</h3>
-          <p class="mt-3 text-sm leading-relaxed text-(--color-mute-deep)">{w.text}</p>
+        <article class="grid gap-3 border-t border-(--color-line) py-7 last:border-b sm:grid-cols-[3.5rem_1fr_1.6fr] sm:gap-6">
+          <p class="tnum font-mono text-sm font-bold text-(--color-accent)">{w.n}</p>
+          <div class="min-w-0">
+            <p class="font-mono text-[11px] font-bold tracking-widest text-(--color-ink-soft) uppercase">{w.tag}</p>
+            <h3 class="mt-1 font-display text-xl leading-snug font-bold">{w.title}</h3>
+          </div>
+          <p class="min-w-0 max-w-xl text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">{w.text}</p>
         </article>
       ))}
     </div>
   </section>
 
-  <!-- PROCESS -->
+  <!-- PROCESS: terminal steps -->
   <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Process</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">From first email to live site, in four steps</h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <p class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase sm:text-sm">{'// process'}</p>
+    <h2 class="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Email → live site, in four steps.</h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((s) => (
-        <article class="min-w-0 rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6">
-          <p class="tnum font-mono text-sm font-bold text-(--color-accent-text)">{s.n} · {s.days}</p>
-          <h3 class="mt-2 font-display text-lg font-bold">{s.title}</h3>
+        <article class="min-w-0 rounded-2xl border border-(--color-line) bg-(--color-sheet) p-5">
+          <p class="font-mono text-xs font-bold text-(--color-ink-soft)">{s.n} <span class="text-(--color-accent)">$</span> {s.cmd}</p>
+          <p class="tnum mt-3 font-mono text-[11px] font-bold tracking-widest text-(--color-accent) uppercase">{s.days}</p>
           <p class="mt-2 text-sm leading-relaxed text-(--color-ink-soft)">{s.text}</p>
         </article>
       ))}
@@ -243,10 +279,11 @@ const schema = [
 
   <!-- PRICING / ESTIMATOR -->
   <section id="pricing" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Pricing</p>
-    <h2 class="mt-2 max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-4xl">An honest price, before you commit to anything</h2>
-    <p class="mt-3 max-w-2xl leading-relaxed text-(--color-ink-soft)">
-      Agencies charge for layers of people. With me there is one person, so your money goes into the website itself. Try the estimator — it builds a ready-to-send enquiry, and nothing leaves your device until you press send in your own email app.
+    <p class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase sm:text-sm">{'// pricing'}</p>
+    <h2 class="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Run the numbers.</h2>
+    <p class="mt-4 max-w-2xl leading-relaxed text-(--color-ink-soft)">
+      Pick a build, add what you need, get a starting range and timeline. The estimator runs locally in your browser and only opens
+      your own email app when you choose — nothing is sent or stored by this site.
     </p>
     <div class="mt-8">
       <ErrorBoundary>
@@ -257,25 +294,29 @@ const schema = [
 
   <!-- WHY -->
   <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
-    <div class="grid gap-8 rounded-[28px] border border-(--color-line) bg-(--color-sheet) p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
       <div class="min-w-0">
-        <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Starting out, on purpose</p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight">Why hire someone who is just starting?</h2>
-        <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-          Because “just starting” means you get the founder, not a sales rep — faster replies, lower overhead passed on as a fairer price, and a developer who treats your project as the portfolio piece it is. You still get a written quote, stage approvals, and work you can preview on your phone before launch.
+        <p class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase sm:text-sm">{'// why me'}</p>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">New to freelancing. Not new to building.</h2>
+        <p class="mt-4 leading-relaxed text-(--color-ink-soft)">
+          You get the founder, not a sales rep — faster replies, lower overhead turned into a fairer price, and stage approvals plus
+          a written quote so “starting out” never means “guessing”. The work is openable and testable right now; that is the pitch.
         </p>
-        <a href="/about" class="mt-4 inline-flex min-h-11 items-center text-sm font-extrabold text-(--color-accent-text) hover:underline">Read my full story on the About page →</a>
+        <a href="/about" class="mt-4 inline-flex min-h-11 items-center font-mono text-sm font-bold text-(--color-accent) hover:underline">read the full story → /about</a>
       </div>
-      <ul class="grid gap-3 sm:grid-cols-2">
+      <ul>
         {[
-          ['Direct access', 'Email me and I answer — usually the same day. No ticket queues or “your account manager will revert”.'],
-          ['Preview before launch', 'You see and tap through a private preview link on your own phone before anything goes live.'],
-          ['No lock-in, ever', 'Your domain and files are yours. I hand everything over in writing at launch.'],
-          ['Priced for small budgets', 'Agency-quality craft at freelance-starting prices, because my overhead is a laptop and discipline.'],
+          ['Direct access', 'Email me, I answer — usually same day. No tickets, no account managers.'],
+          ['Preview before launch', 'Tap through a private preview on your own phone before anything goes live.'],
+          ['No lock-in', 'Domain and files in your name, handed over in writing. Move on anytime.'],
+          ['Priced for small budgets', 'One-person overhead, passed on as a fairer price — without cutting the craft.'],
         ].map(([t, d]) => (
-          <li class="min-w-0 rounded-2xl bg-(--color-paper) p-5">
-            <h3 class="font-display text-base font-bold">{t}</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-(--color-ink-soft)">{d}</p>
+          <li class="flex min-w-0 gap-4 border-t border-(--color-line) py-5 last:border-b">
+            <span class="font-mono font-bold text-(--color-accent)" aria-hidden="true">+</span>
+            <span>
+              <span class="block font-display text-base font-bold">{t}</span>
+              <span class="mt-1 block text-sm leading-relaxed text-(--color-ink-soft)">{d}</span>
+            </span>
           </li>
         ))}
       </ul>
@@ -284,37 +325,40 @@ const schema = [
 
   <!-- FAQ -->
   <section id="faq" class="mx-auto max-w-4xl scroll-mt-24 px-4 pt-20 sm:px-6">
-    <p class="text-center text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Questions</p>
-    <h2 class="mt-2 text-center font-display text-3xl font-bold tracking-tight sm:text-4xl">Asked before every first project</h2>
-    <div class="mt-8 space-y-3">
+    <p class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase sm:text-sm">{'// faq'}</p>
+    <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Asked before every first build.</h2>
+    <div class="mt-10">
       {faqs.map((f) => (
-        <details class="group rounded-3xl border border-(--color-line) bg-(--color-sheet) px-6 open:pb-5">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-bold marker:hidden">
-            <span>{f.q}</span>
-            <span class="shrink-0 font-display text-xl text-(--color-accent-text) transition group-open:rotate-45" aria-hidden="true">+</span>
+        <details class="group border-t border-(--color-line) last:border-b">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5 marker:hidden">
+            <span class="font-display text-lg font-bold sm:text-xl">{f.q}</span>
+            <span class="shrink-0 font-mono text-xl font-bold text-(--color-accent) transition group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
-          <p class="max-w-3xl text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">{f.a}</p>
+          <p class="max-w-3xl pb-6 text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">{f.a}</p>
         </details>
       ))}
     </div>
   </section>
 
-  <!-- CLOSING CTA -->
-  <section class="mx-auto max-w-6xl px-3 pt-20 sm:px-6">
-    <div class="hero-lines rounded-[28px] bg-(--color-deep) px-5 py-12 text-center text-(--color-ondeep) sm:px-10">
-      <h2 class="mx-auto max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">Tell me about your project. Let’s make it real.</h2>
-      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-(--color-mute-deep)">
-        Two or three lines is plenty to start: what your business does, who it is for, and when you would like the site live. I reply within 24 hours with honest next steps and a price range — no pressure, no obligation.
-      </p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href={`mailto:${email}?subject=${encodeURIComponent('New project enquiry — let’s talk')}`} class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-base font-bold text-white transition hover:bg-(--color-accent)">
-          Email Ayan now
-        </a>
-        <CopyEmail client:load dark label="Copy my email address" />
-      </div>
-      <p class="mt-4 text-sm text-(--color-mute-deep)">
-        Or write directly: <a class="whitespace-nowrap font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
-      </p>
+  <!-- CLOSING CTA: no panel, just type -->
+  <section class="mx-auto max-w-6xl px-4 pt-24 pb-4 text-center sm:px-6">
+    <p class="font-mono text-xs font-bold tracking-widest text-(--color-accent) uppercase">{'// your move'}</p>
+    <h2 class="mx-auto mt-4 max-w-3xl font-display text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl">
+      Let’s build yours.
+    </h2>
+    <p class="mx-auto mt-5 max-w-xl leading-relaxed text-(--color-ink-soft)">
+      Two or three lines is enough to start: what you do, who it’s for, when you want it live. I reply within 24 hours with a price
+      range and honest next steps.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href={`mailto:${email}?subject=${encodeURIComponent('New project enquiry — let’s talk')}`} class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent) px-7 text-base font-bold text-(--color-ondeep) transition hover:bg-(--color-ink)">
+        Email Ayan →
+      </a>
+      <CopyEmail client:load dark label="Copy email address" />
     </div>
+    <p class="mt-4 text-sm text-(--color-ink-soft)">
+      or write directly:{' '}
+      <a class="whitespace-nowrap font-bold text-(--color-ink) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
+    </p>
   </section>
 </BaseLayout>

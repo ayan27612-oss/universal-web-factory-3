@@ -27,6 +27,9 @@ Our gap to own (honestly): live, working studio builds (16-tool PDF suite built 
 4. Price/timeline anchor: "from ₹9,999 · most landing pages live in 5–7 days" + interactive estimator that builds a mailto enquiry.
 5. One action: email Ayan (`ayan.careers.123@gmail.com`) or copy it in one click. No fake contact form, no backend.
 
+## Revision v2 (2026-12-18, after founder feedback)
+Ayan rejected the v1 visual direction ("didn't like that much") and chose a complete rewrite. v2 strategy shift: lead with developer-native proof (dark canvas, code-window hero, spec-table services, mono pricing) aimed at both small businesses *and* founder/creator buyers who judge builders by visible craft. Same keywords, same honesty rules, same routes/estimator/legal structure.
+
 ## Trust & honesty rules for this niche
 - No fabricated testimonials, client logos, years-of-experience, or "100+ happy clients".
 - Availability stated plainly ("currently taking new projects", honest capacity).

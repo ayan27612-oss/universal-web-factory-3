@@ -28,7 +28,7 @@ const starters = [
         <a class="whitespace-nowrap font-display font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>
       </p>
       <div class="mt-5 flex flex-wrap gap-3">
-        <a href={`mailto:${email}?subject=${encodeURIComponent('New project enquiry — let’s talk')}`} class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent-deep) px-7 text-sm font-bold text-white transition hover:bg-(--color-ink)">
+        <a href={`mailto:${email}?subject=${encodeURIComponent('New project enquiry — let’s talk')}`} class="inline-flex min-h-12 items-center rounded-full bg-(--color-accent) px-7 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-ink)">
           Write an email to Ayan
         </a>
         <CopyEmail client:load label="Copy email address" />
@@ -62,14 +62,14 @@ const starters = [
       <li><strong class="text-(--color-ink)">At launch:</strong> we connect your domain, test every button together, and I hand over your files and access in writing.</li>
     </ol>
 
-    <div class="mt-12 rounded-[28px] bg-(--color-deep) px-6 py-10 text-center text-(--color-ondeep)">
+    <div class="mt-12 rounded-[28px] bg-(--color-deep) px-6 py-10 text-center text-(--color-ink)">
       <h2 class="font-display text-2xl font-bold sm:text-3xl">Not sure what you need yet?</h2>
       <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-(--color-mute-deep)">
         That is completely fine — most first emails are half-formed ideas. Ask anyway; a short honest conversation costs nothing and
         often saves you building the wrong thing.
       </p>
       <p class="mt-5">
-        <a class="whitespace-nowrap font-display text-lg font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
+        <a class="whitespace-nowrap font-display text-lg font-bold text-(--color-ink) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
       </p>
     </div>
   </section>

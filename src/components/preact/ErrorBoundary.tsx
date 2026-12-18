@@ -40,7 +40,7 @@ export default class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={this.reset}
-            class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-accent-deep) px-6 text-sm font-bold text-white transition hover:bg-(--color-ink)"
+            class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-accent) px-6 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-ink)"
           >
             Try again
           </button>
