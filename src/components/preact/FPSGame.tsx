@@ -32,12 +32,23 @@ function statsChanged(a: GameState, b: GameState): boolean {
   );
 }
 
+// Touch control state
+interface TouchControls {
+  move: { x: number; y: number } | null; // -1 to 1
+  aim: { x: number; y: number } | null;  // delta since last frame
+  shooting: boolean;
+  jumpPressed: boolean;
+  reloadPressed: boolean;
+  weaponSwitch: WeaponId | null;
+}
+
 export default function FPSGame() {
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<FPSScene | null>(null);
   const weaponIdRef = useRef<WeaponId>('rifle');
   const mutedRef = useRef(false);
   const sensitivityRef = useRef(0.002);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   const [phase, setPhase] = useState<Phase>('menu');
   const [stats, setStats] = useState<GameState>({
@@ -62,6 +73,26 @@ export default function FPSGame() {
   const [damageFlash, setDamageFlash] = useState(0);
   const [hitMarkers, setHitMarkers] = useState<Array<{ id: number; x: number; y: number; damage: number; kill: boolean }>>([]);
   const hitMarkerIdRef = useRef(0);
+
+  // Touch controls
+  const [touchControls, setTouchControls] = useState<TouchControls>({
+    move: null,
+    aim: null,
+    shooting: false,
+    jumpPressed: false,
+    reloadPressed: false,
+    weaponSwitch: null,
+  });
+  const touchStateRef = useRef({
+    moveId: null as number | null,
+    moveStart: { x: 0, y: 0 },
+    aimId: null as number | null,
+    aimStart: { x: 0, y: 0 },
+    aimLast: { x: 0, y: 0 },
+  });
+
+  // Detect touch device
+  const isTouchDevice = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,8 +122,6 @@ export default function FPSGame() {
           },
           onHitMarker: (position, damage, isKill) => {
             if (cancelled) return;
-            // Convert 3D position to screen coordinates
-            // For now, just show at center with offset
             setHitMarkers((prev) => [
               ...prev.slice(-4),
               {
@@ -114,7 +143,6 @@ export default function FPSGame() {
           },
           onWaveComplete: (wave) => {
             if (cancelled) return;
-            // Wave complete handled by state change
           },
           onGameOver: (finalStats) => {
             if (cancelled) return;
@@ -179,13 +207,9 @@ export default function FPSGame() {
   }, [fallback]);
 
   const togglePause = useCallback(() => {
-    const scene = sceneRef.current;
-    if (!scene) return;
     if (phase === 'playing') {
-      sceneRef.current?.destroy?.(); // This would pause - actually we need a pause method
       setPhase('paused');
     } else if (phase === 'paused') {
-      // Recreate scene? Or add pause/resume to scene
       setPhase('playing');
     }
   }, [phase]);
@@ -209,15 +233,118 @@ export default function FPSGame() {
 
   const switchWeapon = useCallback(
     (weaponId: WeaponId) => {
-      // Weapon switching is handled by key press in scene
-      // But we can also trigger it here
       persist(weaponId, mutedRef.current, sensitivityRef.current);
+      setTouchControls((prev) => ({ ...prev, weaponSwitch: weaponId }));
+      sceneRef.current?.setTouchWeaponSwitch(weaponId);
     },
     [persist]
   );
 
+  // Sync touch controls to scene
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene || phase !== 'playing') return;
+
+    scene.setTouchMove(touchControls.move);
+    scene.setTouchAim(touchControls.aim);
+    scene.setTouchShooting(touchControls.shooting);
+    scene.setTouchJump(touchControls.jumpPressed);
+    scene.setTouchReload(touchControls.reloadPressed);
+    if (touchControls.weaponSwitch) {
+      scene.setTouchWeaponSwitch(touchControls.weaponSwitch);
+      setTouchControls((prev) => ({ ...prev, weaponSwitch: null }));
+    }
+  }, [touchControls, phase]);
+
+  // Touch event handlers
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    if (phase !== 'playing') return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    const width = rect.width;
+    const leftZone = width * 0.4; // Left 40% = movement joystick
+    const rightZone = width * 0.6; // Right 60% = aim/shoot
+
+    for (const touch of e.changedTouches) {
+      const x = touch.clientX - rect.left;
+      const y = touch.clientY - rect.top;
+
+      if (x < leftZone) {
+        // Movement joystick
+        if (touchStateRef.current.moveId === null) {
+          touchStateRef.current.moveId = touch.identifier;
+          touchStateRef.current.moveStart = { x, y };
+          setTouchControls((prev) => ({ ...prev, move: { x: 0, y: 0 } }));
+        }
+      } else {
+        // Aim/shoot zone
+        if (touchStateRef.current.aimId === null) {
+          touchStateRef.current.aimId = touch.identifier;
+          touchStateRef.current.aimStart = { x, y };
+          touchStateRef.current.aimLast = { x, y };
+          setTouchControls((prev) => ({ ...prev, aim: { x: 0, y: 0 }, shooting: true }));
+        } else if (touch.identifier === touchStateRef.current.aimId) {
+          // Multi-touch: if already aiming, this touch shoots
+          setTouchControls((prev) => ({ ...prev, shooting: true }));
+        }
+      }
+    }
+  }, [phase]);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    if (phase !== 'playing') return;
+    e.preventDefault(); // Prevent scrolling
+
+    for (const touch of e.changedTouches) {
+      if (touch.identifier === touchStateRef.current.moveId) {
+        // Update movement joystick
+        const dx = touch.clientX - touchStateRef.current.moveStart.x;
+        const dy = touch.clientY - touchStateRef.current.moveStart.y;
+        const maxDist = 60; // Max joystick radius in pixels
+        const dist = Math.min(maxDist, Math.hypot(dx, dy));
+        const angle = Math.atan2(dy, dx);
+        setTouchControls((prev) => ({
+          ...prev,
+          move: { x: Math.cos(angle) * (dist / maxDist), y: Math.sin(angle) * (dist / maxDist) },
+        }));
+      } else if (touch.identifier === touchStateRef.current.aimId) {
+        // Update aim (relative movement)
+        const dx = touch.clientX - touchStateRef.current.aimLast.x;
+        const dy = touch.clientY - touchStateRef.current.aimLast.y;
+        touchStateRef.current.aimLast = { x: touch.clientX, y: touch.clientY };
+        setTouchControls((prev) => ({
+          ...prev,
+          aim: { x: dx * sensitivityRef.current * 2, y: dy * sensitivityRef.current * 2 },
+        }));
+      }
+    }
+  }, [phase]);
+
+  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+    if (phase !== 'playing') return;
+
+    for (const touch of e.changedTouches) {
+      if (touch.identifier === touchStateRef.current.moveId) {
+        touchStateRef.current.moveId = null;
+        setTouchControls((prev) => ({ ...prev, move: null }));
+      } else if (touch.identifier === touchStateRef.current.aimId) {
+        touchStateRef.current.aimId = null;
+        setTouchControls((prev) => ({ ...prev, aim: null, shooting: false }));
+      } else {
+        // Any other touch ending - stop shooting
+        setTouchControls((prev) => ({ ...prev, shooting: false }));
+      }
+    }
+  }, [phase]);
+
   const playing = phase === 'playing' || phase === 'paused' || phase === 'waveTransition';
   const weapon = WEAPONS[stats.weaponId];
+
+  // Joystick visualization
+  const joystickStyle = touchControls.move ? {
+    transform: `translate(${touchControls.move.x * 30}px, ${touchControls.move.y * 30}px)`,
+  } : {};
 
   return (
     <div className="min-w-0">
@@ -226,9 +353,14 @@ export default function FPSGame() {
       </p>
 
       <div
+        ref={stageRef}
         role="application"
-        aria-label="FPS Game. WASD to move, mouse to aim, click to shoot, 1-3 to switch weapons, R to reload, Shift to sprint, Space to jump."
-        className={`stage-shadow relative aspect-[4/3] w-full touch-none overflow-hidden rounded-[24px] border-4 border-(--color-deep) bg-[#1a2a3a] select-none sm:aspect-[16/10] lg:aspect-[16/9] ${phase === 'playing' ? 'cursor-none' : ''}`}
+        aria-label="FPS Game. Touch: left side = move, right side = aim/shoot. Desktop: WASD move, mouse aim, click shoot."
+        className={`stage-shadow relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border-4 border-(--color-deep) bg-[#1a2a3a] select-none sm:aspect-[16/10] lg:aspect-[16/9] ${phase === 'playing' ? (isTouchDevice ? '' : 'cursor-none') : ''}`}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
       >
         <div ref={containerRef} className="absolute inset-0" />
 
@@ -278,12 +410,98 @@ export default function FPSGame() {
               </div>
             </div>
 
-            {/* Weapon selector hint */}
-            <div className="pointer-events-none absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-(--color-deep)/85 px-2.5 py-1 text-[10px] font-bold tracking-wider text-(--color-mute-deep) uppercase sm:bottom-3 sm:right-3" aria-hidden="true">
-              <kbd className="px-1.5 py-0.5 rounded bg-white/10">1</kbd> Pistol
-              <kbd className="px-1.5 py-0.5 rounded bg-white/10">2</kbd> Rifle
-              <kbd className="px-1.5 py-0.5 rounded bg-white/10">3</kbd> Shotgun
-            </div>
+            {/* Touch Controls Overlay */}
+            {isTouchDevice && phase === 'playing' && (
+              <>
+                {/* Movement Joystick (Left) */}
+                <div
+                  className="pointer-events-none absolute bottom-6 left-6 z-10"
+                  aria-hidden="true"
+                >
+                  <div className="relative w-28 h-28 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+                    <div
+                      className="absolute w-14 h-14 rounded-full bg-white/20 border border-white/30 transition-transform duration-75 ease-out"
+                      style={joystickStyle}
+                    />
+                    <div className="relative z-10 w-10 h-10 rounded-full bg-white/30 border border-white/40" />
+                  </div>
+                  <p className="text-[10px] text-center text-white/70 mt-1 font-mono tracking-wider uppercase">Move</p>
+                </div>
+
+                {/* Action Buttons (Right) */}
+                <div className="pointer-events-none absolute bottom-6 right-6 z-10 flex flex-col items-end gap-3" aria-hidden="true">
+                  {/* Jump */}
+                  <button
+                    type="button"
+                    className={`pointer-events-auto w-14 h-14 rounded-full bg-(--color-deep)/85 border border-white/20 flex items-center justify-center text-white font-bold text-xl transition active:scale-95 ${touchControls.jumpPressed ? 'bg-(--color-accent-deep)' : ''}`}
+                    onTouchStart={() => setTouchControls((p) => ({ ...p, jumpPressed: true }))}
+                    onTouchEnd={() => setTouchControls((p) => ({ ...p, jumpPressed: false }))}
+                    onClick={() => {}} // Prevent click delay
+                  >
+                    ↑
+                  </button>
+
+                  {/* Reload */}
+                  <button
+                    type="button"
+                    className={`pointer-events-auto w-14 h-14 rounded-full bg-(--color-deep)/85 border border-white/20 flex items-center justify-center text-white font-bold text-sm transition active:scale-95 ${stats.reloading ? 'bg-[#f0a35e]' : ''}`}
+                    onTouchStart={() => setTouchControls((p) => ({ ...p, reloadPressed: true }))}
+                    onTouchEnd={() => setTouchControls((p) => ({ ...p, reloadPressed: false }))}
+                    onClick={() => {sceneRef.current?.destroy?.()}}
+                    disabled={phase !== 'playing'}
+                  >
+                    ⟳
+                  </button>
+
+                  {/* Weapon Switch */}
+                  <div className="pointer-events-auto flex flex-row gap-2">
+                    {WEAPON_IDS.map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        className={`w-12 h-12 rounded-full border-2 flex items-center justify-center text-white font-bold text-xs transition active:scale-95 ${stats.weaponId === id
+                          ? 'bg-(--color-accent-deep) border-(--color-accent-deep)'
+                          : 'bg-(--color-deep)/85 border-white/20'}`}
+                        onTouchStart={() => switchWeapon(id)}
+                        onClick={() => {}}
+                      >
+                        {id === 'pistol' && '🔫'}
+                        {id === 'rifle' && '🎯'}
+                        {id === 'shotgun' && '💥'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Shoot Button (Large, right side) */}
+                <div
+                  className="pointer-events-none absolute bottom-6 right-6 z-10"
+                  style={{ transform: 'translateX(80px)' }}
+                  aria-hidden="true"
+                >
+                  <button
+                    type="button"
+                    className={`pointer-events-auto w-20 h-20 rounded-full bg-(--color-accent-deep) border-2 border-white/30 flex items-center justify-center text-white font-bold text-2xl transition active:scale-95 ${touchControls.shooting ? 'scale-110 bg-(--color-accent-dark)' : ''}`}
+                    onTouchStart={() => setTouchControls((p) => ({ ...p, shooting: true }))}
+                    onTouchEnd={() => setTouchControls((p) => ({ ...p, shooting: false }))}
+                    onTouchCancel={() => setTouchControls((p) => ({ ...p, shooting: false }))}
+                    onClick={() => {}}
+                  >
+                    🎯
+                  </button>
+                  <p className="text-[10px] text-center text-white/70 mt-1 font-mono tracking-wider uppercase">Fire</p>
+                </div>
+              </>
+            )}
+
+            {/* Weapon selector hint (desktop) */}
+            {!isTouchDevice && (
+              <div className="pointer-events-none absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-(--color-deep)/85 px-2.5 py-1 text-[10px] font-bold tracking-wider text-(--color-mute-deep) uppercase sm:bottom-3 sm:right-3" aria-hidden="true">
+                <kbd className="px-1.5 py-0.5 rounded bg-white/10">1</kbd> Pistol
+                <kbd className="px-1.5 py-0.5 rounded bg-white/10">2</kbd> Rifle
+                <kbd className="px-1.5 py-0.5 rounded bg-white/10">3</kbd> Shotgun
+              </div>
+            )}
           </>
         )}
 
@@ -347,21 +565,40 @@ export default function FPSGame() {
                 Survive waves of drones and soldiers. Manage ammo, pick your weapon, and hold the line. No download, no sign-up.
               </p>
               <div className="mt-4 space-y-2 text-sm">
-                <p className="flex items-center gap-2 text-(--color-mute-deep)">
-                  <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">W A S D</kbd> Move
-                </p>
-                <p className="flex items-center gap-2 text-(--color-mute-deep)">
-                  <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">Mouse</kbd> Aim
-                </p>
-                <p className="flex items-center gap-2 text-(--color-mute-deep)">
-                  <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">Click</kbd> Shoot
-                </p>
-                <p className="flex items-center gap-2 text-(--color-mute-deep)">
-                  <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">1 / 2 / 3</kbd> Switch weapon
-                </p>
-                <p className="flex items-center gap-2 text-(--color-mute-deep)">
-                  <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">R</kbd> Reload · <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">Shift</kbd> Sprint · <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">Space</kbd> Jump
-                </p>
+                {isTouchDevice ? (
+                  <>
+                    <p className="flex items-center gap-2 text-(--color-mute-deep)">
+                      <span className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white text-sm">👆</span>
+                      Left side: drag to move
+                    </p>
+                    <p className="flex items-center gap-2 text-(--color-mute-deep)">
+                      <span className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white text-sm">🎯</span>
+                      Right side: drag to aim, hold 🎯 to shoot
+                    </p>
+                    <p className="flex items-center gap-2 text-(--color-mute-deep)">
+                      <span className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white text-sm">↑</span>
+                      Tap buttons: jump, reload, switch weapon
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="flex items-center gap-2 text-(--color-mute-deep)">
+                      <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">W A S D</kbd> Move
+                    </p>
+                    <p className="flex items-center gap-2 text-(--color-mute-deep)">
+                      <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">Mouse</kbd> Aim
+                    </p>
+                    <p className="flex items-center gap-2 text-(--color-mute-deep)">
+                      <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">Click</kbd> Shoot
+                    </p>
+                    <p className="flex items-center gap-2 text-(--color-mute-deep)">
+                      <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">1 / 2 / 3</kbd> Switch weapon
+                    </p>
+                    <p className="flex items-center gap-2 text-(--color-mute-deep)">
+                      <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">R</kbd> Reload · <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">Shift</kbd> Sprint · <kbd className="px-2 py-0.5 rounded bg-white/10 font-mono">Space</kbd> Jump
+                    </p>
+                  </>
+                )}
               </div>
               {bestScore > 0 && (
                 <p className="tnum mt-3 text-xs leading-relaxed text-(--color-mute-deep)">
@@ -481,9 +718,15 @@ export default function FPSGame() {
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-(--color-ink-soft)">
         <span>
-          <strong className="text-(--color-ink)">Move:</strong> WASD · <strong className="text-(--color-ink)">Aim:</strong> mouse ·{' '}
-          <strong className="text-(--color-ink)">Shoot:</strong> click · <strong className="text-(--color-ink)">1-3:</strong> weapons ·{' '}
-          <strong className="text-(--color-ink)">R</strong> reload · <strong className="text-(--color-ink)">Shift</strong> sprint · <strong className="text-(--color-ink)">Space</strong> jump
+          {isTouchDevice ? (
+            <>Left: drag move · Right: drag aim + hold 🎯 fire · Buttons: jump/reload/switch</>
+          ) : (
+            <>
+              <strong className="text-(--color-ink)">Move:</strong> WASD · <strong className="text-(--color-ink)">Aim:</strong> mouse ·{' '}
+              <strong className="text-(--color-ink)">Shoot:</strong> click · <strong className="text-(--color-ink)">1-3:</strong> weapons ·{' '}
+              <strong className="text-(--color-ink)">R</strong> reload · <strong className="text-(--color-ink)">Shift</strong> sprint · <strong className="text-(--color-ink)">Space</strong> jump
+            </>
+          )}
         </span>
         {bestScore > 0 && (
           <span className="tnum rounded-full bg-(--color-line)/60 px-3 py-1 font-mono text-xs font-bold text-(--color-ink)">

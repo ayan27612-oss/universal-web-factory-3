@@ -117,6 +117,14 @@ export class FPSScene {
   private pointerLocked = false;
   private sensitivity = 0.002;
 
+  // Touch input
+  private touchMove: { x: number; y: number } | null = null;
+  private touchAim: { x: number; y: number } | null = null;
+  private touchShooting = false;
+  private touchJump = false;
+  private touchReload = false;
+  private touchWeaponSwitch: WeaponId | null = null;
+
   // Weapon
   private weaponGroup = new THREE.Group();
   private weaponMesh: THREE.Group | null = null;
@@ -1454,6 +1462,33 @@ export class FPSScene {
     this.sensitivity = value;
   }
 
+  // Touch input setters (called from Preact component)
+  setTouchMove(move: { x: number; y: number } | null): void {
+    this.touchMove = move;
+  }
+
+  setTouchAim(aim: { x: number; y: number } | null): void {
+    this.touchAim = aim;
+  }
+
+  setTouchShooting(shooting: boolean): void {
+    this.touchShooting = shooting;
+  }
+
+  setTouchJump(jump: boolean): void {
+    this.touchJump = jump;
+  }
+
+  setTouchReload(reload: boolean): void {
+    this.touchReload = reload;
+    if (reload) this.startReload();
+  }
+
+  setTouchWeaponSwitch(weaponId: WeaponId | null): void {
+    this.touchWeaponSwitch = weaponId;
+    if (weaponId) this.switchWeapon(weaponId);
+  }
+
   destroy(): void {
     this.destroyed = true;
     cancelAnimationFrame(this.raf);
@@ -1569,13 +1604,39 @@ export class FPSScene {
     // Apply gravity
     this.playerVelocity.y -= this.gravity * dt;
 
-    // Movement input
+    // Touch jump
+    if (this.touchJump && this.canJump) {
+      this.playerVelocity.y = this.jumpVelocity;
+      this.canJump = false;
+    }
+
+    // Touch reload
+    if (this.touchReload) {
+      this.startReload();
+      this.touchReload = false;
+    }
+
+    // Touch weapon switch
+    if (this.touchWeaponSwitch) {
+      this.switchWeapon(this.touchWeaponSwitch);
+      this.touchWeaponSwitch = null;
+    }
+
+    // Movement input - touch takes priority over keyboard
     const moveSpeed = this.moveSpeed * (this.isSprinting ? this.sprintMultiplier : 1);
     this.playerDirection.set(0, 0, 0);
-    if (this.moveForward) this.playerDirection.z -= 1;
-    if (this.moveBackward) this.playerDirection.z += 1;
-    if (this.moveLeft) this.playerDirection.x -= 1;
-    if (this.moveRight) this.playerDirection.x += 1;
+
+    if (this.touchMove) {
+      // Touch movement: x = strafe, y = forward/backward
+      this.playerDirection.x = this.touchMove.x;
+      this.playerDirection.z = -this.touchMove.y; // Negative because touch up = forward
+    } else {
+      // Keyboard movement
+      if (this.moveForward) this.playerDirection.z -= 1;
+      if (this.moveBackward) this.playerDirection.z += 1;
+      if (this.moveLeft) this.playerDirection.x -= 1;
+      if (this.moveRight) this.playerDirection.x += 1;
+    }
     this.playerDirection.normalize();
 
     // Apply movement relative to camera yaw
@@ -1614,6 +1675,19 @@ export class FPSScene {
     } else {
       this.camera.position.y = this.playerHeight;
       this.playerVelocity.y = 0;
+    }
+
+    // Camera rotation - touch aim takes priority over mouse
+    if (this.touchAim) {
+      this.yaw -= this.touchAim.x;
+      this.pitch -= this.touchAim.y;
+      this.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, this.pitch));
+      this.touchAim = null; // Consume the aim delta
+    }
+
+    // Touch shooting
+    if (this.touchShooting) {
+      this.shoot();
     }
 
     // Update camera rotation
