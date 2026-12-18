@@ -1,0 +1,14 @@
+{
+  "status": "UNINITIALIZED",
+  "projectName": "",
+  "repoName": "",
+  "domain": "",
+  "projectType": "website",
+  "tagline": "",
+  "primaryRoute": "/",
+  "languages": ["en"],
+  "localFirst": false,
+  "adsEnabled": false,
+  "pages": [],
+  "tools": []
+}
