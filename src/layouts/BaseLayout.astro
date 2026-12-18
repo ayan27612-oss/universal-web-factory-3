@@ -58,7 +58,7 @@ const nav = [
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C8F04A'/%3E%3Ctext x='16' y='23' font-size='17' font-family='Arial' font-weight='bold' fill='%230B0F14' text-anchor='middle'%3E%26gt;_%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171512'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='bold' fill='%23FAF6EE' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body class="min-h-screen bg-(--color-paper) text-(--color-ink) antialiased">
@@ -66,7 +66,7 @@ const nav = [
     <header class="sticky top-0 z-40 border-b border-(--color-line) bg-(--color-paper)/95 backdrop-blur">
       <div class="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <a href="/" class="flex min-w-0 items-center gap-2.5" aria-label="Ayan — Freelance Developer — home">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--color-accent) font-mono text-sm font-bold text-(--color-ondeep)" aria-hidden="true">&gt;_</span>
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--color-ink) font-display text-lg font-bold text-(--color-ondeep)" aria-hidden="true">A</span>
           <span class="truncate font-display text-[15px] font-bold whitespace-nowrap sm:text-lg">Ayan — Freelance Developer</span>
         </a>
         <nav class="hidden items-center gap-1 text-sm font-semibold md:flex" aria-label="Primary">
@@ -74,7 +74,7 @@ const nav = [
             <a href={n.href} class="inline-flex min-h-11 items-center rounded-full px-3.5 hover:bg-(--color-line)/60">{n.label}</a>
           ))}
         </nav>
-        <a href="/contact" class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-(--color-accent) px-5 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-ink)">Start a project</a>
+        <a href="/contact" class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-(--color-accent-deep) px-5 text-sm font-bold text-white transition hover:bg-(--color-ink)">Start a project</a>
       </div>
     </header>
 

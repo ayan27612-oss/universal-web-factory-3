@@ -1,36 +1,36 @@
-@import "@fontsource/sora/600.css";
-@import "@fontsource/sora/700.css";
-@import "@fontsource/sora/800.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/700.css";
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #0b0f14;
-  --color-sheet: #131a21;
-  --color-ink: #eef2f0;
-  --color-ink-soft: #a9b4b8;
-  --color-body: #dde5e2;
-  --color-accent: #c8f04a;
-  --color-accent-deep: #a8d62e;
-  --color-accent-text: #c8f04a;
-  --color-avail: #4ade80;
-  --color-line: #26303b;
-  --color-deep: #05080b;
-  --color-ondeep: #0b0f14;
-  --color-mute-deep: #a9b4b8;
-  --font-display: "Sora", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --color-paper: #faf6ee;
+  --color-sheet: #ffffff;
+  --color-ink: #171512;
+  --color-ink-soft: #5e574d;
+  --color-body: #332e27;
+  --color-accent: #c2410c;
+  --color-accent-deep: #9a3412;
+  --color-accent-text: #9a3412;
+  --color-avail: #12795b;
+  --color-line: #e7dcc6;
+  --color-deep: #171512;
+  --color-ondeep: #faf6ee;
+  --color-mute-deep: #c9bfa9;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -48,25 +48,22 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Engineering grid behind the hero: solid hairlines only, no gradient wash. */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgb(238 242 240 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(238 242 240 / 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
+.hero-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgb(250 246 238 / 0.055) 31px,
+    rgb(250 246 238 / 0.055) 32px
+  );
 }
 
 .hard-shadow {
-  box-shadow: 10px 10px 0 0 #c8f04a;
+  box-shadow: 10px 10px 0 0 #c2410c;
 }
 
 summary::-webkit-details-marker {
   display: none;
-}
-
-:focus-visible {
-  outline: 3px solid #c8f04a;
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

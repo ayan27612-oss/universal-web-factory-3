@@ -22,8 +22,8 @@ export default function CopyEmail({ label = 'Copy email address', copiedLabel = 
       aria-live="polite"
       class={
         dark
-          ? 'inline-flex min-h-11 items-center rounded-full border border-white/40 px-6 text-sm font-bold text-white transition hover:bg-white/10'
-          : 'inline-flex min-h-11 items-center rounded-full bg-(--color-ink) px-6 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-accent)'
+          ? 'inline-flex min-h-11 items-center rounded-full border border-(--color-ondeep)/40 px-6 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-ondeep)/10'
+          : 'inline-flex min-h-11 items-center rounded-full bg-(--color-ink) px-6 text-sm font-bold text-(--color-ondeep) transition hover:bg-(--color-accent-deep)'
       }
     >
       {copied ? copiedLabel : label}

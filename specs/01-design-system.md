@@ -1,51 +1,49 @@
-# Ayan — Freelance Developer — Bespoke Design System (v2, complete rewrite)
+# Ayan — Freelance Developer — Bespoke Design System
 
-Revision note: v1 (warm ivory + ink hero panel + vermilion + Space Grotesk/Manrope + photo workcard) was rejected by Ayan as not liked. This v2 scraps that direction entirely — different canvas, accent, type pairing, hero concept, section grammar and copy voice. Routes, estimator logic, legal suite content and SEO structure are retained; everything visual is new.
+Research basis: specs/01-niche-research.md. Category: solo-freelancer portfolio landing page for founders & small businesses. This is deliberately NOT an agency template, NOT a purple-gradient SaaS hero, and NOT the previous project's warm-paper/rust PDF-editor identity.
 
-Research basis: specs/01-niche-research.md (updated strategy: developer-native proof over agency polish).
+## 1. Niche & audience analysis
+A nervous small-business owner lands here for ~30 seconds deciding "can I trust this person with my first website?" Benchmarks (Framer templates, Upwork gigs, Contra portfolios) either look generic or hide price/next-step. Emotional signal we design for: **a builder's workbench** — ink-black hero panel where the founder's photo sits like a workcard, warm ivory sheet below, one vermilion accent used like a highlighter pen. Honest, tactile, human. No stock-office photography, no fake testimonial stars.
 
-## 1. Niche & audience analysis (v2)
-Ayan is a developer starting freelancing. His buyers split in two: small-business owners who need a trustworthy site, and founders/creators who hire people who visibly *think like builders*. v1 spoke only to the first with print-shop warmth. v2 speaks to both by showing the craft itself: a code-window hero, mono labels, a specification table for services, terminal-style process steps. Emotional signal: **competence you can inspect** — dark, precise, a little bit nerdy, zero salesy fluff. Benchmarks it deliberately differs from: light Framer templates (v1's neighbourhood), agency hero-with-stock-photo pages, and marketplace gig cards.
-
-## 2. Colour system (exact, v2)
-- Canvas (page, full-bleed dark): `#0B0F14`
-- Surface: `#131A21` · deeper panel: `#05080B`
-- Primary text: `#EEF2F0` · muted text: `#A9B4B8` (≥7:1 on canvas)
-- Accent (lime): `#C8F04A`, hover `#D9FF70`; lime is used with near-black text (`#0B0F14`) on pills/buttons, and as bold/mono accent text on dark (lime on `#0B0F14` ≈ 11:1)
-- Availability green dot: `#4ADE80`
-- Hairline border: `#26303B`
-- Syntax colours in the code window only: string `#F0A35E`, keyword `#7DD3FC`, muted `#7C8A94` (decorative, large/mono)
-- No gradients as decoration (except the hero's faint engineering grid lines in solid rgba white), no purple/indigo, no ivory/vermilion anywhere — v1 palette fully removed.
+## 2. Bespoke colour system (exact)
+- Canvas (page): `#FAF6EE` warm ivory
+- Sheet surface: `#FFFFFF`
+- Primary ink: `#171512`
+- Muted ink: `#5E574D` (≥6:1 on canvas for body copy)
+- Accent (highlighter vermilion): `#C2410C`, hover/deep `#9A3412` — white text on `#9A3412` passes AA; accent text on ivory used only bold/large or deep variant
+- Availability green: `#12795B`
+- Deep hero panel: `#171512` with ivory text `#FAF6EE`, muted-on-dark `#C9BFA9`
+- Hairline border: `#E7DCC6`
+- No gradients as decoration. No purple/indigo anywhere.
 
 ## 3. Typography (`@fontsource`, local, CSP-clean)
-- Display: **Sora 600/700/800** — geometric, technical, confident headlines; tight tracking.
-- Body/UI: **Inter 400/500/600/700** — neutral legibility for forms, FAQ and legal copy on dark.
-- Code/labels/prices: **JetBrains Mono 500/700**, `tabular-nums` for estimator figures, table prices, step numbers.
-- Scale: H1 clamp(2.6rem, 7vw, 4.8rem)/1.0; H2 clamp(1.9rem, 4.5vw, 3rem); section eyebrows are mono `// label` lines.
+- Display: **Space Grotesk 500/700** — engineered, confident, builder-like headlines; tight tracking, left-aligned, never centred hero mush.
+- Body/UI: **Manrope 400/500/600/700/800** — warm grotesque, highly legible for non-technical clients.
+- Labels/numbers/prices: **JetBrains Mono 500/700** with `tabular-nums` for estimator prices, timelines, starting-at figures.
+- Scale: H1 clamp(2.4rem, 6vw, 4.25rem)/1.02; H2 clamp(1.75rem,4vw,2.6rem); body 1.05–1.125rem/1.65.
 
-## 4. Surface, depth, motion (v2)
-- Radius: windows/panels 16–20px, pills full. Depth = 1px borders + one lime hard offset shadow on the founder card only (kept from v1 as a signature, recoloured lime).
-- Hero texture: faint 44px engineering grid (CSS linear-gradients, solid rgba) — graph-paper/build-table feel.
-- Motion: 160ms ease hovers (row background lift, button colour swap); `prefers-reduced-motion` honoured. No parallax, no marquees, no scroll effects.
+## 4. Surface, depth, motion
+- Radius: cards 18px, panels 24px, buttons full pill. 1px hairlines, almost no shadow except the founder workcard (offset hard shadow `8px 8px 0 #C2410C` — a printed-card/print-shop feel, zero blur-glass).
+- Texture: faint ruled-line / dot rhythm in hero panel via CSS gradients (solid colours only).
+- Motion: 160ms ease hovers (translate on cards), focus-visible 3px accent outline. `prefers-reduced-motion` honoured. No scroll-jacking, no parallax.
 
-## 5. Layout architecture (v2 landing-page)
-Full-bleed dark canvas, content max-w-6xl, hairline section rules instead of inset panels:
-1. Header ≤72px sticky dark: `>_` mark + "Ayan — Freelance Developer", mono-ish nav (Services / Work / Pricing / FAQ), lime `Start a project` pill with black text.
-2. Hero (full-bleed, grid texture, bottom hairline): mono eyebrow `// freelance web developer — available`, giant Sora H1 ("I build websites that work as hard as you do." with lime accent word), short direct sub, lime + outline CTAs, mono microline (from ₹9,999 · 5–7 days · <24h reply). Right: **code-window proof card** (`ayan.build(...)` in JetBrains Mono with syntax colours, window chrome dots, founder avatar + name/role in its footer bar) — the craft is the visual.
-3. Stat strip: border-top mono row (16 tools shipped · ₹9,999+ starting · <24h replies · 1 person, direct).
-4. Services as a **specification table**: full-width rows (index · title + deliverables · mono price/time · arrow), hairline separated, hover lift — no cards.
-5. Studio work as numbered rows 01–03 with mono tags; honest live examples, no fake clients.
-6. Process as four `step-01 … step-04` terminal columns with day ranges.
-7. Pricing: estimator restyled for dark (lime result figures on near-black panel, black-on-lime email CTA; logic unchanged, still mailto-only, ErrorBoundary-wrapped).
-8. Why-starting-out: two-column hairline row list instead of cards.
-9. FAQ: full-width border-top rows, native `<details>`, large Sora questions.
-10. Closing CTA: no panel — giant Sora line, lime email button, copy-email outline button, underlined direct email.
-11. Footer: dark surface, Explore + Trust & legal columns, "Built by Ayan" + nowrap email.
-
-Legal/trust pages keep their content, restyled to the v2 dark tokens (light text on `#0B0F14`, lime accents, founder card with lime hard shadow).
+## 5. Layout architecture (landing-page)
+High-conversion narrative rhythm, single column flow with max-w-6xl (72rem):
+1. Header ≤72px mobile / ≤72px desktop, sticky, ivory/95 blur, hairline bottom: brand mark + "Ayan — Freelance Developer", nav (Services · Work · Pricing · FAQ) + `Start a project` pill (≥44px).
+2. Hero (deep ink panel, rounded-3xl inset on ivory): left = availability pill, H1 "Websites that turn visitors into customers.", sub with niche (founders, cafés, coaches, startups), price/timeline anchor in mono, dual CTA (Start a project → /contact, See pricing ↓ #pricing). Right = founder photo workcard with hard vermilion shadow, name/role, "Replies within 24 hours".
+3. Proof strip: three mono statscards (live studio builds, 16 working web tools shipped, from-price) — honest, verifiable.
+4. Services: 3 cards (Landing pages / Business websites / Web apps & tools) each with deliverables list + starting price + timeline.
+5. Selected studio work: 3 build cards presented as "what I can build for you — live examples", each linking to live demo concepts; explicitly no fake clients.
+6. Process: 4 numbered steps (Say hello → Design → Build → Launch & care) with day ranges.
+7. Pricing + interactive estimator (Preact island, ErrorBoundary): project-type presets, add-on toggles, live range + timeline, builds a prefilled `mailto:` enquiry. Zero outbound, zero stored data.
+8. Why hire me starting out: 4 honest advantages vs agency.
+9. FAQ: `<details>` x6 handling price, timeline, revisions, hosting/domain, payment, "you're new — why trust you?".
+10. Founder band: photo + short story → /about.
+11. Closing CTA (deep ink panel): one line + email CTA + copy-email button.
+12. Footer: brand, Services links (#), trust links (/about /contact /privacy /terms), "Built by Ayan" + nowrap email, © 2026.
 
 ## 6. Responsive & accessible laws
-375/768/1440 zero horizontal overflow (`min-w-0` on grid/flex children); WCAG AA on dark (primary `#EEF2F0`, muted `#A9B4B8`, lime-on-black for accents, black-on-lime for buttons); all interactive ≥44px; single H1; native `<details>` FAQ; alt text on founder photo; focus-visible outlines in lime.
+375/768/1440 zero horizontal overflow (`min-w-0` on flex/grid children, `overflow-x: hidden` guard on body); WCAG AA contrast (body ink/muted on ivory, ivory on ink/vermilion-deep); all interactive ≥44px; single H1 per page; logical heading order; alt text on founder photo; FAQ using native `<details>` (keyboard-free, JS-free).
 
-## 7. SEO / schema (unchanged structure)
-Unique title/description/canonical/OG/Twitter per page; JSON-LD Organization + Person (Ayan, `/images/founder-ayan.webp`) everywhere; homepage adds WebSite, ProfessionalService, FAQPage matching the visible FAQ.
+## 7. SEO / schema
+Unique title/description/canonical/OG/Twitter per page (BaseLayout). JSON-LD graph on every page: Organization + Person (Ayan, Founder & Developer, `/images/founder-ayan.webp`). Homepage adds WebSite, ProfessionalService (Service), and FAQPage matching the visible FAQ exactly.
