@@ -1,12 +1,13 @@
-// Safe local persistence for PixelTrim settings only.
-// Images themselves are NEVER stored — they stay in memory for the session.
-const KEY = 'pixeltrim:settings:v1';
+// Safe local persistence for PDFNest tool preferences only.
+// PDFs themselves are NEVER stored — they stay in memory for the session.
+const KEY = 'pdfnest:settings:v1';
 
 export interface StoredSettings {
+  preset?: string;
+  dpi?: number;
   format?: string;
   quality?: number;
-  maxWidth?: number;
-  preset?: string;
+  splitMode?: string;
 }
 
 export function loadSettings(): StoredSettings {
@@ -22,7 +23,8 @@ export function loadSettings(): StoredSettings {
 
 export function saveSettings(settings: StoredSettings): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(settings));
+    const merged = { ...loadSettings(), ...settings };
+    localStorage.setItem(KEY, JSON.stringify(merged));
   } catch {
     // Storage may be unavailable (private mode) — settings simply won't persist.
   }

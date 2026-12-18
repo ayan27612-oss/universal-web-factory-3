@@ -1,6 +1,11 @@
 import { useState } from 'preact/hooks';
 
-export default function CopyEmail() {
+interface Props {
+  label?: string;
+  copiedLabel?: string;
+}
+
+export default function CopyEmail({ label = 'Copy email address', copiedLabel = 'Email copied ✓' }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -17,10 +22,10 @@ export default function CopyEmail() {
     <button
       type="button"
       onClick={copy}
-      class="inline-flex min-h-11 items-center rounded-full bg-[#9A3412] px-6 text-sm font-semibold text-white transition hover:bg-[#7C2D12]"
+      class="inline-flex min-h-11 items-center rounded-full bg-[#211A13] px-6 text-sm font-semibold text-white transition hover:bg-[#7C2D12]"
       aria-live="polite"
     >
-      {copied ? 'Email copied ✓' : 'Copy email address'}
+      {copied ? copiedLabel : label}
     </button>
   );
 }

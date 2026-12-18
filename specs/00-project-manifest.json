@@ -1,22 +1,259 @@
 {
   "status": "ACTIVE",
-  "projectName": "PixelTrim",
+  "projectName": "PDFNest",
   "repoName": "universal-web-factory-3",
-  "domain": "https://pixeltrim.pages.dev",
+  "domain": "https://pdfnest.pages.dev",
   "projectType": "tool-website",
-  "tagline": "Compress and convert PNG, JPG & WebP images locally — live before/after file sizes, nothing uploaded.",
+  "tagline": "Merge, split, compress and convert PDFs locally in 6 languages — nothing uploaded.",
   "primaryRoute": "/",
-  "languages": ["en"],
+  "languages": [
+    "en",
+    "hi",
+    "es",
+    "de",
+    "fr",
+    "pt"
+  ],
   "localFirst": true,
   "adsEnabled": false,
   "pages": [
-    { "route": "/", "title": "PixelTrim — Local Image Compressor & Converter" },
-    { "route": "/about", "title": "About PixelTrim & Founder Ayan" },
-    { "route": "/contact", "title": "Contact PixelTrim" },
-    { "route": "/privacy", "title": "Privacy Policy — PixelTrim" },
-    { "route": "/terms", "title": "Terms of Use — PixelTrim" }
+    {
+      "route": "/",
+      "title": "PDFNest home (en)"
+    },
+    {
+      "route": "/merge-pdf",
+      "title": "Merge PDF (en)"
+    },
+    {
+      "route": "/split-pdf",
+      "title": "Split & Extract PDF Pages (en)"
+    },
+    {
+      "route": "/compress-pdf",
+      "title": "Compress PDF (en)"
+    },
+    {
+      "route": "/pdf-to-images",
+      "title": "PDF to Images (en)"
+    },
+    {
+      "route": "/about",
+      "title": "about (en)"
+    },
+    {
+      "route": "/contact",
+      "title": "contact (en)"
+    },
+    {
+      "route": "/privacy",
+      "title": "privacy (en)"
+    },
+    {
+      "route": "/terms",
+      "title": "terms (en)"
+    },
+    {
+      "route": "/hi/",
+      "title": "PDFNest home (hi)"
+    },
+    {
+      "route": "/hi/merge-pdf",
+      "title": "Merge PDF (hi)"
+    },
+    {
+      "route": "/hi/split-pdf",
+      "title": "Split & Extract PDF Pages (hi)"
+    },
+    {
+      "route": "/hi/compress-pdf",
+      "title": "Compress PDF (hi)"
+    },
+    {
+      "route": "/hi/pdf-to-images",
+      "title": "PDF to Images (hi)"
+    },
+    {
+      "route": "/hi/about",
+      "title": "about (hi)"
+    },
+    {
+      "route": "/hi/contact",
+      "title": "contact (hi)"
+    },
+    {
+      "route": "/hi/privacy",
+      "title": "privacy (hi)"
+    },
+    {
+      "route": "/hi/terms",
+      "title": "terms (hi)"
+    },
+    {
+      "route": "/es/",
+      "title": "PDFNest home (es)"
+    },
+    {
+      "route": "/es/unir-pdf",
+      "title": "Merge PDF (es)"
+    },
+    {
+      "route": "/es/dividir-pdf",
+      "title": "Split & Extract PDF Pages (es)"
+    },
+    {
+      "route": "/es/comprimir-pdf",
+      "title": "Compress PDF (es)"
+    },
+    {
+      "route": "/es/pdf-a-imagenes",
+      "title": "PDF to Images (es)"
+    },
+    {
+      "route": "/es/about",
+      "title": "about (es)"
+    },
+    {
+      "route": "/es/contact",
+      "title": "contact (es)"
+    },
+    {
+      "route": "/es/privacy",
+      "title": "privacy (es)"
+    },
+    {
+      "route": "/es/terms",
+      "title": "terms (es)"
+    },
+    {
+      "route": "/de/",
+      "title": "PDFNest home (de)"
+    },
+    {
+      "route": "/de/pdf-zusammenfuegen",
+      "title": "Merge PDF (de)"
+    },
+    {
+      "route": "/de/pdf-aufteilen",
+      "title": "Split & Extract PDF Pages (de)"
+    },
+    {
+      "route": "/de/pdf-komprimieren",
+      "title": "Compress PDF (de)"
+    },
+    {
+      "route": "/de/pdf-in-bilder",
+      "title": "PDF to Images (de)"
+    },
+    {
+      "route": "/de/about",
+      "title": "about (de)"
+    },
+    {
+      "route": "/de/contact",
+      "title": "contact (de)"
+    },
+    {
+      "route": "/de/privacy",
+      "title": "privacy (de)"
+    },
+    {
+      "route": "/de/terms",
+      "title": "terms (de)"
+    },
+    {
+      "route": "/fr/",
+      "title": "PDFNest home (fr)"
+    },
+    {
+      "route": "/fr/fusionner-pdf",
+      "title": "Merge PDF (fr)"
+    },
+    {
+      "route": "/fr/diviser-pdf",
+      "title": "Split & Extract PDF Pages (fr)"
+    },
+    {
+      "route": "/fr/compresser-pdf",
+      "title": "Compress PDF (fr)"
+    },
+    {
+      "route": "/fr/pdf-en-images",
+      "title": "PDF to Images (fr)"
+    },
+    {
+      "route": "/fr/about",
+      "title": "about (fr)"
+    },
+    {
+      "route": "/fr/contact",
+      "title": "contact (fr)"
+    },
+    {
+      "route": "/fr/privacy",
+      "title": "privacy (fr)"
+    },
+    {
+      "route": "/fr/terms",
+      "title": "terms (fr)"
+    },
+    {
+      "route": "/pt/",
+      "title": "PDFNest home (pt)"
+    },
+    {
+      "route": "/pt/juntar-pdf",
+      "title": "Merge PDF (pt)"
+    },
+    {
+      "route": "/pt/dividir-pdf",
+      "title": "Split & Extract PDF Pages (pt)"
+    },
+    {
+      "route": "/pt/comprimir-pdf",
+      "title": "Compress PDF (pt)"
+    },
+    {
+      "route": "/pt/pdf-para-imagens",
+      "title": "PDF to Images (pt)"
+    },
+    {
+      "route": "/pt/about",
+      "title": "about (pt)"
+    },
+    {
+      "route": "/pt/contact",
+      "title": "contact (pt)"
+    },
+    {
+      "route": "/pt/privacy",
+      "title": "privacy (pt)"
+    },
+    {
+      "route": "/pt/terms",
+      "title": "terms (pt)"
+    }
   ],
   "tools": [
-    { "route": "/", "slug": "pixeltrim", "name": "PixelTrim Image Compressor & Converter" }
+    {
+      "route": "/merge-pdf",
+      "slug": "merge-pdf",
+      "name": "Merge PDF"
+    },
+    {
+      "route": "/split-pdf",
+      "slug": "split-pdf",
+      "name": "Split & Extract PDF Pages"
+    },
+    {
+      "route": "/compress-pdf",
+      "slug": "compress-pdf",
+      "name": "Compress PDF"
+    },
+    {
+      "route": "/pdf-to-images",
+      "slug": "pdf-to-images",
+      "name": "PDF to Images"
+    }
   ]
 }

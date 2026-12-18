@@ -18,7 +18,7 @@
   --color-savings: #115e59;
   --color-line: #e3d9c4;
   --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", "Nirmala UI", ui-sans-system, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 

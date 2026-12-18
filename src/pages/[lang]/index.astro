@@ -1,0 +1,11 @@
+---
+import HomePage from '../../components/pages/HomePage.astro';
+import { NON_EN, type Locale } from '../../data/tools-registry';
+
+export function getStaticPaths() {
+  return NON_EN.map((lang) => ({ params: { lang }, props: { locale: lang as Locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+---
+<HomePage locale={locale} />

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CopyEmail from '../preact/CopyEmail';
+import { getContent } from '../../data/i18n';
+import { trustPath, type Locale, type TrustPage } from '../../data/tools-registry';
+
+interface Props { locale: Locale; page: TrustPage }
+const { locale, page } = Astro.props;
+const c = getContent(locale);
+const titles: Record<TrustPage, string> = {
+  about: c.aboutTitle,
+  contact: c.contactTitle,
+  privacy: c.privacyTitle,
+  terms: c.termsTitle,
+};
+const paras: Record<TrustPage, string[]> = {
+  about: c.aboutParas,
+  contact: c.contactParas,
+  privacy: c.privacyParas,
+  terms: c.termsParas,
+};
+const title = titles[page];
+---
+
+<BaseLayout title={`${title} — PDFNest`} description={title} locale={locale} route={{ kind: 'trust', page }}>
+  <section class="mx-auto max-w-4xl px-4 pt-10 sm:px-6 sm:pt-14">
+    <h1 class="font-display text-4xl leading-[1.05] font-bold sm:text-5xl">{title}</h1>
+
+    {paras[page].map((p) => <p class="mt-5 leading-relaxed text-[#3E372D]">{p}</p>)}
+
+    {page === 'about' && (
+      <div class="mt-10 rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-6 sm:p-8">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+          <img src="/images/founder-ayan.webp" alt="Ayan — Founder & Developer of PDFNest" class="h-36 w-36 shrink-0 rounded-2xl object-cover" width="144" height="144" />
+          <div class="min-w-0">
+            <h2 class="font-display text-2xl font-bold">{c.founderTitle}</h2>
+            <p class="mt-0.5 text-sm font-semibold tracking-wide text-[#9A3412] uppercase">Ayan — {c.founderRole}</p>
+            <a href="mailto:ayan.careers.123@gmail.com" class="mt-2 inline-block max-w-full font-mono text-sm whitespace-nowrap text-[#115E59] hover:underline">ayan.careers.123@gmail.com</a>
+          </div>
+        </div>
+        {c.founderBio.map((p) => <p class="mt-4 leading-relaxed text-[#3E372D]">{p}</p>)}
+      </div>
+    )}
+
+    {page === 'contact' && (
+      <div class="mt-8 rounded-3xl border border-[#E3D9C4] bg-[#FFFDF8] p-6 sm:p-8">
+        <p class="text-sm font-semibold tracking-widest text-[#5C5347] uppercase">Email</p>
+        <p class="mt-2 font-mono text-lg whitespace-nowrap text-[#211A13] sm:text-2xl">ayan.careers.123@gmail.com</p>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#5C5347]">{c.contactExpect}</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="mailto:ayan.careers.123@gmail.com" class="inline-flex min-h-11 items-center rounded-full bg-[#9A3412] px-6 text-sm font-semibold text-white hover:bg-[#7C2D12]">{c.writeEmail}</a>
+          <CopyEmail client:load label={c.copyEmail} copiedLabel={c.emailCopied} />
+        </div>
+      </div>
+    )}
+
+    {page === 'privacy' && (
+      <p class="mt-8 text-sm text-[#5C5347]">
+        {c.updated} ·{' '}
+        <a href="mailto:ayan.careers.123@gmail.com" class="font-medium whitespace-nowrap text-[#9A3412] hover:underline">ayan.careers.123@gmail.com</a>
+      </p>
+    )}
+
+    {page === 'terms' && (
+      <div class="mt-8 rounded-2xl border border-[#9A3412]/30 bg-[#9A3412]/5 p-5 text-sm leading-relaxed text-[#3E372D]">
+        <p>{c.liability}</p>
+        <p class="mt-3">
+          {c.updated} ·{' '}
+          <a href="mailto:ayan.careers.123@gmail.com" class="font-medium whitespace-nowrap text-[#9A3412] hover:underline">ayan.careers.123@gmail.com</a>
+        </p>
+      </div>
+    )}
+
+    <div class="mt-10 border-t border-[#E3D9C4] pt-8">
+      <h2 class="font-display text-2xl font-bold sm:text-3xl">{c.privacyStripTitle}</h2>
+      {c.privacyStrip.map((p) => <p class="mt-3 leading-relaxed text-[#3E372D]">{p}</p>)}
+      <h2 class="mt-8 font-display text-2xl font-bold sm:text-3xl">{c.howTitle}</h2>
+      <ol class="mt-4 space-y-3">
+        {c.howSteps.map((s) => (
+          <li class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-4">
+            <p class="font-display text-base font-bold">{s.t}</p>
+            <p class="mt-1 text-sm leading-relaxed text-[#5C5347]">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <nav class="mt-10 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="PDFNest">
+      <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={trustPath(locale, 'about')}>{c.aboutTitle}</a>
+      <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={trustPath(locale, 'contact')}>{c.contactTitle}</a>
+      <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={trustPath(locale, 'privacy')}>{c.privacyTitle}</a>
+      <a class="inline-flex min-h-11 items-center hover:text-[#9A3412]" href={trustPath(locale, 'terms')}>{c.termsTitle}</a>
+    </nav>
+  </section>
+</BaseLayout>

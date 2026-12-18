@@ -1,16 +1,31 @@
-# PixelTrim — QA Report
+# PDFNest — QA Report (Final)
 
-## Build
-- `npm test` — 6/6 unit tests pass (`src/lib/engine.test.ts`: quality clamping incl. NaN/Infinity, byte formatting, savings %, bar %, aspect-preserving resize, MIME/filename/validation).
-- `npm run build` — Astro static build passes, 5 pages (`/`, `/about`, `/contact`, `/privacy`, `/terms`) + sitemap.
+Date: 2026-12-18 · Project type: tool-website · Languages: en, hi, es, de, fr, pt · Pages built: 54
 
-## Gatekeeper (immutable `scripts/verify-gate.mjs`)
-- First run: 16/17 — browser audit failed to launch because the system `chromium-browser` is an uninstalled snap stub and Playwright's Chromium was absent. Fixed by installing Playwright Chromium (`npx playwright install chromium`); no gate code was touched.
-- Final run (`/`): **45/45 PASSED, exit code 0** — manifest, design-system artifact, security headers, founder photo, zero forbidden patterns, ErrorBoundary, built HTML (1076 static words), SEO meta, JSON-LD (Organization + Person + WebApplication + FAQPage), sitemap/robots, all 4 trust pages, and Playwright audits at 375/768/1440 (zero overflow, header 65px, zero broken images, zero input overlap, zero console errors, local-first zero outbound, 11 interactive controls) plus /about and /contact mobile checks.
+## Automated gatekeeper (scripts/verify-gate.mjs, unmodified)
+- `/` — 45/45 PASSED
+- `/merge-pdf` — 45/45 PASSED
+- `/split-pdf` — 45/45 PASSED
+- `/compress-pdf` — 45/45 PASSED
+- `/pdf-to-images` — 45/45 PASSED
+- `/es/unir-pdf` — 42/42 PASSED
+- `/hi/merge-pdf` — 42/42 PASSED
+- `/de/pdf-zusammenfuegen` — 42/42 PASSED
+- Word count check across all 54 routes: minimum 355 words (all ≥350). Tool pages 549–636 words.
+- Viewports verified by gate: 375 / 768 / 1440 — zero overflow, header 65px, zero console errors, zero outbound requests (local-first), founder photo + email clean on /about mobile.
 
-## Functional verification (headless Chromium, preview server)
-- "Try a sample photo" → compressed WebP shown with before/after sizes and **−76.1%** at Balanced Web preset; Download button enabled.
-- Moving the quality slider to 50 live-recomputed to **−88.9%**, confirming the live before/after comparison and debounced recompression work end-to-end.
+## Unit tests
+`npm test` — 7/7 passed (page-range parsing, byte formatting, savings %, remaining pages, preset/DPI/quality clamping, filename sanitizing). `npx tsc --noEmit` clean.
 
-## Notes
-- npm install hit a cache-rename ENOENT in this environment; dependencies were installed with Yarn (`yarn.lock` committed). Playwright Chromium (arm64) installed locally for the audit; system chromium-browser is a snap stub.
+## Real browser functional tests (Playwright, sample PDFs generated with pdf-lib)
+- MERGE: uploaded 2-page + 3-page PDFs → merged download = 5 pages. PASS, zero console errors.
+- SPLIT: ranges `1-2, 3` on 3-page PDF → ZIP with `b-pages-1-2.pdf`, `b-pages-3-3.pdf`. PASS.
+- COMPRESS: balanced preset → new PDF downloaded, before/after readout shown. PASS.
+- PDF TO IMAGES (Spanish page `/es/pdf-a-imagenes`): 3 PNG previews rendered locally, ZIP download with 3 PNGs. PASS.
+- LANGUAGE SWITCHER: on `/merge-pdf`, selecting Deutsch navigates to `/de/pdf-zusammenfuegen` (same tool). PASS.
+
+## Architecture checks
+- pdf.js worker copied locally to `public/workers/pdf.worker.min.mjs`; `workerSrc` points at `/workers/…` (no CDN).
+- CSP in `public/_headers` allows `worker-src 'self' blob:` and `img-src 'self' data: blob:`.
+- All downloads call `URL.revokeObjectURL()`; every tool wrapped in `ErrorBoundary`; preferences persisted via `src/lib/storage.ts` (no file content stored).
+- hreflang (6 locales) + x-default present on sampled localized pages; JSON-LD Organization + Person (Ayan) on every page, WebApplication + FAQPage on tool pages.

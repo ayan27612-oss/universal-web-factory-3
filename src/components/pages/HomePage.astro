@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ErrorBoundary from '../preact/ErrorBoundary';
+import PdfTool from '../preact/PdfTool';
+import { getContent } from '../../data/i18n';
+import { TOOLS, toolPath, type Locale } from '../../data/tools-registry';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = getContent(locale);
+const site = 'https://pdfnest.pages.dev';
+const schema = [{
+  '@type': 'WebSite',
+  '@id': `${site}/${locale === 'en' ? '' : locale + '/'}#home-website`,
+  name: 'PDFNest',
+  url: `${site}${locale === 'en' ? '/' : `/${locale}/`}`,
+  inLanguage: locale,
+}];
+---
+
+<BaseLayout title={c.meta.homeTitle} description={c.meta.homeDesc} locale={locale} route={{ kind: 'home' }} schema={schema}>
+  <section class="mx-auto max-w-6xl px-4 pt-10 pb-4 sm:px-6 sm:pt-14">
+    <p class="inline-flex min-h-8 items-center rounded-full border border-[#115E59]/30 bg-[#115E59]/10 px-3 text-xs font-bold tracking-wide text-[#115E59] uppercase">{c.ui.localBadge}</p>
+    <h1 class="mt-4 max-w-3xl font-display text-4xl leading-[1.05] font-bold text-[#211A13] sm:text-5xl">{c.heroH1}</h1>
+    <p class="mt-3 max-w-2xl text-lg text-[#5C5347]">{c.heroSub}</p>
+    <div class="mt-7">
+      <ErrorBoundary client:load>
+        <PdfTool client:load toolId="merge" ui={c.ui} />
+      </ErrorBoundary>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-label={c.ui.navTools}>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {TOOLS.map((t) => (
+        <a href={toolPath(locale, t.id)} class="group flex min-h-11 flex-col rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5 transition hover:-translate-y-0.5 hover:border-[#9A3412]/50">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#9A3412]/10 font-display text-xl text-[#9A3412]" aria-hidden="true">{t.glyph}</span>
+          <span class="mt-3 font-display text-xl font-bold text-[#211A13]">{c.toolsNav[t.id].name}</span>
+          <span class="mt-1 text-sm text-[#5C5347]">{c.toolsNav[t.id].desc}</span>
+          <span class="mt-3 text-sm font-semibold text-[#9A3412]">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6" id="guide">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div class="min-w-0">
+        <h2 class="font-display text-3xl font-bold">{c.guideTitle}</h2>
+        {c.homeIntro.map((p) => <p class="mt-4 leading-relaxed text-[#3E372D]">{p}</p>)}
+      </div>
+      <div class="min-w-0">
+        <h2 class="font-display text-3xl font-bold">{c.howTitle}</h2>
+        <ol class="mt-4 space-y-4">
+          {c.howSteps.map((s) => (
+            <li class="rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] p-5">
+              <p class="font-display text-lg font-bold text-[#211A13]">{s.t}</p>
+              <p class="mt-1 text-sm leading-relaxed text-[#5C5347]">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <div class="rounded-3xl bg-[#211A13] p-6 text-[#F6F1E7] sm:p-8" style="background-image:radial-gradient(rgba(246,241,231,0.14) 1px, transparent 1px);background-size:18px 18px;">
+      <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">{c.privacyStripTitle}</h2>
+      {c.privacyStrip.map((p) => <p class="mt-3 max-w-3xl leading-relaxed text-[#E8DFC9]">{p}</p>)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <h2 class="font-display text-3xl font-bold">{c.faqsTitle}</h2>
+    <div class="mt-5 space-y-3">
+      {c.faqs.map((f) => (
+        <details class="group rounded-2xl border border-[#E3D9C4] bg-[#FFFDF8] px-5 py-1">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#211A13]">{f.q}<span aria-hidden="true" class="text-[#9A3412]">+</span></summary>
+          <p class="pb-4 leading-relaxed text-[#5C5347]">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

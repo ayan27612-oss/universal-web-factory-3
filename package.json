@@ -1,5 +1,5 @@
 {
-  "name": "pixeltrim",
+  "name": "pdfnest",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "tsc src/lib/engine.ts src/lib/engine.test.ts --outDir /tmp/pixeltrim-tests --module esnext --target es2022 --moduleResolution bundler && node --test /tmp/pixeltrim-tests/engine.test.js"
+    "test": "tsc src/lib/pdfEngine.ts src/lib/pdfEngine.test.ts --outDir /tmp/pdfnest-tests --module esnext --target es2022 --moduleResolution bundler && sed -i \"s|'./pdfEngine'|'./pdfEngine.js'|\" /tmp/pdfnest-tests/pdfEngine.test.js && node --test /tmp/pdfnest-tests/pdfEngine.test.js"
   },
   "dependencies": {
     "@astrojs/preact": "^4.0.0",
@@ -16,6 +16,9 @@
     "@fontsource/inter": "^5.1.0",
     "@fontsource/jetbrains-mono": "^5.1.0",
     "astro": "^5.7.0",
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
     "preact": "^10.26.0"
   },
   "devDependencies": {

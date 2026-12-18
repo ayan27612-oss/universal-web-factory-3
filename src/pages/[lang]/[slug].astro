@@ -1,0 +1,29 @@
+---
+import ToolPage from '../../components/pages/ToolPage.astro';
+import TrustPage from '../../components/pages/TrustPage.astro';
+import { NON_EN, TOOLS, TRUST_PAGES, type Locale, type ToolId, type TrustPage as TrustKind } from '../../data/tools-registry';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const lang of NON_EN) {
+    for (const t of TOOLS) {
+      paths.push({
+        params: { lang, slug: t.slugs[lang] },
+        props: { locale: lang as Locale, kind: 'tool' as const, toolId: t.id as ToolId },
+      });
+    }
+    for (const page of TRUST_PAGES) {
+      paths.push({
+        params: { lang, slug: page },
+        props: { locale: lang as Locale, kind: 'trust' as const, page: page as TrustKind },
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, kind, toolId, page } = Astro.props as
+  | { locale: Locale; kind: 'tool'; toolId: ToolId }
+  | { locale: Locale; kind: 'trust'; page: TrustKind };
+---
+{kind === 'tool' ? <ToolPage locale={locale} toolId={toolId} /> : <TrustPage locale={locale} page={page} />}
