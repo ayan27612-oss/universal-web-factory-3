@@ -1,101 +1,124 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CopyEmail from '../components/preact/CopyEmail';
+
 const email = 'ayan.careers.123@gmail.com';
+const projectName = 'Bulk Format Converter';
+const site = 'https://bulk-format-converter.pages.dev';
+
+const pageSchema = {
+  '@type': 'AboutPage',
+  '@id': `${site}/about#page`,
+  name: 'About Bulk Format Converter & Ayan, Founder & Developer',
+  description: 'Meet Ayan, Founder & Developer behind Bulk Format Converter — a free, privacy-first, local-only batch file format converter for images, documents, data, audio, and video. Learn the philosophy, tech stack, and how to reach the maker.',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${site}/#ayan`,
+  },
+};
 ---
 
 <BaseLayout
-  title="About Ayan Games & Ayan — Founder & Developer"
-  description="Meet Ayan, Founder & Developer behind Ayan Games — free Three.js browser games including Sky Hunter 3D (bird hunting) and Tactical Vector FPS (wave shooter). Why these games, how they're built, and how to reach the person who made them."
+  title="About Bulk Format Converter & Ayan, Founder & Developer"
+  description="Meet Ayan, Founder & Developer behind Bulk Format Converter — a free, privacy-first, local-only batch file format converter for images, documents, data, audio, and video. Learn the philosophy, tech stack, and how to reach the maker."
+  schema={[pageSchema]}
 >
-  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">About</p>
-    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Hi, I’m Ayan — I build games you can play in one click.</h1>
-    <p class="mt-4 text-lg leading-relaxed text-(--color-ink-soft)">
-      Ayan Games exists for a simple reason: browser games shouldn't need downloads, accounts, or loading screens. I wanted the opposite: honest pages where the game is already running behind the start panel, and pressing Play is the only obstacle between you and the action.
-    </p>
+  <div class="about-page">
+    <header class="about-hero">
+      <p class="text-xs font-extrabold tracking-widest text-(--color-accent) uppercase mb-4">About</p>
+      <h1 class="about-hero-title">Bulk Format Converter — Built for Developers Who Value Privacy & Speed</h1>
+      <p class="about-hero-subtitle">A free, local-first, batch file format converter that runs entirely in your browser. No uploads. No accounts. No tracking. Just drag, drop, convert, and download a ZIP.</p>
+    </header>
 
-    <article class="stage-shadow mt-10 flex flex-col gap-6 rounded-3xl bg-(--color-sheet) p-6 sm:flex-row sm:p-8">
-      <img src="/images/founder-ayan.webp" alt="Ayan, Founder and Developer, smiling at the camera" width="480" height="480" class="aspect-square w-44 shrink-0 rounded-2xl object-cover sm:w-52" />
-      <div class="min-w-0">
-        <h2 class="font-display text-2xl font-bold">Ayan</h2>
-        <p class="mt-0.5 text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Founder &amp; Developer</p>
-        <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">
-          Built and founded by <strong class="text-(--color-ink)">Ayan</strong>, an independent founder and developer focused on crafting
-          fast, thoughtful, and genuinely useful web products. Every project is engineered from the ground up with clean UX, strong
-          performance, and respect for user privacy.
+    <section class="about-founder" aria-labelledby="founder-heading">
+      <img
+        src="/images/founder-ayan.webp"
+        alt="Ayan, Founder & Developer of Bulk Format Converter"
+        class="about-founder-avatar"
+        width="200"
+        height="200"
+        loading="eager"
+      />
+      <div class="about-founder-info">
+        <h2 id="founder-heading">Ayan</h2>
+        <p class="about-founder-role">Founder &amp; Developer</p>
+        <p class="about-founder-bio">
+          Built and founded by <strong>Ayan</strong>, an independent founder and developer focused on crafting fast, thoughtful, and genuinely useful web products. Every project is engineered from the ground up with clean UX, strong performance, and respect for user privacy.
         </p>
-        <p class="mt-3 text-sm leading-relaxed text-(--color-ink-soft) sm:text-base">
-          For the games, that discipline shows up in the details: hand-built Three.js scenes, pure TypeScript game logic separated from
-          rendering, local-first persistence, synthesized audio (zero audio files), and static deployment — private by architecture,
-          not by promise. When WebGL cannot start, the game says so calmly and the written guide still teaches the skill.
+        <p class="about-founder-bio">
+          <strong>Bulk Format Converter</strong> was born from frustration with existing tools: cloud converters that upload sensitive files, impose rate limits, show ads, and break on large batches. This tool does one thing — convert multiple files between formats — and does it entirely client-side using WebAssembly. Your files never leave your browser.
         </p>
-        <p class="mt-4 text-sm">
-          <span class="font-bold">Email me directly:</span>{' '}
-          <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>
+        <p class="about-founder-bio">
+          The stack is deliberately minimal: Astro for static rendering, Preact for the interactive converter island, Tailwind CSS with a bespoke dark-first design system, and WebAssembly modules (FFmpeg, sharp, docx-wasm, etc.) loaded on-demand. Zero external font requests, zero analytics, zero tracking.
         </p>
-        <div class="mt-4"><CopyEmail client:load label="Copy Ayan's email" /></div>
+        <div class="about-founder-contact">
+          <span class="font-semibold">Email me directly:</span>
+          <a class="whitespace-nowrap" href={`mailto:${email}`}>{email}</a>
+          <CopyEmail client:load label="Copy email" />
+        </div>
       </div>
-    </article>
+    </section>
 
-    <h2 class="mt-14 font-display text-3xl font-bold tracking-tight">Why build 3D browser games with Three.js?</h2>
-    <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-      Because flat games are only fun for a minute, and real 3D changes what "playing" means. In Sky Hunter 3D, birds are actual
-      geometry on flight paths — sine-bobbing, banking, flapping at species-specific rates — so a shot has to meet them in space
-      and time. In Tactical Vector FPS, enemies navigate a procedural arena, weapons have distinct ballistics, and waves escalate
-      with hand-tuned pacing. Building these loops well meant separating concerns: pure, tested game rules in one place, a Three.js
-      scene that renders and animates, and a small Preact shell for HUD, menus and settings. Each layer can be reasoned about,
-      tested, and improved on its own.
-    </p>
-    <p class="mt-4 leading-relaxed text-(--color-ink-soft)">
-      The rest of the craft is restraint. Scenes are low-poly so they run on a school Chromebook, sound is synthesized in the browser
-      instead of streamed, fonts are served locally, and the whole site is static — private by architecture, not by promise. When
-      WebGL cannot start, the game says so calmly and the written guide below still teaches the skill. That is the standard I hold
-      every build to: if something fails, it should fail politely.
-    </p>
+    <section class="about-project" aria-labelledby="project-heading">
+      <h2 id="project-heading">The Project: Why This Exists</h2>
+      <div class="about-project-grid">
+        <article class="about-project-card">
+          <h3>Local-First by Architecture</h3>
+          <p>No server receives your files. Conversion happens via WebAssembly in your browser. The only network requests are for the initial page load and lazy-loaded WASM modules. This isn't a privacy policy — it's a technical guarantee.</p>
+        </article>
+        <article class="about-project-card">
+          <h3>Batch by Default</h3>
+          <p>Drag 50 files, pick one output format (or per-file), get a single ZIP. No one-file-at-a-time tedium. Designed for developers converting asset folders, designers exporting batches, analysts normalizing datasets.</p>
+        </article>
+        <article class="about-project-card">
+          <h3>Format Breadth</h3>
+          <p>Images (JPG, PNG, WebP, AVIF, SVG, HEIC, BMP, TIFF), Documents (PDF, DOCX, XLSX, PPTX, MD, HTML), Data (CSV, JSON, XML, YAML, TOML), Code configs, Audio (MP3, WAV, OGG, FLAC), Video (MP4, WebM, MOV).</p>
+        </article>
+        <article class="about-project-card">
+          <h3>Developer Experience</h3>
+          <p>Presets for common workflows (Images → WebP, Office → PDF, Data → JSON, SVG → PNG, HEIC → JPG). Keyboard navigable. Tabular numbers on file sizes. Dark/light theme. Respects <code>prefers-reduced-motion</code>.</p>
+        </article>
+        <article class="about-project-card">
+          <h3>Zero Dependencies on You</h3>
+          <p>No sign-up. No email capture. No cookies. No localStorage except your own preferences (theme, recent formats). The page works offline after first load (Service Worker caches WASM).</p>
+        </article>
+        <article class="about-project-card">
+          <h3>Open & Auditable</h3>
+          <p>Source on GitHub. MIT-licensed WASM modules. Build process transparent. If you don't trust it, run it locally — it's a static site.</p>
+        </article>
+      </div>
+    </section>
 
-    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">The games</h2>
+    <section class="about-project" aria-labelledby="philosophy-heading">
+      <h2 id="philosophy-heading">How I Like to Work</h2>
+      <ul class="about-project-grid">
+        <li class="about-project-card">
+          <h3>Utility First</h3>
+          <p>The converter is above the fold and one drag from running. Marketing copy never stands between you and the product.</p>
+        </li>
+        <li class="about-project-card">
+          <h3>Private by Default</h3>
+          <p>Your files and settings never leave your device. There is no analytics-per-user profile to leak.</p>
+        </li>
+        <li class="about-project-card">
+          <h3>Honest Failure</h3>
+          <p>No fake download buttons, no broken forms, no "sign up to continue" — if a format isn't supported, the UI says so plainly.</p>
+        </li>
+        <li class="about-project-card">
+          <h3>Direct Founder Access</h3>
+          <p>Feedback, bug reports, and feature requests reach the person who wrote the conversion pipeline — me.</p>
+        </li>
+      </ul>
+    </section>
 
-    <h3 class="mt-6 font-display text-xl font-bold">Sky Hunter 3D — Bird hunting at first light</h3>
-    <p class="mt-2 leading-relaxed text-(--color-ink-soft)">
-      A dawn marsh, four kinds of birds, six shells, and a streak worth protecting. Lead your shots ahead of the flock, reload in
-      the lull, and hunt the rare Golden Rail for 500 base points. Three difficulties (Dawn Rookie, Dawn Patrol, Sky Ace), streak
-      multipliers up to ×2, and a best-score system that lives only in your browser.
-    </p>
-
-    <h3 class="mt-6 font-display text-xl font-bold">Tactical Vector FPS — Wave survival arena</h3>
-    <p class="mt-2 leading-relaxed text-(--color-ink-soft)">
-      First-person tactical survival. Face escalating waves of drones, soldiers, and heavy units. Three distinct weapons (Pistol,
-      Assault Rifle, Shotgun) with different ballistics. Procedural enemies with AI states (chase, attack, strafe), particle hit
-      effects, and local high-score tracking. Fully procedural — zero external assets required, but drop-in .glb model support
-      for custom guns, enemies, and environments.
-    </p>
-
-    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">The design: clarity over clutter</h2>
-    <p class="mt-3 leading-relaxed text-(--color-ink-soft)">
-      Most games dress in camo greens and gunmetal. Ayan Games chooses clarity: warm cream paper around a deep-pine framed stage,
-      a blaze-orange accent borrowed from a clay target for Sky Hunter, a teal accent for Tactical Vector, and sky domes that
-      grade from marsh blue to golden hour. The idea is a shooting gallery at sunrise — welcoming enough for a first-timer tapping
-      a bird on a phone, atmospheric enough that the ambient scene behind the start panel already feels alive. Sora headlines,
-      Outfit carries the reading, and JetBrains Mono keeps every score and timer rock-steady while it counts.
-    </p>
-
-    <h2 class="mt-12 font-display text-3xl font-bold tracking-tight">How I like to work</h2>
-    <ul class="mt-4 space-y-3 leading-relaxed text-(--color-ink-soft)">
-      <li><strong class="text-(--color-ink)">Playable first.</strong> The game is above the fold and one tap from running — marketing copy never stands between you and the product.</li>
-      <li><strong class="text-(--color-ink)">Private by default.</strong> Best scores and settings never leave your device; there is no analytics-per-player profile to leak.</li>
-      <li><strong class="text-(--color-ink)">Honest failure.</strong> No fake download buttons, no broken forms, no "sign up to continue" — if WebGL is unavailable, the page tells you plainly.</li>
-      <li><strong class="text-(--color-ink)">Direct founder access.</strong> Feedback, bug reports and "the golden rail never spawns" theories reach the person who wrote the spawn weights — me.</li>
-    </ul>
-
-    <div class="mt-12 rounded-[28px] bg-(--color-deep) px-6 py-10 text-center text-(--color-ondeep)">
-      <h2 class="font-display text-2xl font-bold sm:text-3xl">Found a bug, or something that feels wrong?</h2>
-      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-(--color-mute-deep)">
-        Tell me your device, browser, which game, and what happened. I read every message personally.
+    <div class="mt-12 rounded-lg border border-(--color-border) bg-(--color-surface) px-6 py-10 text-center">
+      <h2 class="font-display text-2xl font-bold sm:text-3xl">Found a bug, or have a format request?</h2>
+      <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-(--color-ink-muted)">
+        Tell me your browser, OS, which formats you tried, and what happened. I read every message personally.
       </p>
       <p class="mt-5">
-        <a class="whitespace-nowrap font-display text-lg font-bold text-(--color-ondeep) underline decoration-(--color-accent) decoration-2 underline-offset-4" href={`mailto:${email}`}>{email}</a>
+        <a class="whitespace-nowrap font-display text-lg font-bold text-(--color-accent) underline underline-offset-4" href={`mailto:${email}`}>{email}</a>
       </p>
     </div>
-  </section>
+  </div>
 </BaseLayout>

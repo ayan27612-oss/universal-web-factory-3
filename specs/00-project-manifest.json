@@ -1,24 +1,22 @@
 {
   "status": "ACTIVE",
-  "projectName": "Ayan Games",
+  "projectName": "Bulk Format Converter",
   "repoName": "universal-web-factory-3",
-  "domain": "https://sky-hunter-3d.pages.dev",
+  "domain": "https://bulk-format-converter.pages.dev",
   "projectType": "tool-website",
-  "tagline": "Free 3D browser games — Sky Hunter 3D bird hunting & Tactical Vector FPS. Three.js, no download, no sign-up.",
+  "tagline": "Free bulk file format converter — convert multiple files at once, locally in your browser, no upload, no sign-up.",
   "primaryRoute": "/",
   "languages": ["en"],
   "localFirst": true,
   "adsEnabled": false,
   "pages": [
-    { "route": "/", "title": "Sky Hunter 3D — Free Bird Hunting Game Online (Three.js)" },
-    { "route": "/fps", "title": "Tactical Vector FPS — Free Browser FPS Game (Three.js)" },
-    { "route": "/about", "title": "About Sky Hunter 3D & Tactical Vector & Ayan, Founder & Developer" },
-    { "route": "/contact", "title": "Contact Ayan — Game Feedback & Bug Reports" },
-    { "route": "/privacy", "title": "Privacy Policy" },
-    { "route": "/terms", "title": "Terms of Use" }
+    { "route": "/", "title": "Bulk Format Converter — Free Multi-File Format Conversion Online" },
+    { "route": "/about", "title": "About Bulk Format Converter & Ayan, Founder & Developer" },
+    { "route": "/contact", "title": "Contact Ayan — Feedback & Support for Bulk Format Converter" },
+    { "route": "/privacy", "title": "Privacy Policy — Bulk Format Converter" },
+    { "route": "/terms", "title": "Terms of Use — Bulk Format Converter" }
   ],
   "tools": [
-    { "route": "/", "slug": "", "title": "Sky Hunter 3D — Bird Hunting Game", "type": "game" },
-    { "route": "/fps", "slug": "fps", "title": "Tactical Vector — FPS Game", "type": "game" }
+    { "route": "/", "slug": "", "title": "Bulk Format Converter", "type": "converter" }
   ]
 }

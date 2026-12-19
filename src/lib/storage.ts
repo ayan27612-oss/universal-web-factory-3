@@ -1,10 +1,8 @@
-/** Safe local-first persistence for all games. Everything stays on this device. */
+/** Safe local-first persistence for Bulk Format Converter. Everything stays on this device. */
 
-const SKYHUNTER_BEST_KEY = 'skyhunter.best-score.v1';
-const SKYHUNTER_SETTINGS_KEY = 'skyhunter.settings.v1';
-const FPS_BEST_KEY = 'fps.best-score.v1';
-const FPS_BEST_WAVE_KEY = 'fps.best-wave.v1';
-const FPS_SETTINGS_KEY = 'fps.settings.v1';
+const BFC_THEME_KEY = 'bfc.theme.v1';
+const BFC_RECENT_FORMATS_KEY = 'bfc.recent-formats.v1';
+const BFC_LAST_PRESET_KEY = 'bfc.last-preset.v1';
 
 const hasStorage = (): boolean => {
   try {
@@ -14,184 +12,136 @@ const hasStorage = (): boolean => {
   }
 };
 
-const safeNumber = (value: unknown, fallback: number, min: number, max: number): number => {
-  const n = typeof value === 'number' ? value : Number(value);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.min(max, Math.max(min, Math.round(n)));
+const safeString = (value: unknown, fallback: string): string => {
+  if (typeof value === 'string') return value;
+  try {
+    return String(value);
+  } catch {
+    return fallback;
+  }
 };
 
-export interface SkyHunterSettings {
-  difficulty: 'rookie' | 'patrol' | 'ace';
-  muted: boolean;
-  zoomed: boolean;
-}
-
-export const SKYHUNTER_DEFAULT_SETTINGS: SkyHunterSettings = { difficulty: 'patrol', muted: false, zoomed: false };
-
-export interface FPSSettings {
-  fpsWeapon: 'pistol' | 'rifle' | 'shotgun';
-  muted: boolean;
-  fpsSensitivity: number;
-}
-
-export const FPS_DEFAULT_SETTINGS: FPSSettings = { fpsWeapon: 'rifle', muted: false, fpsSensitivity: 0.002 };
-
-/** Sky Hunter 3D */
-export function loadSkyHunterBestScore(): number {
-  if (!hasStorage()) return 0;
+const safeArray = (value: unknown, fallback: string[]): string[] => {
+  if (Array.isArray(value)) return value.filter((v) => typeof v === 'string');
   try {
-    const raw = window.localStorage.getItem(SKYHUNTER_BEST_KEY);
-    if (!raw) return 0;
-    return safeNumber(JSON.parse(raw), 0, 0, 10_000_000);
+    const parsed = JSON.parse(String(value));
+    if (Array.isArray(parsed)) return parsed.filter((v) => typeof v === 'string');
+    return fallback;
   } catch {
-    return 0;
+    return fallback;
   }
+};
+
+export type Theme = 'dark' | 'light' | 'system';
+
+export const DEFAULT_THEME: Theme = 'system';
+
+export interface ConverterSettings {
+  theme: Theme;
+  recentFormats: string[];
+  lastPreset: string | null;
 }
 
-export function saveSkyHunterBestScore(score: number): number {
-  const clean = safeNumber(score, 0, 0, 10_000_000);
-  const best = Math.max(clean, loadSkyHunterBestScore());
-  if (hasStorage()) {
-    try {
-      window.localStorage.setItem(SKYHUNTER_BEST_KEY, JSON.stringify(best));
-    } catch {
-      /* ignore */
-    }
-  }
-  return best;
-}
+export const DEFAULT_SETTINGS: ConverterSettings = {
+  theme: DEFAULT_THEME,
+  recentFormats: [],
+  lastPreset: null,
+};
 
-export function loadSkyHunterSettings(): SkyHunterSettings {
-  if (!hasStorage()) return { ...SKYHUNTER_DEFAULT_SETTINGS };
+/** Theme */
+export function loadTheme(): Theme {
+  if (!hasStorage()) return DEFAULT_THEME;
   try {
-    const raw = window.localStorage.getItem(SKYHUNTER_SETTINGS_KEY);
-    if (!raw) return { ...SKYHUNTER_DEFAULT_SETTINGS };
-    const parsed = JSON.parse(raw) as Partial<SkyHunterSettings>;
-    const difficulty =
-      parsed.difficulty === 'rookie' || parsed.difficulty === 'ace' || parsed.difficulty === 'patrol'
-        ? parsed.difficulty
-        : SKYHUNTER_DEFAULT_SETTINGS.difficulty;
-    return {
-      difficulty,
-      muted: parsed.muted === true,
-      zoomed: parsed.zoomed === true,
-    };
+    const raw = window.localStorage.getItem(BFC_THEME_KEY);
+    if (!raw) return DEFAULT_THEME;
+    const parsed = safeString(raw, DEFAULT_THEME);
+    return ['dark', 'light', 'system'].includes(parsed) ? (parsed as Theme) : DEFAULT_THEME;
   } catch {
-    return { ...SKYHUNTER_DEFAULT_SETTINGS };
+    return DEFAULT_THEME;
   }
 }
 
-export function saveSkyHunterSettings(settings: SkyHunterSettings): void {
+export function saveTheme(theme: Theme): void {
   if (!hasStorage()) return;
   try {
-    window.localStorage.setItem(SKYHUNTER_SETTINGS_KEY, JSON.stringify(settings));
+    window.localStorage.setItem(BFC_THEME_KEY, theme);
   } catch {
     /* ignore */
   }
 }
 
-/** FPS Game */
-export function loadFPSBestScore(): number {
-  if (!hasStorage()) return 0;
+/** Recent Formats (last 5) */
+export function loadRecentFormats(): string[] {
+  if (!hasStorage()) return [];
   try {
-    const raw = window.localStorage.getItem(FPS_BEST_KEY);
-    if (!raw) return 0;
-    return safeNumber(JSON.parse(raw), 0, 0, 10_000_000);
+    const raw = window.localStorage.getItem(BFC_RECENT_FORMATS_KEY);
+    if (!raw) return [];
+    return safeArray(raw, []);
   } catch {
-    return 0;
+    return [];
   }
 }
 
-export function saveFPSBestScore(score: number): number {
-  const clean = safeNumber(score, 0, 0, 10_000_000);
-  const best = Math.max(clean, loadFPSBestScore());
-  if (hasStorage()) {
-    try {
-      window.localStorage.setItem(FPS_BEST_KEY, JSON.stringify(best));
-    } catch {
-      /* ignore */
-    }
-  }
-  return best;
-}
-
-export function loadFPSBestWave(): number {
-  if (!hasStorage()) return 0;
-  try {
-    const raw = window.localStorage.getItem(FPS_BEST_WAVE_KEY);
-    if (!raw) return 0;
-    return safeNumber(JSON.parse(raw), 0, 0, 1000);
-  } catch {
-    return 0;
-  }
-}
-
-export function saveFPSBestWave(wave: number): number {
-  const clean = safeNumber(wave, 0, 0, 1000);
-  const best = Math.max(clean, loadFPSBestWave());
-  if (hasStorage()) {
-    try {
-      window.localStorage.setItem(FPS_BEST_WAVE_KEY, JSON.stringify(best));
-    } catch {
-      /* ignore */
-    }
-  }
-  return best;
-}
-
-export function loadFPSSettings(): FPSSettings {
-  if (!hasStorage()) return { ...FPS_DEFAULT_SETTINGS };
-  try {
-    const raw = window.localStorage.getItem(FPS_SETTINGS_KEY);
-    if (!raw) return { ...FPS_DEFAULT_SETTINGS };
-    const parsed = JSON.parse(raw) as Partial<FPSSettings>;
-    return {
-      fpsWeapon: parsed.fpsWeapon === 'pistol' || parsed.fpsWeapon === 'rifle' || parsed.fpsWeapon === 'shotgun'
-        ? parsed.fpsWeapon
-        : FPS_DEFAULT_SETTINGS.fpsWeapon,
-      muted: parsed.muted === true,
-      fpsSensitivity: typeof parsed.fpsSensitivity === 'number' ? parsed.fpsSensitivity : FPS_DEFAULT_SETTINGS.fpsSensitivity,
-    };
-  } catch {
-    return { ...FPS_DEFAULT_SETTINGS };
-  }
-}
-
-export function saveFPSSettings(settings: FPSSettings): void {
+export function saveRecentFormats(formats: string[]): void {
   if (!hasStorage()) return;
   try {
-    window.localStorage.setItem(FPS_SETTINGS_KEY, JSON.stringify(settings));
+    const unique = [...new Set(formats)].slice(0, 5);
+    window.localStorage.setItem(BFC_RECENT_FORMATS_KEY, JSON.stringify(unique));
   } catch {
     /* ignore */
   }
 }
 
-/** Generic helpers for other games */
-export function loadBestScore(game: 'fps'): number;
-export function loadBestScore(game: 'skyhunter'): number;
-export function loadBestScore(game: string): number {
-  if (game === 'fps') return loadFPSBestScore();
-  if (game === 'skyhunter') return loadSkyHunterBestScore();
-  return 0;
+export function addRecentFormat(format: string): void {
+  const current = loadRecentFormats();
+  const filtered = current.filter((f) => f !== format);
+  saveRecentFormats([format, ...filtered]);
 }
 
-export function saveBestScore(game: 'fps', score: number): number;
-export function saveBestScore(game: 'skyhunter', score: number): number;
-export function saveBestScore(game: string, score: number): number {
-  if (game === 'fps') return saveFPSBestScore(score);
-  if (game === 'skyhunter') return saveSkyHunterBestScore(score);
-  return 0;
+/** Last Preset */
+export function loadLastPreset(): string | null {
+  if (!hasStorage()) return null;
+  try {
+    const raw = window.localStorage.getItem(BFC_LAST_PRESET_KEY);
+    if (!raw) return null;
+    return safeString(raw, null);
+  } catch {
+    return null;
+  }
 }
 
-export function loadSettings(): SkyHunterSettings | FPSSettings {
-  // Default to skyhunter settings for backward compatibility
-  return loadSkyHunterSettings();
+export function saveLastPreset(preset: string): void {
+  if (!hasStorage()) return;
+  try {
+    window.localStorage.setItem(BFC_LAST_PRESET_KEY, preset);
+  } catch {
+    /* ignore */
+  }
 }
 
-export function saveSettings(settings: SkyHunterSettings | FPSSettings): void {
-  if ('difficulty' in settings) {
-    saveSkyHunterSettings(settings as SkyHunterSettings);
-  } else {
-    saveFPSSettings(settings as FPSSettings);
+/** All Settings */
+export function loadSettings(): ConverterSettings {
+  return {
+    theme: loadTheme(),
+    recentFormats: loadRecentFormats(),
+    lastPreset: loadLastPreset(),
+  };
+}
+
+export function saveSettings(settings: Partial<ConverterSettings>): void {
+  if (settings.theme !== undefined) saveTheme(settings.theme);
+  if (settings.recentFormats !== undefined) saveRecentFormats(settings.recentFormats);
+  if (settings.lastPreset !== undefined) saveLastPreset(settings.lastPreset);
+}
+
+/** Clear all BFC data (for testing/privacy) */
+export function clearAllData(): void {
+  if (!hasStorage()) return;
+  try {
+    window.localStorage.removeItem(BFC_THEME_KEY);
+    window.localStorage.removeItem(BFC_RECENT_FORMATS_KEY);
+    window.localStorage.removeItem(BFC_LAST_PRESET_KEY);
+  } catch {
+    /* ignore */
   }
 }

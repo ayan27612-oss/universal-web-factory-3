@@ -1,48 +1,448 @@
-# Sky Hunter 3D — Bespoke Design System (Dawn Marsh)
+# Bulk Format Converter — Bespoke Design System
 
-Research basis: specs/01-niche-research.md. Category: free browser 3D bird-hunting game (Three.js) for casual/nostalgia players on phones and Chromebooks. Deliberately NOT a dark neon FPS, NOT a camouflage/milsim look, and NOT the previous project's warm-paper freelancer identity — this is a **sunrise over a marsh**, seen from a hunter's hide: cream dawn sky paper around a deep-pine framed 3D stage, one blaze-orange accent like a clay target / shotgun bead.
+> **Generated from:** `specs/00-design-research-protocol.md` + `specs/01-niche-research.md`
+> **Project Type:** `tool-website` — Zero-Click Start, utilitarian precision, dark-mode-first developer aesthetic
 
-## 1. Niche & audience analysis
-Players arrive wanting play in under five seconds, not a landing page. Benchmarks (Duck Hunt clones, itch.io web games, Three.js demos) are either ad-cluttered shells or pretty scenes with no game loop. Emotional signal: **dawn stillness + instant action** — the page around the game is calm cream/pine editorial; the stage itself is a living sunrise (gradient sky dome, drifting clouds, glowing sun, reeds, pond, bobbing birds) with a start panel floating over ambient birds. No gore, no camo patterns, no fake download buttons. Feeling: a friendly shooting-gallery at first light.
+---
 
-## 2. Bespoke colour system (exact)
-- Page canvas (dawn paper): `#FFF4DE`
-- Sheet surface: `#FFFBF0`
-- Deep pine (stage frame, footer bands, primary ink): `#12201B`
-- Primary ink on cream: `#12201B`; body ink: `#2E3B33`
-- Muted ink: `#55665E` (≥5.5:1 on canvas for body copy)
-- Blaze accent (Play button bg / clay orange): bg `#B93E08` with white text (AA), decorative blaze `#E0520D`, hover deep `#8F2F05`
-- Marsh teal (success, hits, links-alt): `#0F766E`, deep text variant `#0B5B55`
-- Golden hour amber (rare bird, score popups): `#B45309` text on cream
-- Hairline border: `#EAD9B8`
-- On-deep cream text: `#FFF4DE`; muted-on-deep: `#BFD3C5`
-- In-scene sky (Three.js shader dome, not CSS): zenith `#8FD0E8` → horizon `#FFD9A3` → low glow `#F7B267`; marsh grass `#6F9E52`, pond `#4EA3B8`, sun `#FFB84D`.
-- No purple/indigo gradients anywhere. No gradients in CSS UI at all (the only gradient lives inside the WebGL sky dome).
+## 1. Niche & Audience Visual Strategy
 
-## 3. Typography (`@fontsource`, local, CSP-clean)
-- Display: **Sora 600/700/800** — rounded-geometric, gamey but grown-up; H1/H2 tight tracking, left-aligned.
-- Body/UI: **Outfit 400/500/600/700** — friendly geometric sans, large x-height for HUD labels on small phones.
-- Numbers/HUD: **JetBrains Mono 500/700** with `tabular-nums` for score, timer, shells, accuracy (no digit jitter while counting).
-- Scale: H1 clamp(2.3rem, 6vw, 3.9rem)/1.04; H2 clamp(1.7rem,4vw,2.4rem); HUD score clamp(1.1rem,3vw,1.5rem) mono; body 1.02–1.125rem/1.65.
+**Target Vibe:** "Vercel/Linear/GitHub Dark" — crisp, technical, trustworthy, zero fluff.
+**Emotional Signal:** **Competence + Privacy**. Every pixel says "this runs locally, it's fast, it respects you."
+**Benchmark Inspiration:** Linear.app (dark precision), Vercel (developer utility), Squoosh (focused tool), GitHub (code-centric trust).
 
-## 4. Surface, depth, motion
-- Radius: stage frame 24px (the "hide window"), cards 18–24px, buttons full pill.
-- Depth: 1px hairlines + deep-pine stage frame with an offset hard shadow `10px 10px 0 #12201B` on the game frame only — printed-field-guide feel, zero glassmorphism blur over gameplay (HUD chips use solid deep-pine at 82% opacity instead).
-- Motion: feather bursts and tumbling falls in-scene; DOM score popups rise/fade 900ms; button hovers 150ms; `prefers-reduced-motion` disables popup animation. Camera is fixed (aiming is pointer-driven, so no camera sickness and raycasts stay exact). Zoom toggle animates FOV 70→38.
+**Differentiation:** Most converters look like 2010 ad farms. We look like a modern devtool — monospace metrics, semantic color tokens, razor-sharp hierarchy.
 
-## 5. Layout architecture (tool-website, zero-click start)
-1. Header ≤72px, sticky, dawn-paper/95, hairline bottom: blaze target mark + "Sky Hunter 3D", nav (Play · How to play · Birds & scores · FAQ) + "Play free" pill (≥44px).
-2. Compact title block (max-w-6xl): eyebrow "Free browser game · Three.js 3D", H1 "Bird hunting at first light.", one-line subtitle + three mono trust chips (No download · No sign-up · Works on touch).
-3. **Game stage immediately in view:** deep-pine frame, aspect 4/3 mobile → 16/10 → 16/9 desktop. Live Three.js marsh behind a start panel (3 difficulty presets, best score, Play). HUD overlays: score/streak left, timer centre, accuracy right; shells bottom-left, escaped bottom-right. Custom crosshair follows pointer (desktop), tap-to-shoot (touch).
-4. Control bar directly under stage (always visible): difficulty segmented group, Reload, Zoom, Sound, Pause, Restart — all ≥44px, flex groups, zero overlapping symbols.
-5. End-of-round panel swaps the start panel in-place (score, accuracy, best streak, escaped, saved best, Hunt again).
-6. Guide sections below (≥600 words static): How to play (3 steps), Birds & scores table (4 species cards), Controls table, Field tips (lead, streaks, reload early, golden bird), FAQ `<details>` ×6, closing founder band, footer.
+---
 
-## 6. Header & footer
-Header as above (brand text is exactly manifest `projectName` "Sky Hunter 3D"). Footer: deep-pine band, brand + one-line pitch + nowrap email + "Built by Ayan", columns Play/Guide/Birds/FAQ and Trust & legal (/about /contact /privacy /terms).
+## 2. Color System (Dark-First, Light-Supported)
 
-## 7. Responsive & accessible laws
-375/768/1440 zero horizontal overflow (`min-w-0` on flex/grid children, `overflow-x: hidden` guard); stage is fluid-width with aspect-ratio, canvas resizes via ResizeObserver; WCAG AA (cream on pine, white on blaze-deep `#B93E08`, pine on dawn paper); all controls ≥44px with visible focus outlines; keyboard play (R reload, P pause) plus real buttons for everything; reduced-motion honoured; WebGL failure falls back to a calm notice panel (never a console error) with the static guide still readable.
+### 2.1 Core Palette (OKLCH for perceptual uniformity)
 
-## 8. SEO / schema
-Unique title/description/canonical/OG/Twitter per page (BaseLayout). JSON-LD graph everywhere: Organization + Person (Ayan, Founder & Developer, `/images/founder-ayan.webp`). Homepage adds `WebApplication` (GameApplication category, offers 0, WebGL requirement), `WebSite`, and `FAQPage` matching the visible FAQs exactly.
+| Token | Dark (Default) | Light | Purpose |
+|-------|----------------|-------|---------|
+| `--color-canvas` | `oklch(0.08 0 0)` | `oklch(0.98 0 0)` | Page background |
+| `--color-surface` | `oklch(0.11 0 0)` | `oklch(1 0 0)` | Cards, panels, drop zone |
+| `--color-surface-elevated` | `oklch(0.14 0 0)` | `oklch(0.96 0 0)` | Modals, dropdowns, tooltips |
+| `--color-border` | `oklch(0.22 0 0)` | `oklch(0.88 0 0)` | Hairline borders, dividers |
+| `--color-border-strong` | `oklch(0.3 0 0)` | `oklch(0.75 0 0)` | Focus rings, active states |
+| `--color-ink` | `oklch(0.95 0 0)` | `oklch(0.12 0 0)` | Primary text |
+| `--color-ink-muted` | `oklch(0.65 0 0)` | `oklch(0.45 0 0)` | Secondary text, labels, placeholders |
+| `--color-ink-subtle` | `oklch(0.45 0 0)` | `oklch(0.6 0 0)` | Disabled, meta, timestamps |
+| `--color-accent` | `oklch(0.62 0.22 265)` | `oklch(0.52 0.22 265)` | Primary actions, links, progress — **Electric Indigo** |
+| `--color-accent-hover` | `oklch(0.7 0.24 265)` | `oklch(0.45 0.24 265)` | Hover/active accent |
+| `--color-accent-soft` | `oklch(0.62 0.22 265 / 0.12)` | `oklch(0.52 0.22 265 / 0.12)` | Accent backgrounds, badges |
+| `--color-success` | `oklch(0.65 0.18 145)` | `oklch(0.5 0.18 145)` | Success states, completed files |
+| `--color-warning` | `oklch(0.75 0.18 85)` | `oklch(0.65 0.18 85)` | Warnings, partial support |
+| `--color-error` | `oklch(0.6 0.22 25)` | `oklch(0.5 0.22 25)` | Errors, failed files |
+| `--color-focus` | `oklch(0.62 0.22 265)` | `oklch(0.52 0.22 265)` | Focus-visible ring (matches accent) |
+
+### 2.2 Semantic Aliases (Used in Components)
+
+```css
+/* Surfaces */
+--bg-page: var(--color-canvas);
+--bg-card: var(--color-surface);
+--bg-elevated: var(--color-surface-elevated);
+
+/* Borders */
+--border-hairline: var(--color-border);
+--border-input: var(--color-border);
+--border-focus: var(--color-focus);
+
+/* Text */
+--text-primary: var(--color-ink);
+--text-secondary: var(--color-ink-muted);
+--text-muted: var(--color-ink-subtle);
+
+/* Interactive */
+--btn-primary-bg: var(--color-accent);
+--btn-primary-hover: var(--color-accent-hover);
+--btn-primary-text: var(--color-canvas);
+--btn-secondary-bg: var(--color-surface-elevated);
+--btn-secondary-hover: var(--color-border);
+--btn-secondary-text: var(--color-ink);
+
+/* Status */
+--status-success: var(--color-success);
+--status-warning: var(--color-warning);
+--status-error: var(--color-error);
+```
+
+### 2.3 Theme Switching
+- **Default:** Dark (matches developer audience expectation)
+- **Toggle:** `localStorage` persisted, respects `prefers-color-scheme` on first visit
+- **Implementation:** `data-theme="dark|light"` on `<html>`, CSS custom properties swap instantly
+
+---
+
+## 3. Typography Pairing
+
+### 3.1 Font Stack (All `@fontsource`, self-hosted, CSP-clean)
+
+| Role | Font | Package | Weights | Usage |
+|------|------|---------|---------|-------|
+| **Display / Headlines** | **Space Grotesk** | `@fontsource/space-grotesk` | 400, 500, 600, 700 | H1, H2, hero numbers, badge labels |
+| **Body / UI** | **IBM Plex Sans** | `@fontsource/ibm-plex-sans` | 400, 500, 600 | All body text, buttons, inputs, labels |
+| **Mono / Technical** | **JetBrains Mono** | `@fontsource/jetbrains-mono` | 400, 500, 600 | File names, sizes, code snippets, metrics, tabular numbers |
+
+### 3.2 Type Scale (Fluid, Clamp-based)
+
+```css
+--text-xs: clamp(0.6875rem, 0.65rem + 0.19vw, 0.75rem);      /* 11-12px */
+--text-sm: clamp(0.8125rem, 0.76rem + 0.26vw, 0.875rem);      /* 13-14px */
+--text-base: clamp(0.9375rem, 0.87rem + 0.34vw, 1rem);        /* 15-16px */
+--text-lg: clamp(1.0625rem, 0.97rem + 0.46vw, 1.125rem);      /* 17-18px */
+--text-xl: clamp(1.25rem, 1.12rem + 0.65vw, 1.5rem);          /* 20-24px */
+--text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);                /* 24-32px */
+--text-3xl: clamp(2rem, 1.7rem + 1.5vw, 3rem);                /* 32-48px */
+--text-4xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);                /* 40-64px */
+```
+
+### 3.3 Font Feature Settings
+- **JetBrains Mono:** `font-variant-numeric: tabular-nums;` on all numeric displays (file sizes, counts, progress %)
+- **Space Grotesk:** `font-feature-settings: "cv02", "cv03", "cv04";` (technical alternates)
+- **Line Heights:** `--leading-tight: 1.15`, `--leading-snug: 1.35`, `--leading-normal: 1.6`, `--leading-relaxed: 1.75`
+
+---
+
+## 4. Spacing & Layout Rhythm
+
+### 4.1 Base Unit: `4px` (0.25rem)
+All spacing, sizing, radii derive from multiples of 4px.
+
+### 4.2 Spacing Scale
+```css
+--space-0: 0;
+--space-1: 0.25rem;   /* 4px */
+--space-2: 0.5rem;    /* 8px */
+--space-3: 0.75rem;   /* 12px */
+--space-4: 1rem;      /* 16px */
+--space-5: 1.25rem;   /* 20px */
+--space-6: 1.5rem;    /* 24px */
+--space-8: 2rem;      /* 32px */
+--space-10: 2.5rem;   /* 40px */
+--space-12: 3rem;     /* 48px */
+--space-16: 4rem;     /* 64px */
+--space-20: 5rem;     /* 80px */
+--space-24: 6rem;     /* 96px */
+```
+
+### 4.3 Layout Constraints
+- **Max Content Width:** `--max-w-content: 72rem` (1152px) — generous for file tables
+- **Max Narrow Width:** `--max-w-narrow: 48rem` (768px) — for guide/FAQ prose
+- **Header Height:** `--header-h: 4rem` (64px) desktop, `3.5rem` (56px) mobile
+- **Border Radius:** `--radius-sm: 4px`, `--radius-md: 8px`, `--radius-lg: 12px`, `--radius-full: 9999px`
+- **Shadows:** `--shadow-sm: 0 1px 2px oklch(0 0 0 / 0.08)`, `--shadow-md: 0 4px 12px oklch(0 0 0 / 0.15)`, `--shadow-lg: 0 12px 32px oklch(0 0 0 / 0.25)`
+
+---
+
+## 5. Component Patterns (Tool-Website Specific)
+
+### 5.1 Drop Zone (The Primary Interactive Surface)
+- **States:** `idle` → `drag-active` (border accent, bg accent-soft) → `loading` (spinner) → `ready` (file list)
+- **Size:** Min 280px height desktop, full-width mobile
+- **Border:** 2px dashed `--border-input` → `--color-accent` on drag
+- **Radius:** `--radius-lg` (12px)
+- **Inner Padding:** `--space-8` (32px)
+
+### 5.2 Format Selector (Grouped, Searchable)
+- **Trigger:** Button with chevron, shows current format + category badge
+- **Panel:** `--bg-elevated`, `--shadow-lg`, `--radius-md`, max-h-96, scroll
+- **Groups:** Optgroup headers (Images, Documents, Data, Code, Audio, Video)
+- **Items:** Radio-style, mono font for format codes, checkmark for selected
+- **Search:** Inline filter input (monospace placeholder)
+
+### 5.3 File Queue Table (Desktop) / Card List (Mobile)
+| Column | Desktop | Mobile (Card) |
+|--------|---------|---------------|
+| Preview/Icon | 40px | Top left |
+| Name (truncated) | Flex-1 | Primary line |
+| Input Format | 80px (mono) | Meta line |
+| Output Format | 80px (mono, editable per-file) | Meta line |
+| Size | 100px (mono, tabular) | Meta line |
+| Status | 100px (badge + progress) | Inline progress |
+| Actions | 40px (remove) | Swipe/tap remove |
+
+- **Row Hover:** `--bg-elevated`
+- **Striped:** `nth-child(odd)` subtle `--border-hairline` top
+- **Progress Bar:** 4px height, `--color-accent` fill, animated
+
+### 5.4 Convert Button (Primary CTA)
+- **Size:** `h-12 px-8` desktop, full-width `h-14` mobile
+- **States:** `idle` (accent) → `loading` (spinner, disabled) → `success` (check, success green) → `ready` (download ZIP)
+- **Min Touch Target:** 44×44px (exceeds on all sizes)
+
+### 5.5 Preset Chips (Zero-Click Workflows)
+- **Style:** `--btn-secondary-bg`, `--border-hairline`, `--radius-full`, `px-4 py-2`
+- **Hover:** `--bg-elevated`, border `--color-accent`
+- **Active:** `--color-accent-soft`, border `--color-accent`, text `--color-accent`
+- **Icons:** 16px inline SVG (camera, file, code, etc.)
+
+### 5.6 Toast / Notification
+- **Position:** Bottom-right, stacked, `--shadow-lg`
+- **Variants:** Info (accent), Success (green), Warning (amber), Error (red)
+- **Auto-dismiss:** 5s (error: persistent with dismiss button)
+
+---
+
+## 6. Header & Footer Adaptation
+
+### 6.1 Header (Non-Sticky, Minimal)
+- **Height:** 64px desktop / 56px mobile
+- **Content:** Logo (monospace "BFC"), Theme Toggle, GitHub Link (external)
+- **Background:** `--bg-page` (transparent, no shadow)
+- **Border Bottom:** 1px `--border-hairline`
+- **Mobile:** Hamburger → drawer (theme, github, legal links)
+
+### 6.2 Footer (Sticky to Content Bottom)
+- **Background:** `--bg-card`, Border Top: 1px `--border-hairline`
+- **Columns:**
+  1. **Product:** Link to converter (/), Supported Formats, Changelog
+  2. **Company:** About, Contact, GitHub, Twitter
+  3. **Legal:** Privacy, Terms, License (MIT for WASM libs)
+  4. **Credit:** `"Built by Ayan"` + `mailto:ayan.careers.123@gmail.com` (whitespace-nowrap)
+- **Mobile:** Accordion sections
+
+---
+
+## 7. Motion & Micro-Interactions
+
+| Interaction | Duration | Easing | Notes |
+|-------------|----------|--------|-------|
+| Button press | 80ms | `cubic-bezier(0.2, 0, 0, 1)` | Scale 0.98 |
+| Dropdown open | 120ms | `cubic-bezier(0.2, 0, 0, 1)` | Fade + slide 4px |
+| Drag enter | 60ms | `ease-out` | Border color + bg shift |
+| File add (stagger) | 80ms/row | `cubic-bezier(0.2, 0, 0, 1)` | Slide up + fade |
+| Progress bar | 150ms | `linear` | Per-frame update |
+| Toast enter/exit | 200ms | `cubic-bezier(0.2, 0, 0, 1)` | Slide from right |
+| Theme toggle | 150ms | `cubic-bezier(0.2, 0, 0, 1)` | Cross-fade colors |
+
+**Reduced Motion:** Respect `prefers-reduced-motion` — disable all non-essential animation.
+
+---
+
+## 8. Responsive Breakpoints (Tailwind Defaults + Custom)
+
+```css
+--bp-sm: 640px;   /* Mobile landscape */
+--bp-md: 768px;   /* Tablet */
+--bp-lg: 1024px;  /* Desktop */
+--bp-xl: 1280px;  /* Wide */
+--bp-2xl: 1536px; /* Ultra-wide */
+```
+
+**Verification Targets:** 375px, 768px, 1440px — zero horizontal overflow.
+
+---
+
+## 9. Accessibility Checklist (Non-Negotiable)
+
+- [ ] WCAG AA contrast on all text/UI (verified via `verify-gate.mjs`)
+- [ ] Focus-visible rings on all interactive elements (2px solid `--color-focus`, offset 2px)
+- [ ] Semantic HTML: `<header>`, `<main>`, `<footer>`, single `<h1>`, logical heading hierarchy
+- [ ] ARIA labels on icon-only buttons, drag-drop zone, format selector
+- [ ] `role="status"` + `aria-live="polite"` for conversion progress
+- [ ] Keyboard navigable: Tab order logical, Escape closes dropdowns/modals
+- [ ] Touch targets ≥ 44×44px (verified)
+- [ ] `whitespace-nowrap` on email addresses
+- [ ] No `break-all` anywhere
+
+---
+
+## 10. Implementation Token Map (Tailwind Config)
+
+```js
+// tailwind.config.mjs
+export default {
+  darkMode: 'class',
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  theme: {
+    extend: {
+      colors: {
+        canvas: 'var(--color-canvas)',
+        surface: 'var(--color-surface)',
+        'surface-elevated': 'var(--color-surface-elevated)',
+        border: 'var(--color-border)',
+        'border-strong': 'var(--color-border-strong)',
+        ink: 'var(--color-ink)',
+        'ink-muted': 'var(--color-ink-muted)',
+        'ink-subtle': 'var(--color-ink-subtle)',
+        accent: 'var(--color-accent)',
+        'accent-hover': 'var(--color-accent-hover)',
+        'accent-soft': 'var(--color-accent-soft)',
+        success: 'var(--color-success)',
+        warning: 'var(--color-warning)',
+        error: 'var(--color-error)',
+        focus: 'var(--color-focus)',
+      },
+      fontFamily: {
+        display: ['Space Grotesk', 'sans-serif'],
+        body: ['IBM Plex Sans', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      fontSize: {
+        xs: ['var(--text-xs)', { lineHeight: 'var(--leading-normal)' }],
+        sm: ['var(--text-sm)', { lineHeight: 'var(--leading-normal)' }],
+        base: ['var(--text-base)', { lineHeight: 'var(--leading-relaxed)' }],
+        lg: ['var(--text-lg)', { lineHeight: 'var(--leading-relaxed)' }],
+        xl: ['var(--text-xl)', { lineHeight: 'var(--leading-snug)' }],
+        '2xl': ['var(--text-2xl)', { lineHeight: 'var(--leading-tight)' }],
+        '3xl': ['var(--text-3xl)', { lineHeight: 'var(--leading-tight)' }],
+        '4xl': ['var(--text-4xl)', { lineHeight: 'var(--leading-tight)' }],
+      },
+      spacing: {
+        0: 'var(--space-0)',
+        1: 'var(--space-1)',
+        2: 'var(--space-2)',
+        3: 'var(--space-3)',
+        4: 'var(--space-4)',
+        5: 'var(--space-5)',
+        6: 'var(--space-6)',
+        8: 'var(--space-8)',
+        10: 'var(--space-10)',
+        12: 'var(--space-12)',
+        16: 'var(--space-16)',
+        20: 'var(--space-20)',
+        24: 'var(--space-24)',
+      },
+      borderRadius: {
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        full: 'var(--radius-full)',
+      },
+      boxShadow: {
+        sm: 'var(--shadow-sm)',
+        md: 'var(--shadow-md)',
+        lg: 'var(--shadow-lg)',
+      },
+      maxWidth: {
+        content: 'var(--max-w-content)',
+        narrow: 'var(--max-w-narrow)',
+      },
+      transitionDuration: {
+        fast: '80ms',
+        normal: '120ms',
+        slow: '200ms',
+      },
+      transitionTimingFunction: {
+        standard: 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+  plugins: [],
+};
+```
+
+---
+
+## 11. CSS Custom Properties Root (Global CSS)
+
+```css
+:root,
+[data-theme="dark"] {
+  --color-canvas: oklch(0.08 0 0);
+  --color-surface: oklch(0.11 0 0);
+  --color-surface-elevated: oklch(0.14 0 0);
+  --color-border: oklch(0.22 0 0);
+  --color-border-strong: oklch(0.3 0 0);
+  --color-ink: oklch(0.95 0 0);
+  --color-ink-muted: oklch(0.65 0 0);
+  --color-ink-subtle: oklch(0.45 0 0);
+  --color-accent: oklch(0.62 0.22 265);
+  --color-accent-hover: oklch(0.7 0.24 265);
+  --color-accent-soft: oklch(0.62 0.22 265 / 0.12);
+  --color-success: oklch(0.65 0.18 145);
+  --color-warning: oklch(0.75 0.18 85);
+  --color-error: oklch(0.6 0.22 25);
+  --color-focus: oklch(0.62 0.22 265);
+
+  --bg-page: var(--color-canvas);
+  --bg-card: var(--color-surface);
+  --bg-elevated: var(--color-surface-elevated);
+  --border-hairline: var(--color-border);
+  --border-input: var(--color-border);
+  --border-focus: var(--color-focus);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-muted);
+  --text-muted: var(--color-ink-subtle);
+  --btn-primary-bg: var(--color-accent);
+  --btn-primary-hover: var(--color-accent-hover);
+  --btn-primary-text: var(--color-canvas);
+  --btn-secondary-bg: var(--color-surface-elevated);
+  --btn-secondary-hover: var(--color-border);
+  --btn-secondary-text: var(--color-ink);
+  --status-success: var(--color-success);
+  --status-warning: var(--color-warning);
+  --status-error: var(--color-error);
+
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.19vw, 0.75rem);
+  --text-sm: clamp(0.8125rem, 0.76rem + 0.26vw, 0.875rem);
+  --text-base: clamp(0.9375rem, 0.87rem + 0.34vw, 1rem);
+  --text-lg: clamp(1.0625rem, 0.97rem + 0.46vw, 1.125rem);
+  --text-xl: clamp(1.25rem, 1.12rem + 0.65vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-3xl: clamp(2rem, 1.7rem + 1.5vw, 3rem);
+  --text-4xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.08);
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.15);
+  --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.25);
+  --max-w-content: 72rem;
+  --max-w-narrow: 48rem;
+  --header-h: 4rem;
+}
+
+[data-theme="light"] {
+  --color-canvas: oklch(0.98 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-surface-elevated: oklch(0.96 0 0);
+  --color-border: oklch(0.88 0 0);
+  --color-border-strong: oklch(0.75 0 0);
+  --color-ink: oklch(0.12 0 0);
+  --color-ink-muted: oklch(0.45 0 0);
+  --color-ink-subtle: oklch(0.6 0 0);
+  --color-accent: oklch(0.52 0.22 265);
+  --color-accent-hover: oklch(0.45 0.24 265);
+  --color-accent-soft: oklch(0.52 0.22 265 / 0.12);
+  --color-success: oklch(0.5 0.18 145);
+  --color-warning: oklch(0.65 0.18 85);
+  --color-error: oklch(0.5 0.22 25);
+  --color-focus: oklch(0.52 0.22 265);
+
+  /* Semantic aliases auto-update via var() references above */
+}
+```
+
+---
+
+## 12. Design System Validation Checklist
+
+- [ ] All colors pass WCAG AA in both themes (automated in verify-gate)
+- [ ] Font packages installed: `@fontsource/space-grotesk`, `@fontsource/ibm-plex-sans`, `@fontsource/jetbrains-mono`
+- [ ] Tailwind config matches this spec exactly
+- [ ] Global CSS imports fonts + defines all custom properties
+- [ ] Components use semantic tokens only (no hardcoded colors)
+- [ ] Theme toggle persists + respects system preference
+- [ ] Reduced motion respected globally

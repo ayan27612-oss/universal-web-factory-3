@@ -3,46 +3,56 @@ import type { ComponentChildren } from 'preact';
 
 interface Props {
   children: ComponentChildren;
+  fallback?: (error: Error, reset: () => void) => ComponentChildren;
 }
 
 interface State {
   hasError: boolean;
-  message: string;
+  error: Error | null;
 }
 
 export default class ErrorBoundary extends Component<Props, State> {
-  state: State = { hasError: false, message: '' };
+  state: State = { hasError: false, error: null };
 
   static getDerivedStateFromError(error: unknown): State {
     return {
       hasError: true,
-      message: error instanceof Error ? error.message : 'Something went wrong.',
+      error: error instanceof Error ? error : new Error(String(error)),
     };
   }
 
-  componentDidCatch(): void {
-    /* Deliberately silent: a broken island must never surface as a console error. */
+  componentDidCatch(error: Error): void {
+    // Silently catch - we don't want to spam console
+    console.error('[ErrorBoundary] Caught error:', error);
   }
 
   reset = (): void => {
-    this.setState({ hasError: false, message: '' });
+    this.setState({ hasError: false, error: null });
   };
 
   render() {
     if (this.state.hasError) {
+      if (this.props.fallback) {
+        return this.props.fallback(this.state.error!, this.reset);
+      }
       return (
-        <div class="rounded-3xl border border-(--color-line) bg-(--color-sheet) p-6 text-center" role="alert">
-          <p class="font-display text-xl font-bold text-(--color-ink)">The marsh net snagged</p>
-          <p class="mx-auto mt-2 max-w-md text-sm text-(--color-ink-soft)">
-            {this.state.message} Nothing was sent anywhere. Reload the page to try the game again, or email{' '}
-            <span class="whitespace-nowrap font-semibold">ayan.careers.123@gmail.com</span> and tell Ayan what happened.
+        <div class="card-elevated p-6 text-center" role="alert">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-4 text-(--color-error)" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+          <h2 class="font-display text-xl font-bold text-(--color-ink) mb-2">Something went wrong</h2>
+          <p class="text-(--color-ink-muted) mb-4 max-w-md mx-auto">
+            {this.state.error?.message || 'An unexpected error occurred.'}
+            Nothing was sent anywhere. Your files are safe in your browser.
           </p>
           <button
             type="button"
             onClick={this.reset}
-            class="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--color-accent-deep) px-6 text-sm font-bold text-white transition hover:bg-(--color-accent-dark)"
+            class="btn btn-primary"
           >
-            Try again
+            Try Again
           </button>
         </div>
       );

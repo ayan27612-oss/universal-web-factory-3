@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://sky-hunter-3d.pages.dev',
+  site: 'https://bulk-format-converter.pages.dev',
   output: 'static',
   integrations: [preact(), sitemap()],
   vite: {
@@ -13,9 +13,8 @@ export default defineConfig({
       rollupOptions: {
         output: {
           manualChunks: {
-            'three': ['three'],
-            'fps-game': ['src/lib/fps/scene.ts', 'src/lib/fps/types.ts'],
-            'skyhunter-game': ['src/lib/game/scene.ts', 'src/lib/game/engine.ts'],
+            'converter-engine': ['src/lib/converter/engine.ts', 'src/lib/converter/formats.ts'],
+            'converter-ui': ['src/components/preact/Converter.tsx'],
           },
         },
       },

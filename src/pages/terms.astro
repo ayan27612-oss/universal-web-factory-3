@@ -1,118 +1,109 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
 const email = 'ayan.careers.123@gmail.com';
 const updated = '19 December 2026';
+const projectName = 'Bulk Format Converter';
+const site = 'https://bulk-format-converter.pages.dev';
+
+const pageSchema = {
+  '@type': 'WebPage',
+  '@id': `${site}/terms#page`,
+  name: 'Terms of Use — Bulk Format Converter',
+  description: 'Terms of use for Bulk Format Converter: acceptable use, intellectual property, no warranties, and explicit limitation of liability. Contact: ayan.careers.123@gmail.com.',
+  mainEntity: {
+    '@type': 'WebApplication',
+    '@id': `${site}/#webapplication`,
+  },
+};
 ---
 
 <BaseLayout
-  title="Terms of Use — Ayan Games"
-  description="Terms of use for Ayan Games (Sky Hunter 3D and Tactical Vector FPS): free browser games rules, acceptable use, intellectual property, no real-world prizes, and limitation of liability. Contact: ayan.careers.123@gmail.com."
+  title="Terms of Use — Bulk Format Converter"
+  description="Terms of use for Bulk Format Converter: acceptable use, intellectual property, no warranties, and explicit limitation of liability. Contact: ayan.careers.123@gmail.com."
+  schema={[pageSchema]}
 >
-  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Terms of Use</p>
-    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Terms of Use &amp; Game Rules</h1>
-    <p class="mt-3 text-sm font-bold text-(--color-ink-soft)">Last updated: {updated}</p>
+  <section class="legal-page" aria-labelledby="terms-heading">
+    <p class="text-xs font-extrabold tracking-widest text-(--color-accent) uppercase mb-4">Terms of Use</p>
+    <h1 id="terms-heading">Terms of Use &amp; Converter Rules</h1>
+    <p class="mt-3 text-sm font-bold text-(--color-ink-muted)">Last updated: {updated}</p>
 
-    <div class="mt-6 space-y-5 leading-relaxed text-(--color-ink-soft)">
+    <div class="mt-6 space-y-8 leading-relaxed text-(--color-ink-muted)">
       <p>
-        Welcome to Ayan Games, free browser games built by Ayan, an independent founder and developer ("I", "me"). By playing
-        or browsing this site you agree to these Terms of Use. They are written to be short, honest and complete: what the games are,
-        what counts as fair play, who owns what, and — in plain language — the limits of my liability.
+        Welcome to <strong>Bulk Format Converter</strong>, a free browser-based batch file format converter built by <strong>Ayan</strong>, an independent founder and developer ("I", "me"). By using this tool or browsing this site you agree to these Terms of Use. They are written to be short, honest, and complete: what the tool is, what counts as acceptable use, who owns what, and — in plain language — the limits of my liability.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">1. What these games are</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">1. What This Tool Is</h2>
       <p>
-        <strong>Sky Hunter 3D</strong> is a virtual, cartoon bird-hunting game rendered in real time with Three.js. Birds are
-        computer-generated models on a simulated sunrise marsh; hits produce feather bursts and tumbling falls. No real animals are
-        involved, depicted with footage, or harmed in any way, and the game neither teaches nor encourages real-world hunting or
-        harm to wildlife.
+        Bulk Format Converter is a client-side utility that converts multiple files between formats using WebAssembly modules running entirely in your browser. Supported categories include Images (JPG, PNG, WebP, AVIF, SVG, HEIC, BMP, TIFF), Documents (PDF, DOCX, XLSX, PPTX, MD, HTML), Data (CSV, JSON, XML, YAML, TOML), Code configs, Audio (MP3, WAV, OGG, FLAC), and Video (MP4, WebM, MOV). The tool packages converted files into a ZIP archive for download. <strong>No files are uploaded to any server.</strong>
       </p>
       <p>
-        <strong>Tactical Vector FPS</strong> is a first-person tactical wave shooter rendered in real time with Three.js. Enemies
-        (drones, soldiers, heavy units) are computer-generated models in a procedural arena; hits produce particle effects.
-        No real violence is depicted or encouraged.
-      </p>
-      <p>
-        For both games: scores, streaks and "best score" records exist only inside the game and in your browser's local storage.
+        The converter is provided as a static website. All processing happens locally via WebAssembly. The only network requests are for the initial page load and lazy-loaded WASM modules. There are no accounts, no subscriptions, no usage limits, and no server-side processing fallback.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">2. Free play, no purchases, no prizes</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">2. Free Use, No Purchases, No Guarantees</h2>
       <p>
-        Both games are free to play with no purchases, subscriptions, loot mechanics or wagering. Scores have no cash value, cannot
-        be exchanged, transferred or redeemed, and confer no prizes. There are no official leaderboards; you are welcome to
-        challenge friends informally, but any such arrangement is between you and them and is not gambling endorsed or operated by
-        this site.
+        Bulk Format Converter is free to use with no purchases, subscriptions, or usage tiers. The tool is provided "as is" for utility. I work carefully and test thoroughly, but I do not warrant that conversions will be perfect for every file, that every format combination will succeed, or that the tool will be uninterrupted or error-free. Output quality depends on the underlying WASM libraries and your input files. Any resemblance between a corrupted output and personal frustration is the tool's limitation, not a warranty breach.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">3. Acceptable use</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">3. Acceptable Use</h2>
       <p>
-        You may play the games for your own enjoyment on any device you are authorised to use. You must not misuse this site:
-        no attempting to disrupt the site or gain unauthorised access to systems behind it, no using bots or automation to farm
-        scores for misrepresentation, no copying the games' design, art or text to pass off as your own without written permission,
-        and no using the site or its contact email for unlawful, abusive or spam purposes. I may restrict access for anyone
-        misusing the site.
+        You may use the converter for any lawful personal, educational, or commercial purpose on any device you are authorised to use. You must not misuse this site:
+      </p>
+      <ul class="mt-3 list-disc list-inside space-y-2">
+        <li>No attempting to disrupt the site or gain unauthorised access to systems behind it.</li>
+        <li>No using automation to abuse the tool for denial-of-service or resource exhaustion.</li>
+        <li>No copying the tool's design, code, or text to pass off as your own without written permission.</li>
+        <li>No using the site or its contact email for unlawful, abusive, or spam purposes.</li>
+        <li>No attempting to reverse-engineer or extract the WASM modules for redistribution without complying with their respective licenses.</li>
+      </ul>
+      <p class="mt-2">
+        I may restrict access for anyone misusing the site.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">4. Fair play and scores</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">4. Your Files, Your Responsibility</h2>
       <p>
-        Best scores are stored locally in your browser and are a matter of personal honour between you and the game. Modifying your
-        own browser storage to inflate a personal best only cheats yourself, but presenting falsified scores as genuine achievements
-        in any official context is misuse under section 3. Because scores never reach a server, I cannot verify, restore or adjudicate
-        them; clearing browser data resets your best score, and that is final.
+        <strong>You are solely responsible for the files you convert.</strong> Because processing happens entirely in your browser, I never see, store, or have access to your input or output files. You must ensure you have the right to process and convert the files you provide. Do not use this tool for files containing illegal content, malware, or data you are not authorised to handle. The converter does not scan, validate, or sanitize file content beyond format parsing.
+      </p>
+      <p class="mt-2">
+        <strong>Verify your outputs.</strong> Before relying on converted files for production, legal, medical, financial, or any critical purpose, you must open and verify them. Format conversion can lose data, metadata, formatting, or fidelity. The tool makes no guarantees of lossless or perfect conversion.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">5. Intellectual property</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">5. Intellectual Property</h2>
       <p>
-        The games' code, design, text, models, scenery and layout are my work and are protected accordingly; you may not
-        reproduce them commercially, redistribute the games under your own branding, or extract and reuse assets without my written
-        permission. Third-party components are used under their own licences — notably Three.js (MIT licence) for the 3D engine and
-        the open fonts served locally with the site. Playing the games grants you a personal, non-transferable licence to play them
-        in your browser, nothing more.
+        The converter's code, design, text, UI, and layout are my work and are protected accordingly; you may not reproduce them commercially, redistribute the tool under your own branding, or extract and reuse assets without my written permission. Third-party components are used under their own licenses — notably WebAssembly builds of FFmpeg (LGPL/GPL), sharp (Apache-2.0), pdf-lib (MIT), docx-wasm (MIT), fflate (MIT), papaparse (MIT), yaml (MIT), toml (MIT), and the open fonts served locally with the site (<code>@fontsource/space-grotesk</code>, <code>@fontsource/ibm-plex-sans</code>, <code>@fontsource/jetbrains-mono</code> — all MIT/SIL OFL). Using the converter grants you a personal, non-transferable license to use it in your browser, nothing more.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">6. Availability and changes</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">6. Availability and Changes</h2>
       <p>
-        I work to keep the games open, but I do not guarantee uninterrupted availability: the site may change, move or pause for
-        maintenance, hosting or development, and game balance (bird speeds, spawn rates, enemy health, weapon stats, scoring) may
-        be tuned between sessions. Sessions during a change may reset. If WebGL or other browser features are unavailable on your
-        device, the site will show a notice instead of the game; I am not obliged to support every device or browser version.
+        I work to keep the converter available, but I do not guarantee uninterrupted availability: the site may change, move, or pause for maintenance, hosting, or development. Supported formats may be added, removed, or changed between sessions. If WebAssembly or other browser features are unavailable on your device, the site will show a notice instead of the converter; I am not obliged to support every device or browser version.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">7. No warranties</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">7. No Warranties</h2>
       <p>
-        This website and games are provided "as is" for entertainment. I work carefully and test thoroughly, but I do not warrant
-        that the games will be uninterrupted, error-free, or suitable for any particular device, or that every bird will fly exactly
-        where fairness demands, or every shot will register perfectly. Any resemblance between a missed golden rail / wave survival
-        and personal failure is entirely the games' cruel little design, not a warranty breach.
+        This website and converter are provided "as is" for utility. I work carefully and test thoroughly, but I do not warrant that the converter will be uninterrupted, error-free, or suitable for any particular device, or that every conversion will succeed or preserve all data. Any resemblance between a failed conversion and personal disappointment is the tool's limitation, not a warranty breach.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">Limitation of Liability</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">Limitation of Liability</h2>
       <p>
-        To the maximum extent permitted by law, I am not liable for any indirect, incidental, special or consequential losses arising
-        from your use of this website or games, including loss of data (including locally stored best scores), loss of profits or
-        revenue, or losses arising from reliance on anything shown here. My total liability arising out of or in connection with this
-        site is limited to the amount you have paid for access to it — which, for these free games, is zero, except where the law does
-        not permit such a limit. Nothing in these terms limits liability that cannot legally be limited, such as liability for fraud
-        or wilful misconduct. This section is important: please read it, and raise any question by email before relying on the site.
+        <strong>To the maximum extent permitted by law, I am not liable for any indirect, incidental, special, or consequential losses arising from your use of this website or converter, including loss of data (including input or output files), loss of profits or revenue, or losses arising from reliance on anything shown here.</strong> My total liability arising out of or in connection with this site is limited to the amount you have paid for access to it — which, for this free tool, is zero, except where the law does not permit such a limit. Nothing in these terms limits liability that cannot legally be limited, such as liability for fraud or wilful misconduct. This section is important: please read it, and raise any question by email before relying on the site for critical work.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">8. External links</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">8. External Links</h2>
       <p>
-        This site may link to external websites. I am not responsible for the content or availability of external sites, and a link
-        does not imply endorsement. Follow external links at your own discretion.
+        This site may link to external websites (e.g., GitHub repository, WASM library homepages). I am not responsible for the content or availability of external sites, and a link does not imply endorsement. Follow external links at your own discretion.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">9. Changes to these terms</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">9. Changes to These Terms</h2>
       <p>
-        I may update these terms from time to time, for example when a new game mode arrives. Updates take effect when posted on this
-        page with a new "last updated" date. Continuing to play after an update means you accept the updated terms.
+        I may update these terms from time to time, for example when new formats are added or the architecture changes. Updates take effect when posted on this page with a new "last updated" date. Continuing to use the converter after an update means you accept the updated terms.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">10. Contact</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">10. Contact</h2>
       <p>
-        Questions about these terms, or anything on this site? Email Ayan at{' '}
-        <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>. You will be
-        talking directly to the founder and developer responsible for these games.
+        Questions about these terms, or anything on this site? Email Ayan at
+        <a class="whitespace-nowrap font-bold text-(--color-accent) hover:underline" href={`mailto:${email}`}>{email}</a>.
+        You will be talking directly to the founder and developer responsible for this tool.
       </p>
     </div>
   </section>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sky-hunter-3d.pages.dev/sitemap-index.xml
+Sitemap: https://bulk-format-converter.pages.dev/sitemap-index.xml

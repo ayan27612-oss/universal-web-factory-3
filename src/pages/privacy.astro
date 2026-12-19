@@ -1,111 +1,116 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
 const email = 'ayan.careers.123@gmail.com';
 const updated = '19 December 2026';
+const projectName = 'Bulk Format Converter';
+const site = 'https://bulk-format-converter.pages.dev';
+
+const pageSchema = {
+  '@type': 'WebPage',
+  '@id': `${site}/privacy#page`,
+  name: 'Privacy Policy — Bulk Format Converter',
+  description: 'Privacy policy for Bulk Format Converter: your files never leave your browser, no accounts, no tracking cookies, no ads. All processing is local-first via WebAssembly. Questions: ayan.careers.123@gmail.com.',
+  mainEntity: {
+    '@type': 'WebApplication',
+    '@id': `${site}/#webapplication`,
+  },
+};
 ---
 
 <BaseLayout
-  title="Privacy Policy — Ayan Games"
-  description="Privacy policy for Ayan Games (Sky Hunter 3D and Tactical Vector FPS): your best scores and settings stay in your browser, no accounts, no tracking cookies, no ads. Questions: ayan.careers.123@gmail.com."
+  title="Privacy Policy — Bulk Format Converter"
+  description="Privacy policy for Bulk Format Converter: your files never leave your browser, no accounts, no tracking cookies, no ads. All processing is local-first via WebAssembly. Questions: ayan.careers.123@gmail.com."
+  schema={[pageSchema]}
 >
-  <section class="mx-auto max-w-4xl px-4 pt-12 sm:px-6">
-    <p class="text-xs font-extrabold tracking-widest text-(--color-accent-text) uppercase">Privacy Policy</p>
-    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Your scores stay on your device. Full stop.</h1>
-    <p class="mt-3 text-sm font-bold text-(--color-ink-soft)">Last updated: {updated}</p>
+  <section class="legal-page" aria-labelledby="privacy-heading">
+    <p class="text-xs font-extrabold tracking-widest text-(--color-accent) uppercase mb-4">Privacy Policy</p>
+    <h1 id="privacy-heading">Your Files Never Leave Your Browser. Full Stop.</h1>
+    <p class="mt-3 text-sm font-bold text-(--color-ink-muted)">Last updated: {updated}</p>
 
-    <div class="mt-6 space-y-5 leading-relaxed text-(--color-ink-soft)">
+    <div class="mt-6 space-y-8 leading-relaxed text-(--color-ink-muted)">
       <p>
-        This Privacy Policy explains what happens to information when you play Sky Hunter 3D, Tactical Vector FPS, or visit this
-        website — free browser games built by Ayan, an independent founder and developer ("I", "me"). The short version: the games
-        run entirely in your browser, your best scores and settings are stored only on your device, there are no accounts, no
-        advertising, no analytics trackers and no cookies set by this site. The long version follows, because you deserve the long
-        version.
+        This Privacy Policy explains what happens to information when you use <strong>Bulk Format Converter</strong> — a free, browser-based, batch file format converter built by <strong>Ayan</strong>, an independent founder and developer ("I", "me"). The short version: the converter runs entirely in your browser, your files are processed locally via WebAssembly and never uploaded, there are no accounts, no advertising, no analytics trackers, and no cookies set by this site. The long version follows, because you deserve the long version.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">1. Information you choose to send me</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">1. Information You Choose to Send Me</h2>
       <p>
-        The only personal information this website can ever receive is what you voluntarily send by email to{' '}
-        <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>{' '}
-        — for example a bug report with your device and browser details, or plain feedback about the games. I use such emails solely
-        to reply to you and improve the games. I never sell personal information, never add senders to a marketing list, and never
-        use feedback emails for unrelated purposes. If you ask me to delete a correspondence thread, I will.
+        The only personal information this website can ever receive is what you voluntarily send by email to
+        <a class="whitespace-nowrap font-bold text-(--color-accent) hover:underline" href={`mailto:${email}`}>{email}</a>
+        — for example a bug report with your browser and OS details, a format request, or plain feedback about the converter. I use such emails solely to reply to you and improve the tool. I never sell personal information, never add senders to a marketing list, and never use feedback emails for unrelated purposes. If you ask me to delete a correspondence thread, I will.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">2. Game data stored locally in your browser</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">2. File Processing — Strictly Local</h2>
       <p>
-        Each game keeps its own small items in your browser's local storage, on your device only:
+        <strong>Your files never leave your browser.</strong> This is not a policy promise — it is a technical architecture. Bulk Format Converter uses WebAssembly modules (FFmpeg, sharp, docx-wasm, pdf-lib, etc.) loaded into your browser to perform all conversions client-side. The flow is:
+      </p>
+      <ol class="mt-3 list-decimal list-inside space-y-2">
+        <li>You select files via the drag-and-drop zone or file picker.</li>
+        <li>Files are read as <code>ArrayBuffer</code> / <code>Blob</code> objects in memory.</li>
+        <li>WebAssembly modules process the data entirely within the browser's sandbox.</li>
+        <li>Output files are assembled into a ZIP (using <code>fflate</code>) in memory.</li>
+        <li>You download the ZIP via a <code>blob:</code> URL — no server involvement.</li>
+      </ol>
+      <p class="mt-2">
+        At no point are your files sent to any server, API, or third party. There is no upload endpoint, no cloud processing fallback, and no "premium" server-side tier. The converter works identically offline after the initial page load and WASM module caching.
+      </p>
+
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">3. Data Stored Locally in Your Browser</h2>
+      <p>
+        The converter stores only your preferences in your browser's <code>localStorage</code> (with IndexedDB fallback via <code>src/lib/storage.ts</code>), on your device only:
       </p>
       <ul class="mt-3 list-disc list-inside space-y-2">
-        <li><strong>Sky Hunter 3D:</strong> your best score, chosen difficulty, sound on/off preference, and zoom-scope preference.</li>
-        <li><strong>Tactical Vector FPS:</strong> your best score, best wave reached, selected weapon, sound on/off preference, and mouse sensitivity.</li>
+        <li><strong>Theme preference:</strong> dark / light / system.</li>
+        <li><strong>Recent output formats:</strong> last 5 formats you selected (for convenience).</li>
+        <li><strong>Preset selections:</strong> which zero-click preset you last used.</li>
       </ul>
       <p class="mt-2">
-        This data is never transmitted to me or to anyone else — there is no server endpoint that receives it, no account to sync it
-        to, and no leaderboard. It exists so your next session remembers you. If you clear this site's browser data, these items are
-        erased and a fresh best score begins; that is under your control at all times, in your browser settings.
+        This data is never transmitted to me or to anyone else — there is no server endpoint that receives it, no account to sync it to, and no analytics. It exists so your next session remembers your workflow. If you clear this site's browser data, these items are erased; that is under your control at all times, in your browser settings.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">3. Information processed automatically by hosting</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">4. Information Processed Automatically by Hosting</h2>
       <p>
-        This site is served as static files. Like virtually every website, the hosting provider processes basic technical request
-        data — such as your IP address, browser type and the time of your visit — in server logs needed to deliver pages securely
-        and diagnose errors. I do not use these logs to identify or profile individual players, and I cannot connect them to your
-        locally-stored best scores. Fonts and the Three.js game code are served locally from this site's own files, so loading the
-        games does not contact Google Fonts, a CDN or any other third party.
+        This site is served as static files. Like virtually every website, the hosting provider processes basic technical request data — such as your IP address, browser type, and the time of your visit — in server logs needed to deliver pages securely and diagnose errors. I do not use these logs to identify or profile individual users, and I cannot connect them to your locally-stored preferences. Fonts are self-hosted via <code>@fontsource</code> packages; WASM modules are served from this site's own files. Loading the converter does not contact Google Fonts, a CDN, or any other third party.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">4. Cookies, analytics and advertising</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">5. Cookies, Analytics, and Advertising</h2>
       <p>
-        I do not set tracking, analytics or advertising cookies on this site, and there are no adverts, embeds, social-media widgets
-        or third-party trackers of any kind. The games do not finger-print your device, do not ask for device permissions (no
-        camera, microphone, location or notifications), and make no network requests while you play. Your browser may cache the
-        site's files as usual; that cache stays on your device and is not used to track you across websites.
+        I do not set tracking, analytics, or advertising cookies on this site, and there are no adverts, embeds, social-media widgets, or third-party trackers of any kind. The converter does not fingerprint your device, does not ask for device permissions (no camera, microphone, location, or notifications — see <code>Permissions-Policy</code> header), and makes no network requests while you convert files. Your browser may cache the site's files as usual; that cache stays on your device and is not used to track you across websites.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">5. Sound, clipboard and other local features</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">6. Clipboard, Downloads, and Other Local Features</h2>
       <p>
-        Gunshots and hit sounds are synthesized locally with the Web Audio API — no audio files are downloaded and nothing is
-        recorded. The copy-email buttons place my public email address on your clipboard only when you press them, so you can paste
-        it into your own mail app. The game canvases are rendered locally with WebGL; screenshots or screen recordings you choose to
-        make are yours and never leave your device unless you send them.
+        The <strong>Copy Email</strong> button places my public email address on your clipboard only when you press it, so you can paste it into your own mail app. The <strong>Download ZIP</strong> action creates a <code>blob:</code> URL and triggers a download — <code>URL.revokeObjectURL()</code> is called immediately after to avoid memory leaks. No file content is ever written to the clipboard or any other persistent store without your explicit action.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">6. How long I keep enquiry emails</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">7. How Long I Keep Enquiry Emails</h2>
       <p>
-        If you email me and the matter is closed, I keep that correspondence only as long as it is useful to answer a follow-up from
-        you. Bug reports may be kept while the bug is open and for a reasonable period afterwards in case the issue recurs. You may
-        ask me to delete your correspondence at any time, and I will do so, subject to any legal record-keeping duties.
+        If you email me and the matter is closed, I keep that correspondence only as long as it is useful to answer a follow-up from you. Bug reports may be kept while the bug is open and for a reasonable period afterwards in case the issue recurs. You may ask me to delete your correspondence at any time, and I will do so, subject to any legal record-keeping duties.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">7. Your rights</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">8. Your Rights</h2>
       <p>
-        You may ask me at any time what personal information I hold about you, ask for a copy, ask me to correct it, or ask me to
-        delete it. You may also object to processing or ask me to restrict it. To exercise any of these rights, email{' '}
-        <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>{' '}
-        and I will respond personally, normally within a few days. Because I hold so little data — and because your game data never
-        reaches me at all — most requests can be answered completely and quickly.
+        You may ask me at any time what personal information I hold about you, ask for a copy, ask me to correct it, or ask me to delete it. You may also object to processing or ask me to restrict it. To exercise any of these rights, email
+        <a class="whitespace-nowrap font-bold text-(--color-accent) hover:underline" href={`mailto:${email}`}>{email}</a>
+        and I will respond personally, normally within a few days. Because I hold so little data — and because your file data never reaches me at all — most requests can be answered completely and quickly.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">8. Children</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">9. Children</h2>
       <p>
-        Both games are cartoon shooting games with no chat, no accounts, no purchases and no data collection from players. Because
-        nothing is collected, children can play without creating any profile; parents and teachers should still apply their usual
-        judgement about screen time and game content.
+        Bulk Format Converter is a utility tool with no chat, no accounts, no purchases, and no data collection from users. Because nothing is collected, children can use it without creating any profile; parents and teachers should still apply their usual judgement about screen time and file handling.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">9. Changes to this policy</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">10. Changes to This Policy</h2>
       <p>
-        If the way I handle data ever changes materially — for example if a leaderboard were ever introduced — I will update this
-        page and its "last updated" date prominently before the change takes effect. The current policy always lives at{' '}
-        <strong class="text-(--color-ink)">/privacy</strong> on this site.
+        If the way I handle data ever changes materially — for example if a server-side feature were ever introduced — I will update this page and its "last updated" date prominently before the change takes effect. The current policy always lives at
+        <strong class="text-(--color-ink)"><code>/privacy</code></strong> on this site.
       </p>
 
-      <h2 class="pt-3 font-display text-2xl font-bold text-(--color-ink)">10. Contact</h2>
+      <h2 class="pt-3 font-display text-xl font-bold text-(--color-ink)">11. Contact</h2>
       <p>
-        Questions about privacy, or anything on this page? Email Ayan at{' '}
-        <a class="whitespace-nowrap font-bold text-(--color-accent-text) hover:underline" href={`mailto:${email}`}>{email}</a>.{' '}
-        I am the founder and developer behind these games, so your message reaches the person responsible for these decisions
-        directly.
+        Questions about privacy, or anything on this page? Email Ayan at
+        <a class="whitespace-nowrap font-bold text-(--color-accent) hover:underline" href={`mailto:${email}`}>{email}</a>.
+        I am the founder and developer behind this tool, so your message reaches the person responsible for these decisions directly.
       </p>
     </div>
   </section>

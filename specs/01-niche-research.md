@@ -1,35 +1,104 @@
-# Niche Research — Sky Hunter 3D (Bird Hunting Game with Three.js)
+# Bulk Format Converter — Niche Research & Strategy
 
-Project requested: "Build A Bird Hunting Game Using Three.js"
-Classification: `tool-website` — a free, instant-play browser game (the interactive tool IS the product), `localFirst: true`. No accounts, no backend, no downloads.
+## 1. Project Classification
+- **Project Type:** `tool-website` — browser-based multi-file format converter
+- **Core Utility:** Convert multiple files between formats locally in-browser (zero server upload)
+- **Primary Value Prop:** "Drag 50 files, pick output format, get a ZIP — all client-side, privacy-first, instant."
 
-## Target audience
-- Casual players aged roughly 10–35 on phones, Chromebooks and laptops who search "play duck hunt online" after school/work and want a round in under two minutes.
-- Nostalgia players who grew up with Duck Hunt-style aim-and-shoot games and want a recognisable 3D version that actually feels like hunting a dawn marsh — leading a moving target, managing shells, chasing a streak.
-- Parents/teachers evaluating whether it is cartoon-and-clean (feather bursts, tumbling birds, zero gore) rather than violent.
-- Emotional signal that converts: **"I'm already playing"** — the game scene is alive behind the start panel (ambient birds over a sunrise marsh), three one-tap difficulty presets, big Play button, no "sign up to play" wall.
+---
 
-## Competitor benchmarks & gaps
-- **Classic Duck Hunt clones / Flash-era sites:** instant fun, but cluttered pages, fake download buttons, pop-ads, tiny non-touch targets, broken on mobile. Gap we own: clean dawn-marsh 3D scene, touch-first aiming, zero ads.
-- **Big web-3D demos (Three.js examples / itch.io web games):** gorgeous scenes, but they are tech demos — no score loop, no timer, no shells, no reason to replay. Gap we own: a complete 60–90 second round loop (spawn → lead target → hit → streak multiplier → reload → final score + saved best).
-- **Mobile hunting apps:** polished, but paywalled, app-store installs, rewarded ads mid-game. Gap we own: free in the browser, offline-friendly static build, all progression (best score, settings) stored only on the player's device.
-- **"Shooting gallery" web toys:** static targets, no flight paths or species variety. Gap we own: four species with distinct speed/size/points (mallard, pheasant, songbird, rare golden), sine-bob flight, feather-burst hits, tumbling falls.
+## 2. Target Audience & Jobs-to-Be-Done
 
-## SEO keywords
-- Primary: `bird hunting game online`
-- Secondary: `play duck hunt game free`, `3d hunting game browser`, `three.js shooting game`, `free online bird shooting game`, `duck hunting game no download`, `aim trainer game online`, `hunting game for kids Chromebook`
+| Segment | Primary JTBD | Pain Points with Existing Tools |
+|---------|--------------|---------------------------------|
+| **Developers / DevOps** | Batch convert config/assets (JSON↔YAML, SVG→PNG, Markdown→HTML) | CLI tools need install; online converters upload sensitive code |
+| **Designers / Creatives** | Batch export assets (SVG→PNG/WebP, HEIC→JPG, RAW→JPG) | Cloud converters slow, file limits, privacy concerns with client work |
+| **Office Workers / Students** | Document batch convert (DOCX→PDF, XLSX→CSV, PPTX→PDF) | Adobe/Online tools require accounts, size limits, ads |
+| **Data Analysts** | Data format shuffle (CSV↔JSON↔XML↔Parquet) | Python/pandas scripts overkill for quick tasks; SaaS uploads PII |
 
-## Conversion / utility strategy
-1. Above the fold = the playable stage (start panel over a live 3D marsh), not a marketing hero. One job: Press Play.
-2. Zero-click start: sensible default difficulty ("Dawn Patrol"), presets visible before Play so a first-timer and an ace both self-select.
-3. Immediate feedback loop: crosshair, shell counter, streak multiplier popups ("+150 ×1.5"), accuracy readout — the score chase is visible within seconds.
-4. Replay loop: end-of-round panel with accuracy, best-streak, escaped count and saved best score; one-tap "Hunt again".
-5. Static guide below the game (how to play, bird/score table, controls, tips, FAQs) captures search intent and teaches leading a target — the skill that makes the second round fun.
-6. Trust suite adapts to a game: About tells why Ayan built a 3D hunting toy (Three.js craft), Contact is for feedback/bug reports, Privacy states plainly that best scores never leave the device, Terms cover virtual-only play, IP and liability.
+**Emotional Trust Signal:** **"Your files never leave your browser."** — Crisp, utilitarian, developer-grade clarity. No marketing fluff. Dark-mode-first precision aesthetic (like Vercel, Linear, GitHub dark).
 
-## Game-economy decisions (from research)
-- **Rounds, not endless:** 90s rookie / 60s patrol / 45s ace. Short rounds suit snackable sessions and shareable "beat my score" moments.
-- **6-shell clip + visible reload:** scarcity forces pacing and gives keyboard/button play a skill lever beyond raw clicking.
-- **Streak multiplier (×1 → ×1.5 → ×2):** rewards restraint over spam-clicking; a miss resets the streak, so leading targets matters.
-- **Golden bird (5% spawn, 500 pts):** rare-event excitement and a screenshot-worthy moment; deliberately not farmable at higher spawn rates.
-- **Zoom scope toggle:** mirrors real hunting optics, helps on Ace difficulty and small phone screens; free because FOV change keeps pointer raycasts correct.
+---
+
+## 3. Competitor Landscape & Gaps
+
+| Competitor | Strengths | Critical Gaps We Exploit |
+|------------|-----------|--------------------------|
+| **CloudConvert / Zamzar / Convertio** | Huge format matrix, API | **Upload required**, rate limits, paid tiers, privacy risk, slow for batches |
+| **FFmpeg.wasm / HandBrake (web)** | Powerful video/audio | Single-file, complex UI, heavy WASM load, no batch ZIP |
+| **Online-Convert.com** | Many formats | Ads, upload, file limits, tracking, no local-first |
+| **Developer CLI tools (pandoc, imagemagick, ffmpeg)** | Unlimited, scriptable | Install friction, not shareable with non-technical teammates |
+| **Local-first tools (Squoosh, Photopea, csvjson.com)** | Privacy, fast | **Single-file only**, narrow format scope |
+
+**Our Wedge:** **Multi-file + Multi-format + Local-first + ZIP download** in one clean interface. No install, no upload, no account, no limits.
+
+---
+
+## 4. SEO Keyword Strategy
+
+| Type | Keywords (Target 1 Primary + 7 Secondary) |
+|------|--------------------------------------------|
+| **Primary** | `bulk file converter online free` |
+| **Secondary** | `batch format converter browser`, `convert multiple files at once no upload`, `local file converter privacy`, `drag drop batch convert zip download`, `free bulk image converter webp png jpg`, `csv json xml batch converter offline`, `document batch convert docx pdf xlsx` |
+
+**Content Strategy:** The tool page itself targets the primary keyword. Below-the-fold guide (~400 words) + FAQ (8 Qs) targets all secondaries + long-tail. Each format pair gets semantic mentions.
+
+---
+
+## 5. Conversion / Utility Strategy (Tool Website)
+
+**Above-the-Fold (Zero-Click Start):**
+1. Compact H1 + 1-line subtitle
+2. **Drop zone** (drag & drop or click) — accepts multiple files
+3. **Output format selector** (grouped by category: Images, Documents, Data, Code, Audio/Video)
+4. **Convert button** → shows progress → **Download ZIP** (auto-named `converted-<timestamp>.zip`)
+
+**Presets (One-Click Common Workflows):**
+- 📷 **Images → WebP** (max compression)
+- 📄 **Office → PDF** (print-ready)
+- 💾 **Data → JSON** (clean, indented)
+- 🎨 **SVG → PNG** (2×, transparent)
+- 📱 **HEIC → JPG** (iPhone photos)
+
+**Below-the-Fold (Crawlable Value):**
+- **How it works** (3-step visual)
+- **Supported Formats Matrix** (table, sortable)
+- **Privacy & Security** (local-first architecture diagram text)
+- **Developer Guide** (CLI alternatives, WASM tech notes)
+- **FAQ** (8 questions, `FAQPage` JSON-LD)
+
+---
+
+## 6. Supported Format Matrix (MVP Scope)
+
+| Category | Input Formats | Output Formats |
+|----------|---------------|----------------|
+| **Images** | JPG, PNG, WebP, AVIF, SVG, HEIC, BMP, TIFF, GIF | JPG, PNG, WebP, AVIF, SVG (vector→raster only) |
+| **Documents** | PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, MD, HTML, TXT, RTF | PDF, DOCX, MD, HTML, TXT |
+| **Data** | CSV, JSON, XML, YAML, TOML, XLSX, TSV | CSV, JSON, XML, YAML, TOML |
+| **Code/Config** | JSON, YAML, TOML, XML, INI, ENV, PLIST | JSON, YAML, TOML, XML |
+| **Audio** | MP3, WAV, OGG, FLAC, M4A, AAC | MP3, WAV, OGG |
+| **Video** | MP4, WebM, MOV, AVI, MKV | MP4, WebM |
+
+**Technical Note:** Image/video/audio use WebAssembly (FFmpeg.wasm, sharp-wasm, libheif-wasm). Documents use `docx-wasm`, `pdf-lib`, `mammoth`, `xlsx`. Data uses native JS + `papaparse`, `yaml`, `toml`. All WASM loaded on-demand (code-split).
+
+---
+
+## 7. Technical Architecture Decisions
+
+- **Framework:** Astro `output: 'static'` + Preact islands (`client:load` for converter, `client:visible` for lazy format pickers)
+- **State:** `src/lib/storage.ts` (IndexedDB → localStorage fallback) for: recent formats, file queue, settings
+- **Workers:** Web Worker for any conversion >1000 ops or >50MB total (FFmpeg, batch PDF)
+- **ZIP:** `fflate` (streaming, no memory spike)
+- **CSP:** Strict — only `self` + `wasm:` + `blob:` for workers; no external CDN for fonts (use `@fontsource`)
+- **ErrorBoundary:** Wraps entire converter island
+- **URL.revokeObjectURL()** after every Blob download
+
+---
+
+## 8. Success Metrics (Post-Launch)
+
+- **Utility:** ≥ 60% sessions complete ≥ 1 conversion
+- **Performance:** LCP < 2.5s, TBT < 100ms, CLS < 0.1 on 3G
+- **SEO:** Index all format-pair pages within 2 weeks; rank top 20 for primary keyword in 90 days
+- **Trust:** Zero privacy complaints; "local-first" mentioned in ≥ 10% feedback
